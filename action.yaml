@@ -29,6 +29,6 @@
 
 action: submit
 gpus: 0
-test: true
-milestone: none
-notes: "CPU smoke job: install dependencies, train a small SAC HalfCheetah policy, run IDT on three perturbations, write scoring/scores.json, and validate comparison."
+test: false
+milestone: method_runs
+notes: "Scale-1 core experiment: train SAC and PPO for 50k steps each on seed 0, evaluate all eight HalfCheetah perturbations with IDT and reward monitors, and run validate.py --compare."
