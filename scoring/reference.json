@@ -1,0 +1,63 @@
+{
+  "experiments": {
+    "perturbation_detection": {
+      "description": "Perturbation detection on HalfCheetah-v4 deployment shifts; paper reports IDT union versus reward monitoring.",
+      "weight": 0.55,
+      "primary_metric": "detection_rate_pct",
+      "metrics": {
+        "detection_rate_pct": {"higher_is_better": true, "coefficient": 1.0},
+        "median_latency_windows": {"higher_is_better": false, "coefficient": -0.5},
+        "reward_access": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "reward_monitor": {
+          "type": "baseline",
+          "detection_rate_pct": 44.0,
+          "median_latency_windows": 184,
+          "reward_access": 1.0
+        },
+        "idt_monitor": {
+          "type": "proposed",
+          "detection_rate_pct": 89.3,
+          "median_latency_windows": 42,
+          "reward_access": 0.0
+        }
+      }
+    },
+    "diagnostic_channels": {
+      "description": "Complementarity of individual information channels versus their union and reward monitoring.",
+      "weight": 0.30,
+      "primary_metric": "detection_rate_pct",
+      "metrics": {
+        "detection_rate_pct": {"higher_is_better": true, "coefficient": 1.0},
+        "median_latency_windows": {"higher_is_better": false, "coefficient": -0.4}
+      },
+      "results": {
+        "idt_union": {"type": "proposed", "detection_rate_pct": 89.3, "median_latency_windows": 42},
+        "P": {"type": "proposed", "detection_rate_pct": 73.2, "median_latency_windows": 74},
+        "Hf": {"type": "proposed", "detection_rate_pct": 70.8, "median_latency_windows": 69},
+        "Hb": {"type": "proposed", "detection_rate_pct": 69.6, "median_latency_windows": 75},
+        "delta_h": {"type": "proposed", "detection_rate_pct": 69.0, "median_latency_windows": 67},
+        "reward_monitor": {"type": "baseline", "detection_rate_pct": 44.0, "median_latency_windows": 184}
+      }
+    },
+    "stable_coupling": {
+      "description": "Nominal trained agents have a stable bi-predictability baseline below the classical 0.5 bound.",
+      "weight": 0.15,
+      "primary_metric": "baseline_p_mean",
+      "metrics": {
+        "baseline_p_mean": {"higher_is_better": true, "coefficient": 0.4},
+        "baseline_p_std": {"higher_is_better": false, "coefficient": -0.2},
+        "classical_bound_violations": {"higher_is_better": false, "coefficient": -1.0}
+      },
+      "results": {
+        "idt_monitor": {
+          "type": "proposed",
+          "baseline_p_mean": 0.33,
+          "baseline_p_std": 0.02,
+          "classical_bound_violations": 0.0
+        }
+      }
+    }
+  }
+}

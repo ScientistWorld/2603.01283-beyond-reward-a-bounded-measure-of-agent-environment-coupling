@@ -2,20 +2,13 @@
 
 **Current: none**
 
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
-
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-02 00:58] - none
+- Read the paper and identified the core method as IDT monitoring over `(S, A, S')` streams.
+- Implemented the IDT computation: z-score normalization, three-bin discretization, HalfCheetah body grouping, entropy/MI channels, and `±3σ` detection.
+- Implemented the scaled HalfCheetah SAC/PPO perturbation experiment and artifact-based evaluator.
+- Prepared a CPU smoke job; milestone remains `none` until the job runs successfully.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped.

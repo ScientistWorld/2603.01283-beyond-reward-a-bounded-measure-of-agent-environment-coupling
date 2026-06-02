@@ -2,36 +2,26 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis and briefing files are filled.
+- `method/idt.py` implements the paper's Information Digital Twin computation over continuous RL transition streams.
+- `method/rl_experiment.py` trains or loads frozen SAC/PPO policies, rolls out HalfCheetah perturbation trials, computes IDT and reward detections, and writes `outputs/<run>/results.json`.
+- `eval/evaluate_outputs.py` converts method artifacts into `scoring/scores.json` without importing `method/`.
+- Scripts are wired for download, method execution, evaluation, and reproduction.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No reproduced scores yet. The next action submits a small CPU smoke job using one SAC seed and three perturbations to verify the full pipeline.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the smoke job and inspect `scoring/scores.json`.
+- If the smoke job succeeds, scale up to more perturbations, both SAC and PPO, and more seeds.
+- Compare reproduced results with `scoring/reference.json` using `python validate.py --compare`.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The login environment lacks numpy, gymnasium, MuJoCo, and Stable-Baselines3, so runtime checks must occur inside the compute container.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The default reproduction uses fewer training steps, fewer seeds, and fewer episodes than the paper to fit the available budget. The algorithmic procedure is preserved: frozen SAC/PPO agents, HalfCheetah perturbations, 300/50 windows, three-bin grouped discretization, IDT channel union detection, and matched reward monitoring.

@@ -26,5 +26,7 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+INPUT="${1:-outputs/reproduction/results.json}"
+OUTPUT="${2:-scoring/scores.json}"
+
+python -m eval.evaluate_outputs --input "$INPUT" --output "$OUTPUT"

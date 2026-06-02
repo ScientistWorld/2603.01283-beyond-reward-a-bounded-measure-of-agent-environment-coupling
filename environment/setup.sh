@@ -16,4 +16,9 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+  "numpy>=1.26,<3" \
+  "torch>=2.2,<3" \
+  "gymnasium[mujoco]>=0.29,<1.1" \
+  "stable-baselines3>=2.3,<3" \
+  "tqdm>=4.66"

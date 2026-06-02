@@ -13,8 +13,14 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+TIMESTEPS=5000 \
+SEEDS=0 \
+ALGOS=sac \
+EPISODES=8 \
+EPISODE_STEPS=1000 \
+PERTURB_EPISODE=3 \
+PERTURBATIONS=action_noise_3pct,obs_noise_3pct,gravity_110pct \
+OUTPUT_DIR=outputs/smoke \
+bash scripts/method.sh
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+python validate.py --compare
