@@ -20,7 +20,7 @@ EPISODES=20 \
 EPISODE_STEPS=1000 \
 PERTURB_EPISODE=6 \
 PERTURBATIONS=all \
-OUTPUT_DIR=outputs/core_scale3 \
+OUTPUT_DIR=outputs/reproduction \
 bash scripts/method.sh
 
 python validate.py --compare

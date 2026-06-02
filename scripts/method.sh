@@ -12,7 +12,7 @@ cd /home/user
 
 OUTPUT_DIR="${OUTPUT_DIR:-outputs/reproduction}"
 TIMESTEPS="${TIMESTEPS:-50000}"
-SEEDS="${SEEDS:-0,1}"
+SEEDS="${SEEDS:-0,1,2}"
 ALGOS="${ALGOS:-sac,ppo}"
 EPISODES="${EPISODES:-20}"
 EPISODE_STEPS="${EPISODE_STEPS:-1000}"

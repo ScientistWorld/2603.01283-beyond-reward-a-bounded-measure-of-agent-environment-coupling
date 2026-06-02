@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 1
+action: submit
+gpus: 0
 test: false
-milestone: secondary_claims
-notes: "Validated packaged reproduction. Scale-3 run supports the core IDT-over-reward detection claim plus stable-coupling and diagnostic-channel secondary claims at reduced scale."
+milestone: core_claim_plus
+notes: "Rerun corrected scale-3 HalfCheetah IDT experiment after fixing action-noise stream recording, gravity persistence, and evaluator trial-based scoring. Expected to restore secondary_claims if IDT still beats reward and channel complementarity holds."

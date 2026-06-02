@@ -51,21 +51,27 @@ class PerturbedHalfCheetah(gym.Wrapper):
         self.rng = np.random.default_rng(seed)
         self.gravity_changed = False
         self.torso_body_id = None
+        self.base_gravity = None
 
     def reset(self, **kwargs):
         obs, info = self.env.reset(**kwargs)
         self._clear_force()
-        if self.perturbation.kind == "gravity" and self.gravity_changed:
+        if self.base_gravity is None:
+            self.base_gravity = float(self.unwrapped.model.opt.gravity[2])
+        if self.perturbation.kind == "gravity" and self.global_step >= self.start_step:
+            self.unwrapped.model.opt.gravity[2] = self.base_gravity * self.perturbation.value
+            self.gravity_changed = True
+        elif self.perturbation.kind == "gravity":
             self.unwrapped.model.opt.gravity[2] = self.base_gravity
             self.gravity_changed = False
-        self.base_gravity = float(self.unwrapped.model.opt.gravity[2])
         return obs, info
 
     def step(self, action):
+        applied_action = np.asarray(action, dtype=float).copy()
         if self.global_step >= self.start_step and self.perturbation.kind == "action_noise":
-            scale = self.perturbation.value * np.maximum(np.abs(action), 1.0)
-            action = action + self.rng.normal(0.0, scale, size=np.asarray(action).shape)
-            action = np.clip(action, self.action_space.low, self.action_space.high)
+            scale = self.perturbation.value * np.maximum(np.abs(applied_action), 1.0)
+            applied_action = applied_action + self.rng.normal(0.0, scale, size=applied_action.shape)
+            applied_action = np.clip(applied_action, self.action_space.low, self.action_space.high)
         if self.global_step >= self.start_step and self.perturbation.kind == "gravity" and not self.gravity_changed:
             self.unwrapped.model.opt.gravity[2] = self.base_gravity * self.perturbation.value
             self.gravity_changed = True
@@ -74,7 +80,9 @@ class PerturbedHalfCheetah(gym.Wrapper):
         else:
             self._clear_force()
 
-        obs, reward, terminated, truncated, info = self.env.step(action)
+        obs, reward, terminated, truncated, info = self.env.step(applied_action)
+        info = dict(info)
+        info["applied_action"] = np.asarray(applied_action, dtype=np.float32)
         self.global_step += 1
 
         if self.global_step >= self.start_step and self.perturbation.kind == "obs_noise":
@@ -133,9 +141,9 @@ def rollout(model: BaseAlgorithm, perturbation: Perturbation, seed: int, episode
     for _episode in range(episodes):
         for _ in range(episode_steps):
             action, _ = model.predict(obs, deterministic=True)
-            next_obs, reward, terminated, truncated, _ = env.step(action)
+            next_obs, reward, terminated, truncated, info = env.step(action)
             obs_list.append(np.asarray(obs, dtype=np.float32))
-            action_list.append(np.asarray(action, dtype=np.float32))
+            action_list.append(np.asarray(info.get("applied_action", action), dtype=np.float32))
             next_obs_list.append(np.asarray(next_obs, dtype=np.float32))
             reward_list.append(float(reward))
             obs = next_obs

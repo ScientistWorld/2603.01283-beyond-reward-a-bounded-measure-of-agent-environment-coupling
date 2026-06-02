@@ -1,9 +1,9 @@
 #!/bin/bash
 # Reproduce the paper's results end-to-end.
 #
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
+# This script runs inside the compute container and calls scripts/method.sh.
+# The method runner writes both the IDT monitor and matched reward-monitor
+# baseline scores from the same frozen-agent streams, then calls evaluate.sh.
 #
 # Assumes:
 #   - Container is built (environment/container.sif)

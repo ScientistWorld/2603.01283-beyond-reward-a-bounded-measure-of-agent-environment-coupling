@@ -5,7 +5,7 @@
 - Paper analysis and briefing files are filled.
 - `method/idt.py` implements the paper's Information Digital Twin computation over continuous RL transition streams.
 - `method/rl_experiment.py` trains or loads frozen SAC/PPO policies, rolls out HalfCheetah perturbation trials, computes IDT and reward detections, and writes `outputs/<run>/results.json`.
-- `eval/evaluate_outputs.py` converts method artifacts into `scoring/scores.json` without importing `method/`.
+- `eval/evaluate_outputs.py` converts method artifacts into `scoring/scores.json` without importing `method/`; when per-trial artifacts are present, it recomputes detection coverage, latency, channel metrics, and stable-coupling scores from those trials instead of trusting method-authored aggregate scores.
 - Scripts are wired for download, method execution, evaluation, and reproduction.
 - `python validate.py --compare` passes with clean structure checks: `eval/` does not import `method/`, evaluation reads method artifacts, and committed code does not depend on `shared/` paths.
 
@@ -31,18 +31,22 @@
 - Scale-3 latency: IDT `49.0` windows versus reward `72.0` windows.
 - Scale-3 stable coupling: `P = 0.312`, `std = 0.015`, no classical-bound violations.
 - Scale-3 diagnostics reproduce complementarity: union detection `75.0%`, higher than every individual channel (`41.67%` to `64.58%`), and union latency `49.0`, lower than every individual channel (`56.0` to `73.5`).
+- Continuation audit found two runner issues and fixed them before restoring the milestone: action-noise trials now record the action actually applied to MuJoCo, and gravity remains at the perturbed value across post-onset episode resets.
+- The documented final output path is now `outputs/reproduction/results.json`; `scripts/run.sh`, `scripts/method.sh`, `scripts/reproduce.sh`, `scripts/evaluate.sh`, and `scoring/TARGETS.md` are aligned to that path.
 
 ## Remaining
 
 - Higher milestones would require broader training budgets: more seeds, longer SAC/PPO training, and closer matching to the paper's reported agent checkpoints and rollout counts.
+- A fresh scale-3 job is pending after the stream-consistency fixes. Its result should replace the pre-fix `outputs/core_scale3` score and determine whether `secondary_claims` can be restored.
 - The current environment is packaged as a reusable benchmark: future agents can improve the method while keeping the same artifact format and evaluator.
-- The current stopping milestone is `secondary_claims`: the central claim, stable nominal coupling, and diagnostic channel complementarity are reproduced at reduced scale, but not enough of the paper's full 21-agent/168-trial study is covered to claim `majority`.
+- If the corrected scale-3 run preserves the IDT-over-reward advantage plus stable coupling and channel complementarity, restore `secondary_claims`. Higher milestones would require substantially more seeds, longer training, and closer matching to the paper's 21-agent/168-trial full setting.
 
 ## Issues
 
 - The login environment lacks numpy, gymnasium, MuJoCo, and Stable-Baselines3, so runtime checks must occur inside the compute container.
 - The smoke run was intentionally too small to establish the detection-coverage claim; it only justifies `method_runs`.
 - The scale-3 result is below the paper's reported `89.3%` IDT detection rate, likely due to reduced training steps and fewer rollouts. It remains well above reward monitoring while preserving the no-reward-access constraint.
+- `validate.py` is mounted read-only in this workspace, so its blind spot around missing score experiments could not be patched directly. The evaluator now emits all reference experiments from trial records, and `python validate.py --compare` still provides the structural comparison.
 
 ## Deviations from Paper
 
