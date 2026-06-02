@@ -24,4 +24,4 @@
 - Reproduced secondary claims at reduced scale: nominal `P = 0.312 ± 0.015` remains stable and below the `0.5` bound, and the IDT channel union exceeds every individual diagnostic channel in coverage and latency.
 
 ## Stop Justification
-- Completed at milestone `secondary_claims`. Higher milestones would require substantially longer training and more seeds to approach the paper's 21 trained agents and 168 full-scale trials.
+- Completed at milestone `secondary_claims`.
