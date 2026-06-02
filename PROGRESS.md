@@ -25,18 +25,24 @@
 - Scale-2 latency: IDT `23` windows versus reward `64.5` windows.
 - Scale-2 stable coupling: `P = 0.315`, `std = 0.016`, no classical-bound violations.
 - Scale-2 diagnostics: channel union `65.625%`; individual channels ranged from `46.875%` to `65.625%`. The larger setting preserves the IDT-over-reward advantage but reveals weaker PPO seed-1 sensitivity.
+- Continuation audit found the implementation and evaluator trustworthy: method code implements the paper's IDT metric/detection procedure, and eval code independently aggregates method artifacts without importing `method/`.
+- Scale-3 job (`outputs/core_scale3/results.json`) completed successfully on SAC/PPO, seeds 0, 1, and 2, all eight perturbations (`48` trials).
+- Scale-3 detection: IDT `75.0%` versus reward `45.83%`.
+- Scale-3 latency: IDT `49.0` windows versus reward `72.0` windows.
+- Scale-3 stable coupling: `P = 0.312`, `std = 0.015`, no classical-bound violations.
+- Scale-3 diagnostics reproduce complementarity: union detection `75.0%`, higher than every individual channel (`41.67%` to `64.58%`), and union latency `49.0`, lower than every individual channel (`56.0` to `73.5`).
 
 ## Remaining
 
 - Higher milestones would require broader training budgets: more seeds, longer SAC/PPO training, and closer matching to the paper's reported agent checkpoints and rollout counts.
 - The current environment is packaged as a reusable benchmark: future agents can improve the method while keeping the same artifact format and evaluator.
-- The current stopping milestone is `core_claim_plus`: the central claim is reproduced on more than the minimum setting, but not enough of the paper's full 21-agent/168-trial study is covered to claim `majority`.
+- The current stopping milestone is `secondary_claims`: the central claim, stable nominal coupling, and diagnostic channel complementarity are reproduced at reduced scale, but not enough of the paper's full 21-agent/168-trial study is covered to claim `majority`.
 
 ## Issues
 
 - The login environment lacks numpy, gymnasium, MuJoCo, and Stable-Baselines3, so runtime checks must occur inside the compute container.
 - The smoke run was intentionally too small to establish the detection-coverage claim; it only justifies `method_runs`.
-- The scale-2 result is below the paper's reported `89.3%` IDT detection rate, likely due to reduced training steps and fewer rollouts. It remains above reward monitoring while preserving the no-reward-access constraint.
+- The scale-3 result is below the paper's reported `89.3%` IDT detection rate, likely due to reduced training steps and fewer rollouts. It remains well above reward monitoring while preserving the no-reward-access constraint.
 
 ## Deviations from Paper
 

@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: false
-milestone: core_claim_plus
-notes: "Audit passed; extending the IDT-vs-reward HalfCheetah reproduction from two to three SAC/PPO seeds over all eight perturbations."
+milestone: secondary_claims
+notes: "Audit passed and three-seed SAC/PPO HalfCheetah run completed. IDT beats reward on detection and latency, stable P remains below 0.5, and channel union outperforms individual diagnostics."
