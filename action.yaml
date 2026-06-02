@@ -1,8 +1,9 @@
-# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+# This iteration writes files only — do NOT submit compute jobs.
+# Once you set action to 'done', STOP immediately.
+# Do NOT sleep, poll, or wait. The system reads this file
+# only after your turn ends.
+action: pending
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Corrected scale-3 HalfCheetah IDT reproduction completed: IDT 79.17% detection vs reward 43.75%, latency 58 vs 83 windows, stable P=0.312±0.015, and diagnostic coverage complementarity restored. Stopping at secondary_claims because higher milestones need substantially broader training and rollout scale."
+notes: ""
