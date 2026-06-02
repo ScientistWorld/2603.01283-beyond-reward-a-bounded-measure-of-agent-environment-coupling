@@ -30,5 +30,5 @@
 action: submit
 gpus: 0
 test: false
-milestone: method_runs
-notes: "Scale-1 core experiment: train SAC and PPO for 50k steps each on seed 0, evaluate all eight HalfCheetah perturbations with IDT and reward monitors, and run validate.py --compare."
+milestone: core_claim
+notes: "Scale-2 experiment for core_claim_plus: SAC and PPO at 50k steps on seeds 0 and 1, all eight HalfCheetah perturbations, then validate.py --compare."
