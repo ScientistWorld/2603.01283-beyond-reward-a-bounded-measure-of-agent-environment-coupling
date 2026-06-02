@@ -1,26 +1,126 @@
+# Overview
+
+- **Paper ID:** 2603.01283
+- **Title:** Beyond Reward: A Bounded Measure of Agent-Environment Coupling
+- **Domain:** Reinforcement Learning / Deployment Monitoring
+- **TL;DR:** The paper proposes an information-theoretic digital twin that monitors closed-loop RL interaction quality and detects perturbations earlier than reward-based monitoring.
+
+## Short Summary
+
+The paper studies frozen SAC and PPO agents in MuJoCo HalfCheetah under sensor, actuator, gravity, and external-force perturbations. It defines bi-predictability as the fraction of observation-action-outcome information that is shared across the loop, then monitors this statistic and related entropy channels online. The reported results show substantially higher perturbation detection coverage and lower latency than a reward-only monitor.
+
+## Key Results
+
+- IDT union detection: 89.3% perturbation coverage versus 44.0% for reward monitoring.
+- Median detection latency: 42 windows for IDT versus 184 windows for reward.
+- Nominal trained-agent bi-predictability: approximately 0.33 ± 0.02, below the 0.5 classical bound.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can a deployed reinforcement-learning controller be monitored for changes in the quality of its closed-loop interaction with the environment before those changes are reliably visible in task reward?
+
+The setting is continuous-control deployment. A frozen policy acts in an environment, and the monitor observes the stream of current observations, actions, next observations, and optionally rewards. During deployment, perturbations may affect sensors, actuators, or environment dynamics. The goal is to detect these interaction degradations quickly and consistently.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Reward-based monitoring is often reactive: a deployment can drift or become poorly coupled before cumulative reward drops enough to trigger an alarm. Earlier detection enables fallback control, operator alerts, and future self-regulation while the policy is still operating.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution should detect a broad set of agent-side and environment-side perturbations at higher coverage and lower latency than a reward-only monitor, while remaining usable for frozen policies and matched time-window evaluation.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+The paper introduces bi-predictability, a bounded information-theoretic measure of agent-environment coupling, and an Information Digital Twin (IDT) monitor that computes it online from the `(S, A, S')` interaction stream.
+
+## Approach
+
+The IDT records current observations, actions, and next observations from a frozen RL policy. Continuous variables are z-score normalized from a nominal calibration period, discretized into three bins, grouped by HalfCheetah body part, and converted into empirical joint distributions over sliding windows.
+
+For each window, the monitor computes base-2 entropies, `MI(S,A;S')`, forward uncertainty `Hf = H(S'|S,A)`, backward uncertainty `Hb = H(S,A|S')`, predictive asymmetry `delta_h = Hf - Hb`, and `P = MI(S,A;S') / (H(S)+H(A)+H(S'))`. It calibrates each channel on nominal windows and flags a perturbation when any channel crosses a `±3σ` threshold. The union of `P`, `Hf`, `Hb`, and `delta_h` is the proposed detector.
+
+## Main Claims
+
+The primary claim is that IDT monitoring detects more deployment perturbations than reward monitoring and does so with lower latency, without requiring reward access. Secondary claims are that trained agents have stable nominal bi-predictability below the classical 0.5 bound and that the four diagnostic channels are complementary.
+
+---
+
+# Evaluation
+
+## Metrics
+
+- `detection_rate_pct`: percentage of perturbation trials where a monitor flags at least one post-perturbation window. Higher is better.
+- `median_latency_windows`: median number of sliding windows from perturbation onset to first detection among detected trials. Lower is better.
+- `reward_access`: whether the monitor requires reward values at evaluation time. Lower is better because the deployment-monitoring target is non-reward interaction health.
+- `baseline_p_mean`: average nominal coupling statistic during the calibration period. It is reported to check scale and stability.
+- `baseline_p_std`: standard deviation of the nominal coupling statistic during calibration. Lower is better for a stable monitor.
+- `classical_bound_violations`: whether the nominal coupling statistic exceeds the theoretical upper bound of 0.5. Lower is better.
+
+## Baselines and Targets
+
+The primary baseline is a reward monitor using the same sliding windows and the same three-standard-deviation thresholding protocol as the proposed non-reward monitor. The target is to improve perturbation detection coverage and latency while not requiring reward access.
+
+The diagnostic-channel target measures whether multiple monitored channels provide complementary detection coverage compared with any single channel or reward alone.
+
+## Evaluation Protocol
+
+Evaluate frozen SAC and PPO agents in `HalfCheetah-v4`. A calibration period is collected under nominal operation, then each trial introduces one perturbation affecting actions, observations, gravity, or external torso force. Metrics are computed over 300-step windows with stride 50. Thresholds are calibrated from pre-perturbation windows and detection is measured only on post-perturbation windows.
+
+The reproduction uses fewer seeds and training steps than the paper by default, but keeps the evaluation procedure, perturbation families, windowing, and threshold rule fixed.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 11m | **GPU**: 0.0h
+- **Jobs**: 3 total (3 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 00:58] - none
+- Read the paper and identified the core method as IDT monitoring over `(S, A, S')` streams.
+- Implemented the IDT computation: z-score normalization, three-bin discretization, HalfCheetah body grouping, entropy/MI channels, and `±3σ` detection.
+- Implemented the scaled HalfCheetah SAC/PPO perturbation experiment and artifact-based evaluator.
+- Prepared a CPU smoke job; milestone remains `none` until the job runs successfully.
+
+### [2026-06-02 01:10] - method_runs
+- CPU smoke job completed successfully end-to-end.
+- The paper's actual IDT algorithm ran on HalfCheetah transition streams and produced `scoring/scores.json`.
+- Smoke results: nominal `P = 0.336`, IDT detected 1/3 perturbations with latency 4 windows, reward detected 1/3 with latency 8 windows.
+- Core claim is not yet supported because IDT and reward had equal detection coverage on the tiny smoke setting.
+
+### [2026-06-02 01:18] - core_claim
+- Scale-1 job completed successfully on SAC and PPO, seed 0, all eight perturbations.
+- IDT detected 81.25% of perturbations versus 56.25% for reward monitoring.
+- IDT median latency was 45 windows versus 116 windows for reward monitoring.
+- Nominal baseline coupling remained below the bound: `P = 0.318`, `std = 0.012`, bound violations `0`.
+
+### [2026-06-02 01:47] - core_claim_plus
+- Scale-2 job completed successfully on SAC and PPO, seeds 0 and 1, all eight perturbations.
+- IDT detected 65.625% of perturbations versus 50.0% for reward monitoring.
+- IDT median latency was 23 windows versus 64.5 windows for reward monitoring.
+- Nominal baseline coupling remained stable and below the bound: `P = 0.315`, `std = 0.016`, bound violations `0`.
+- The expanded run is weaker than the seed-0 run, especially for PPO seed 1, but still supports the core claim across an additional seed setting.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim_plus`.

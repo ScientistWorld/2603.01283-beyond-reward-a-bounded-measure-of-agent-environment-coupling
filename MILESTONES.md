@@ -30,4 +30,4 @@
 - The expanded run is weaker than the seed-0 run, especially for PPO seed 1, but still supports the core claim across an additional seed setting.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the reusable environment is packaged, validation passes, and the expanded two-seed run supports the core IDT detection claim. Higher milestones would require substantially broader training and rollout budgets.
+- Completed at milestone `core_claim_plus`.
