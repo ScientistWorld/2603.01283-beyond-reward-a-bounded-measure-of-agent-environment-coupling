@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Run evaluate_{train,test}.sh against outputs/reproduction/results.json and populate scores_{train,test}.json."
+notes: "Seed-level stratified train/test split; 21 train metric values, 21 test metric values; IDT detection 81.25% train vs 87.5% test with stable baseline-p and non-identical channel metrics. Caveat: reward monitor is strong on test latency but keeps reward_access penalty."
