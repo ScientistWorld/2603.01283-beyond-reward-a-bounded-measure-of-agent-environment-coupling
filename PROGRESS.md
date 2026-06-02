@@ -7,6 +7,7 @@
 - `method/rl_experiment.py` trains or loads frozen SAC/PPO policies, rolls out HalfCheetah perturbation trials, computes IDT and reward detections, and writes `outputs/<run>/results.json`.
 - `eval/evaluate_outputs.py` converts method artifacts into `scoring/scores.json` without importing `method/`.
 - Scripts are wired for download, method execution, evaluation, and reproduction.
+- `python validate.py --compare` passes with clean structure checks: `eval/` does not import `method/`, evaluation reads method artifacts, and committed code does not depend on `shared/` paths.
 
 ## Results
 
@@ -29,6 +30,7 @@
 
 - Higher milestones would require broader training budgets: more seeds, longer SAC/PPO training, and closer matching to the paper's reported agent checkpoints and rollout counts.
 - The current environment is packaged as a reusable benchmark: future agents can improve the method while keeping the same artifact format and evaluator.
+- The current stopping milestone is `core_claim_plus`: the central claim is reproduced on more than the minimum setting, but not enough of the paper's full 21-agent/168-trial study is covered to claim `majority`.
 
 ## Issues
 
