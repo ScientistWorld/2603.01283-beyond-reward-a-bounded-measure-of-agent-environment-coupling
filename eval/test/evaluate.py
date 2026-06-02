@@ -1,8 +1,8 @@
 """Score the held-out test slice of a method output artifact.
 
 The test evaluator uses the same artifact interface as the visible train
-evaluator, but it selects the complementary held-out trial slice and writes a
-test-specific provenance marker.
+evaluator, but it excludes visible-train trials before applying a held-out
+selection salt and writing a test-specific provenance marker.
 """
 
 from __future__ import annotations
@@ -11,6 +11,7 @@ import argparse
 import copy
 import hashlib
 import json
+import math
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -20,6 +21,8 @@ from eval import evaluate_outputs
 
 JsonDict = dict[str, Any]
 SLICE_NAME = "test"
+TRAIN_SELECTION_SALT = "researchgym-2603.01283-visible-train-v2"
+TEST_SELECTION_SALT = "researchgym-2603.01283-heldout-test-v2"
 
 
 def _load_json(path: Path) -> JsonDict:
@@ -33,8 +36,9 @@ def _load_json(path: Path) -> JsonDict:
     return data
 
 
-def _stable_digest(value: Any) -> str:
+def _stable_digest(value: Any, salt: str) -> str:
     encoded = json.dumps(value, sort_keys=True, default=str, separators=(",", ":"))
+    encoded = f"{salt}:{encoded}"
     return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
 
 
@@ -44,11 +48,17 @@ def _group_key(trial: JsonDict) -> tuple[str, str]:
     return (str(trial.get("algo", "__unknown_algo__")), str(trial.get("perturbation", "__unknown_perturbation__")))
 
 
-def _sort_key(trial: JsonDict) -> tuple[str, str, str]:
-    return (str(trial.get("seed", "__unknown_seed__")), str(trial.get("perturbation", "")), _stable_digest(trial))
+def _sort_key(trial: JsonDict, salt: str) -> tuple[str, str]:
+    return (_stable_digest(trial, salt), str(trial.get("seed", "__unknown_seed__")))
 
 
-def _select_trials(trials: list[JsonDict], slice_name: str) -> list[JsonDict]:
+def _slice_count(group_size: int) -> int:
+    if group_size < 2:
+        raise ValueError("train/test evaluation requires at least two trials per split group")
+    return max(1, math.floor(group_size / 3))
+
+
+def _select_trials(trials: list[JsonDict]) -> list[JsonDict]:
     if len(trials) < 2:
         raise ValueError("train/test evaluation requires at least two trial records")
 
@@ -57,15 +67,18 @@ def _select_trials(trials: list[JsonDict], slice_name: str) -> list[JsonDict]:
         groups[_group_key(trial)].append(trial)
 
     selected: list[JsonDict] = []
-    for group_index, group in enumerate(sorted(groups)):
-        group_trials = sorted(groups[group], key=_sort_key)
-        for position, trial in enumerate(group_trials):
-            in_train = (position + group_index) % 2 == 0
-            if (slice_name == "train" and in_train) or (slice_name == "test" and not in_train):
-                selected.append(trial)
+    for group in sorted(groups):
+        group_trials = sorted(groups[group], key=lambda trial: _sort_key(trial, TRAIN_SELECTION_SALT))
+        slice_count = _slice_count(len(group_trials))
+        heldout_pool = group_trials[slice_count:]
+        if len(heldout_pool) < slice_count:
+            raise ValueError(f"not enough held-out trials for split group {group!r}")
+        selected.extend(
+            sorted(heldout_pool, key=lambda trial: _sort_key(trial, TEST_SELECTION_SALT))[:slice_count]
+        )
 
     if not selected:
-        raise ValueError(f"{slice_name} split selected no trials")
+        raise ValueError("test split selected no trials")
     return selected
 
 
@@ -82,7 +95,7 @@ def _slice_artifact(artifact: JsonDict, slice_name: str) -> JsonDict:
         trials.append(trial)
 
     sliced = copy.deepcopy(artifact)
-    sliced["trials"] = _select_trials(trials, slice_name)
+    sliced["trials"] = _select_trials(trials)
     sliced["_evaluation_slice"] = slice_name
     return sliced
 
@@ -144,6 +157,7 @@ def evaluate(input_path: Path, output_path: Path, train_scores_path: Path | None
         "slice_trials": len(sliced["trials"]),
         "total_trials": len(artifact["trials"]),
         "scored_from": "trials",
+        "split_strategy": "held-out salted one-third stratified by algorithm and perturbation",
     }
     if train_scores_path is not None and train_scores_path.exists():
         scores["_provenance"]["matched_train_scores"] = str(train_scores_path)

@@ -1,13 +1,25 @@
 {
   "experiments": {
     "perturbation_detection": {
-      "description": "Perturbation detection on HalfCheetah-v4 deployment shifts; paper reports IDT union versus reward monitoring.",
+      "description": "Perturbation detection on HalfCheetah-v4 deployment shifts using IDT union versus reward monitoring.",
       "weight": 0.55,
       "primary_metric": "detection_rate_pct",
       "metrics": {
-        "detection_rate_pct": {"higher_is_better": true, "coefficient": 1.0},
-        "median_latency_windows": {"higher_is_better": false, "coefficient": -0.5},
-        "reward_access": {"higher_is_better": false, "coefficient": -0.2}
+        "detection_rate_pct": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Percentage of perturbation trials detected by the monitor."
+        },
+        "median_latency_windows": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Median number of fixed stride windows from perturbation onset to first detection among detected trials."
+        },
+        "reward_access": {
+          "higher_is_better": false,
+          "coefficient": -0.35,
+          "description": "Penalty for monitors that require reward values, preserving the reward-free deployment constraint."
+        }
       },
       "results": {
         "reward_monitor": {
@@ -29,8 +41,16 @@
       "weight": 0.30,
       "primary_metric": "detection_rate_pct",
       "metrics": {
-        "detection_rate_pct": {"higher_is_better": true, "coefficient": 1.0},
-        "median_latency_windows": {"higher_is_better": false, "coefficient": -0.4}
+        "detection_rate_pct": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Percentage of perturbation trials detected by each diagnostic channel or by the channel union."
+        },
+        "median_latency_windows": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Median fixed-window detection delay for each diagnostic channel or channel union."
+        }
       },
       "results": {
         "idt_union": {"type": "proposed", "detection_rate_pct": 89.3, "median_latency_windows": 42},
@@ -46,9 +66,21 @@
       "weight": 0.15,
       "primary_metric": "baseline_p_mean",
       "metrics": {
-        "baseline_p_mean": {"higher_is_better": true, "coefficient": 0.4},
-        "baseline_p_std": {"higher_is_better": false, "coefficient": -0.2},
-        "classical_bound_violations": {"higher_is_better": false, "coefficient": -1.0}
+        "baseline_p_mean": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Informational nominal bi-predictability level; bound compliance is scored separately to avoid rewarding a specific reference value."
+        },
+        "baseline_p_std": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean nominal bi-predictability variability across calibration windows, penalizing unstable baselines."
+        },
+        "classical_bound_violations": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Indicator that nominal bi-predictability exceeds the classical 0.5 upper bound."
+        }
       },
       "results": {
         "idt_monitor": {
