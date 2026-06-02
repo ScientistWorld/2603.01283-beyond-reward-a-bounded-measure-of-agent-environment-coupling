@@ -22,4 +22,4 @@
 - Reproduced diagnostic-channel complementarity in coverage: the IDT channel union detected more trials than any individual channel; latency complementarity was partial because `Hb` was faster but much lower coverage.
 
 ## Stop Justification
-- Stopped at `secondary_claims`. The corrected reduced-scale reproduction supports the core claim and two secondary claims; higher milestones would require substantially broader training and rollout budgets to match the paper's 21-agent/168-trial setting.
+- Completed at milestone `secondary_claims`.
