@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
-notes: "Seed-level stratified train/test split; 21 train metric values, 21 test metric values; IDT detection 81.25% train vs 87.5% test with stable baseline-p and non-identical channel metrics. Caveat: reward monitor is strong on test latency but keeps reward_access penalty."
+milestone: secondary_claims
+notes: "Reached secondary_claims: corrected 48-trial SAC/PPO reproduction supports the core IDT-over-reward claim (79.17% vs 43.75% detection; 58 vs 83 latency; reward_access 0 vs 1), stable coupling stays below the 0.5 bound, and train/test split scores are populated."
