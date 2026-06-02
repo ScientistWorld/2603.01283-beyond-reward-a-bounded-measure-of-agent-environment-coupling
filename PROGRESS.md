@@ -33,13 +33,17 @@
 - Scale-3 diagnostics reproduce complementarity: union detection `75.0%`, higher than every individual channel (`41.67%` to `64.58%`), and union latency `49.0`, lower than every individual channel (`56.0` to `73.5`).
 - Continuation audit found two runner issues and fixed them before restoring the milestone: action-noise trials now record the action actually applied to MuJoCo, and gravity remains at the perturbed value across post-onset episode resets.
 - The documented final output path is now `outputs/reproduction/results.json`; `scripts/run.sh`, `scripts/method.sh`, `scripts/reproduce.sh`, `scripts/evaluate.sh`, and `scoring/TARGETS.md` are aligned to that path.
+- Corrected scale-3 job (`outputs/reproduction/results.json`) completed successfully after the stream-consistency fixes, covering SAC/PPO, seeds 0, 1, and 2, all eight perturbations, and `48` trials.
+- Corrected scale-3 detection: IDT `79.17%` versus reward `43.75%`.
+- Corrected scale-3 latency: IDT `58.0` windows versus reward `83.0` windows.
+- Corrected scale-3 stable coupling: `P = 0.312`, `std = 0.015`, no classical-bound violations.
+- Corrected scale-3 diagnostics: channel union detection `79.17%`, higher than every individual channel (`41.67%` to `58.33%`). Union latency is lower than `P`, `Hf`, and `delta_h`, but `Hb` detects faster at much lower coverage (`41.67%`), so the latency side of diagnostic complementarity is partial.
 
 ## Remaining
 
 - Higher milestones would require broader training budgets: more seeds, longer SAC/PPO training, and closer matching to the paper's reported agent checkpoints and rollout counts.
-- A fresh scale-3 job is pending after the stream-consistency fixes. Its result should replace the pre-fix `outputs/core_scale3` score and determine whether `secondary_claims` can be restored.
 - The current environment is packaged as a reusable benchmark: future agents can improve the method while keeping the same artifact format and evaluator.
-- If the corrected scale-3 run preserves the IDT-over-reward advantage plus stable coupling and channel complementarity, restore `secondary_claims`. Higher milestones would require substantially more seeds, longer training, and closer matching to the paper's 21-agent/168-trial full setting.
+- `secondary_claims` is restored based on the corrected reproduction. Higher milestones would require substantially more seeds, longer training, and closer matching to the paper's 21-agent/168-trial full setting.
 
 ## Issues
 

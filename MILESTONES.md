@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -15,5 +15,11 @@
 - Strengthened evaluation to recompute scores from per-trial artifacts instead of trusting method-authored aggregate scores.
 - Submitted a fresh scale-3 reproduction job to regenerate scores after the fixes.
 
+### [2026-06-02 03:41] - secondary_claims
+- Corrected scale-3 job completed successfully on SAC/PPO, seeds 0, 1, and 2, across all eight HalfCheetah perturbations.
+- Restored `secondary_claims`: IDT detected `79.17%` of perturbation trials versus reward at `43.75%`, with median latency `58` versus `83` windows and no reward-access requirement.
+- Reproduced stable bounded coupling with nominal `P = 0.312 ± 0.015` and no classical-bound violations.
+- Reproduced diagnostic-channel complementarity in coverage: the IDT channel union detected more trials than any individual channel; latency complementarity was partial because `Hb` was faster but much lower coverage.
+
 ## Stop Justification
-- Not stopped; a fresh job is pending to verify the corrected runner and restore or revise the milestone.
+- Stopped at `secondary_claims`. The corrected reduced-scale reproduction supports the core claim and two secondary claims; higher milestones would require substantially broader training and rollout budgets to match the paper's 21-agent/168-trial setting.
