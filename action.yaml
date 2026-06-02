@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: none
-notes: "Implemented eval-only output aggregation CLI; no job submission needed."
+notes: "CPU smoke job: install dependencies, train a small SAC HalfCheetah policy, run IDT on three perturbations, write scoring/scores.json, and validate comparison."
