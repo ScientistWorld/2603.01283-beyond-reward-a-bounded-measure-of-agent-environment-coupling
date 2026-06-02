@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Final verification rechecked with python validate.py --compare; workspace remains ready for gym use at secondary_claims."
+notes: "Final verification passed at secondary_claims; method-agnostic docs and generated trajectory cleanup updated."

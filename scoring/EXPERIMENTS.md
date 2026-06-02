@@ -10,4 +10,4 @@ Tests whether monitoring multiple diagnostic signals improves coverage and laten
 
 ## stable_coupling
 
-Tests whether the nominal calibration period produces a stable interaction-health signal on the expected scale and respects the theoretical bound used in the paper's claim.
+Tests whether the nominal calibration period produces a stable monitor signal on its expected scale and stays within the declared valid range. This is a calibration-quality check for the supplied benchmark result, not a requirement that every future method use the same internal signal.

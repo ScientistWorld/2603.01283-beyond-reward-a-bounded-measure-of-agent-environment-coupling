@@ -28,5 +28,10 @@
 - Fixed train/test slice selection to hash stable trial metadata rather than method result values.
 - Re-ran `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python validate.py --compare`; all checks passed.
 
+### [2026-06-02 04:44] - secondary_claims
+- Final verification rechecked method/problem separation, scoring coefficients, train/test slicing, download portability, and validation.
+- Kept `secondary_claims`: reduced-scale scores still support the core detection claim and secondary calibration/channel claims.
+- Noted that root `README.md` and `manifest.json` are busy device-node mounts in this session; the benchmark code, scoring files, scripts, and documentation remain valid.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.
