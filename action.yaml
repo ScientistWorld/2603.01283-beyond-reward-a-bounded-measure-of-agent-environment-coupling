@@ -1,9 +1,4 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
-milestone: secondary_claims
-notes: "Improvements: hid test selection behind a separate held-out salt, kept train/test stratified by algorithm and perturbation, added metric descriptions, strengthened reward-access penalty, made baseline_p_mean informational. Notes: see DESIGN_NOTES.md for runtime caveats."
+notes: "Run evaluate_{train,test}.sh against outputs/reproduction/results.json and populate scores_{train,test}.json."
