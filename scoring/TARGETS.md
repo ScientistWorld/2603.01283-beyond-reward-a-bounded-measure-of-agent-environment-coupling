@@ -18,7 +18,7 @@ Tests whether the monitoring signal benefits from multiple complementary channel
 ## Constraint: stable_coupling
 
 Checks that the nominal calibration signal remains stable and below its theoretical upper bound.
-- **Metric**: `baseline_p_mean` (reported for scale)
-- **Constraint metric**: `baseline_p_std` (lower is better)
+- **Metric**: `baseline_p_mean` (reported for the supplied reference monitor's signal scale; not directly optimized)
+- **Constraint metric**: `baseline_p_std` (lower is better for calibration stability)
 - **Constraint metric**: `classical_bound_violations` (lower is better)
 - **How to run**: `bash scripts/evaluate.sh outputs/reproduction/results.json scoring/scores.json`

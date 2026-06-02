@@ -48,7 +48,12 @@ def _group_key(trial: JsonDict) -> tuple[str, str]:
 
 
 def _sort_key(trial: JsonDict, salt: str) -> tuple[str, str]:
-    return (_stable_digest(trial, salt), str(trial.get("seed", "__unknown_seed__")))
+    identity = {
+        "algo": trial.get("algo", "__unknown_algo__"),
+        "seed": trial.get("seed", "__unknown_seed__"),
+        "perturbation": trial.get("perturbation", "__unknown_perturbation__"),
+    }
+    return (_stable_digest(identity, salt), str(trial.get("seed", "__unknown_seed__")))
 
 
 def _slice_count(group_size: int) -> int:

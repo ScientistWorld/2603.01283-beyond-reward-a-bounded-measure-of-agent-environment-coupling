@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Final validation passed with python validate.py --compare. Reduced-scale IDT reproduction supports the core detection claim and secondary stable-coupling/diagnostic-channel claims."
+notes: "Final verification passed; cleaned generated artifacts, fixed method-agnostic docs and stable train/test slicing. Ready for gym use at secondary_claims."

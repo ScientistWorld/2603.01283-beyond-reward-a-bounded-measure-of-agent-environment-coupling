@@ -21,5 +21,12 @@
 - Reproduced stable bounded coupling with nominal `P = 0.312 ± 0.015` and no classical-bound violations.
 - Reproduced diagnostic-channel complementarity in coverage: the IDT channel union detected more trials than any individual channel; latency complementarity was partial because `Hb` was faster but much lower coverage.
 
+### [2026-06-02 04:20] - secondary_claims
+- Final verification kept the milestone at `secondary_claims`.
+- Cleaned tracked generated job and trajectory artifacts from git.
+- Removed method-specific details from the method-agnostic evaluation briefing.
+- Fixed train/test slice selection to hash stable trial metadata rather than method result values.
+- Re-ran `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python validate.py --compare`; all checks passed.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.
