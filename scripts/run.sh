@@ -14,13 +14,13 @@ set -e
 cd /home/user
 
 TIMESTEPS=50000 \
-SEEDS=0,1 \
+SEEDS=0,1,2 \
 ALGOS=sac,ppo \
 EPISODES=20 \
 EPISODE_STEPS=1000 \
 PERTURB_EPISODE=6 \
 PERTURBATIONS=all \
-OUTPUT_DIR=outputs/core_scale2 \
+OUTPUT_DIR=outputs/core_scale3 \
 bash scripts/method.sh
 
 python validate.py --compare

@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Reproduced the core IDT-over-reward claim on SAC/PPO HalfCheetah over all eight perturbations and extended to two seeds. Validation passes; higher milestones need longer training and more seeds."
+notes: "Audit passed; extending the IDT-vs-reward HalfCheetah reproduction from two to three SAC/PPO seeds over all eight perturbations."
