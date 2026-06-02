@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: done
 gpus: 1
 test: false
-milestone: core_claim_plus
-notes: ""
+milestone: secondary_claims
+notes: "Validated packaged reproduction. Scale-3 run supports the core IDT-over-reward detection claim plus stable-coupling and diagnostic-channel secondary claims at reduced scale."
