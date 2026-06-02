@@ -225,6 +225,33 @@ The reproduction uses fewer seeds and training steps than the paper by default, 
 
 </details>
 
+### Iteration 6: gpt-5.5 (designer_stage_3)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 1m | **GPU**: 0.0h
+- **Jobs**: 6 total (6 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 02:54] - secondary_claims
+- Implemented and validated the paper's Information Digital Twin pipeline for HalfCheetah interaction streams.
+- Reproduced the core IDT-over-reward perturbation detection claim at reduced scale with SAC/PPO, three seeds, and all eight perturbations.
+- Reproduced secondary stable-coupling and diagnostic-channel complementarity claims at reduced scale.
+
+### [2026-06-02 03:20] - core_claim_plus
+- Continuation audit reset the milestone to `core_claim_plus`.
+- Found and fixed runner issues in action-noise stream recording and gravity persistence after perturbation onset.
+- Strengthened evaluation to recompute scores from per-trial artifacts instead of trusting method-authored aggregate scores.
+- Submitted a fresh scale-3 reproduction job to regenerate scores after the fixes.
+
+### [2026-06-02 03:41] - secondary_claims
+- Corrected scale-3 job completed successfully on SAC/PPO, seeds 0, 1, and 2, across all eight HalfCheetah perturbations.
+- Restored `secondary_claims`: IDT detected `79.17%` of perturbation trials versus reward at `43.75%`, with median latency `58` versus `83` windows and no reward-access requirement.
+- Reproduced stable bounded coupling with nominal `P = 0.312 ± 0.015` and no classical-bound violations.
+- Reproduced diagnostic-channel complementarity in coverage: the IDT channel union detected more trials than any individual channel; latency complementarity was partial because `Hb` was faster but much lower coverage.
+
+</details>
+
 
 ---
 
