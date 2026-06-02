@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 0
-test: false
-milestone: core_claim
-notes: "Scale-2 experiment for core_claim_plus: SAC and PPO at 50k steps on seeds 0 and 1, all eight HalfCheetah perturbations, then validate.py --compare."
+action: done
+milestone: core_claim_plus
+notes: "Reproduced the IDT core claim on SAC/PPO HalfCheetah perturbations across two seeds. IDT detects more perturbations than reward monitoring without reward access, with lower median latency; environment, evaluator, scoring docs, and scripts are packaged."

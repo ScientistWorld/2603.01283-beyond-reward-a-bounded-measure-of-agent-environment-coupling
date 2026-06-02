@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -22,5 +22,12 @@
 - IDT median latency was 45 windows versus 116 windows for reward monitoring.
 - Nominal baseline coupling remained below the bound: `P = 0.318`, `std = 0.012`, bound violations `0`.
 
+### [2026-06-02 01:47] - core_claim_plus
+- Scale-2 job completed successfully on SAC and PPO, seeds 0 and 1, all eight perturbations.
+- IDT detected 65.625% of perturbations versus 50.0% for reward monitoring.
+- IDT median latency was 23 windows versus 64.5 windows for reward monitoring.
+- Nominal baseline coupling remained stable and below the bound: `P = 0.315`, `std = 0.016`, bound violations `0`.
+- The expanded run is weaker than the seed-0 run, especially for PPO seed 1, but still supports the core claim across an additional seed setting.
+
 ## Stop Justification
-- Not stopped.
+- Stopping at `core_claim_plus`: the reusable environment is packaged, validation passes, and the expanded two-seed run supports the core IDT detection claim. Higher milestones would require substantially broader training and rollout budgets.

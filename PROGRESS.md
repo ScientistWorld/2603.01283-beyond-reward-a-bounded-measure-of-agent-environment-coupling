@@ -19,17 +19,22 @@
 - Scale-1 latency: IDT `45` windows versus reward `116` windows.
 - Scale-1 stable coupling: `P = 0.318`, `std = 0.012`, no classical-bound violations.
 - Diagnostic complementarity improved: union detection `81.25%`; individual channels ranged from `50.0%` to `81.25%`.
+- Scale-2 job (`outputs/core_scale2/results.json`) completed successfully on SAC/PPO, seeds 0 and 1, all eight perturbations.
+- Scale-2 detection: IDT `65.625%` versus reward `50.0%`.
+- Scale-2 latency: IDT `23` windows versus reward `64.5` windows.
+- Scale-2 stable coupling: `P = 0.315`, `std = 0.016`, no classical-bound violations.
+- Scale-2 diagnostics: channel union `65.625%`; individual channels ranged from `46.875%` to `65.625%`. The larger setting preserves the IDT-over-reward advantage but reveals weaker PPO seed-1 sensitivity.
 
 ## Remaining
 
-- Run a second scaled job with two seeds to test whether the core claim is stable beyond one seed.
-- If the two-seed run preserves the IDT advantage, update to `core_claim_plus`.
-- Compare reproduced results with `scoring/reference.json` using `python validate.py --compare` after each job.
+- Higher milestones would require broader training budgets: more seeds, longer SAC/PPO training, and closer matching to the paper's reported agent checkpoints and rollout counts.
+- The current environment is packaged as a reusable benchmark: future agents can improve the method while keeping the same artifact format and evaluator.
 
 ## Issues
 
 - The login environment lacks numpy, gymnasium, MuJoCo, and Stable-Baselines3, so runtime checks must occur inside the compute container.
 - The smoke run was intentionally too small to establish the detection-coverage claim; it only justifies `method_runs`.
+- The scale-2 result is below the paper's reported `89.3%` IDT detection rate, likely due to reduced training steps and fewer rollouts. It remains above reward monitoring while preserving the no-reward-access constraint.
 
 ## Deviations from Paper
 
