@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Packaging audit passed: no external datasets or pretrained weights are required; download.sh creates data/downloads and all required assets are generated or package-provided."
+notes: "Final validation passed with python validate.py --compare. Reduced-scale IDT reproduction supports the core detection claim and secondary stable-coupling/diagnostic-channel claims."
