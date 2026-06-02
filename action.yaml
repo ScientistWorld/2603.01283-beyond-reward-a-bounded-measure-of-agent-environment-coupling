@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Reached secondary_claims: corrected 48-trial SAC/PPO reproduction supports the core IDT-over-reward claim (79.17% vs 43.75% detection; 58 vs 83 latency; reward_access 0 vs 1), stable coupling stays below the 0.5 bound, and train/test split scores are populated."
+notes: "Packaging audit passed: no external datasets or pretrained weights are required; download.sh creates data/downloads and all required assets are generated or package-provided."
