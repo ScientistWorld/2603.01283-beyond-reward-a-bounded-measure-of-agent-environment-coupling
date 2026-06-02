@@ -13,14 +13,14 @@ set -e
 
 cd /home/user
 
-TIMESTEPS=5000 \
+TIMESTEPS=50000 \
 SEEDS=0 \
-ALGOS=sac \
-EPISODES=8 \
+ALGOS=sac,ppo \
+EPISODES=20 \
 EPISODE_STEPS=1000 \
-PERTURB_EPISODE=3 \
-PERTURBATIONS=action_noise_3pct,obs_noise_3pct,gravity_110pct \
-OUTPUT_DIR=outputs/smoke \
+PERTURB_EPISODE=6 \
+PERTURBATIONS=all \
+OUTPUT_DIR=outputs/core_scale1 \
 bash scripts/method.sh
 
 python validate.py --compare

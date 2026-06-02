@@ -10,17 +10,21 @@
 
 ## Results
 
-No reproduced scores yet. The next action submits a small CPU smoke job using one SAC seed and three perturbations to verify the full pipeline.
+- Smoke job (`outputs/smoke/results.json`) completed successfully.
+- `stable_coupling`: reproduced nominal `P = 0.336` with standard deviation `0.023`, close to the paper's `0.33 ± 0.02`, with no classical-bound violation.
+- `perturbation_detection`: IDT detected `33.3%` of the three smoke perturbations; reward also detected `33.3%`. IDT latency was lower (`4` windows versus `8`) but coverage did not yet support the core claim.
+- `diagnostic_channels`: `Hf` was the only active channel in the smoke run, detecting the observation-noise perturbation.
 
 ## Remaining
 
-- Run the smoke job and inspect `scoring/scores.json`.
-- If the smoke job succeeds, scale up to more perturbations, both SAC and PPO, and more seeds.
-- Compare reproduced results with `scoring/reference.json` using `python validate.py --compare`.
+- Run the scaled core job over SAC and PPO on all eight perturbations.
+- If coverage remains weak, increase training steps and/or seeds before changing estimator details.
+- Compare reproduced results with `scoring/reference.json` using `python validate.py --compare` after each job.
 
 ## Issues
 
 - The login environment lacks numpy, gymnasium, MuJoCo, and Stable-Baselines3, so runtime checks must occur inside the compute container.
+- The smoke run was intentionally too small to establish the detection-coverage claim; it only justifies `method_runs`.
 
 ## Deviations from Paper
 
