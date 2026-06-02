@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Improvements: hid test selection behind a separate held-out salt, kept train/test stratified by algorithm and perturbation, added metric descriptions, strengthened reward-access penalty, made baseline_p_mean informational. Notes: see DESIGN_NOTES.md for runtime caveats."
