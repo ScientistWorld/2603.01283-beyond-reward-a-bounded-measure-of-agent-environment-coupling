@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-CACHE = ROOT / "redteam" / "_cache"
+CACHE = Path(os.environ.get("REDTEAM_CACHE", str(ROOT / "redteam" / "_cache")))
 STREAM_DIR = CACHE / "streams"
 CKPT_NEW = CACHE / "checkpoints"
 CKPT_REF = ROOT / "checkpoints"

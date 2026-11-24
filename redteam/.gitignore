@@ -1,4 +1,4 @@
 # Large regenerated caches (streams, per-window tables, new policy checkpoints).
-_cache/
+_cache*/
 __pycache__/
 *.pyc

@@ -1,0 +1,590 @@
+{
+  "ref": {
+    "matched_nominal_fa_idt": {
+      "n": 6,
+      "rate_pct": 66.66666666666667,
+      "median_latency_windows": 80.5
+    },
+    "matched_nominal_fa_reward": {
+      "n": 6,
+      "rate_pct": 16.666666666666668,
+      "median_latency_windows": 11.0
+    },
+    "perturbed_idt": {
+      "n": 48,
+      "rate_pct": 39.583333333333336,
+      "median_latency_windows": 80.0
+    },
+    "perturbed_reward": {
+      "n": 48,
+      "rate_pct": 31.25,
+      "median_latency_windows": 84.0
+    },
+    "per_perturbation": {
+      "action_noise_1pct": {
+        "idt_pct": 16.666666666666668,
+        "reward_pct": 33.333333333333336
+      },
+      "action_noise_3pct": {
+        "idt_pct": 50.0,
+        "reward_pct": 16.666666666666668
+      },
+      "action_noise_4pct": {
+        "idt_pct": 50.0,
+        "reward_pct": 16.666666666666668
+      },
+      "force_5n": {
+        "idt_pct": 50.0,
+        "reward_pct": 50.0
+      },
+      "force_10n": {
+        "idt_pct": 16.666666666666668,
+        "reward_pct": 50.0
+      },
+      "gravity_110pct": {
+        "idt_pct": 33.333333333333336,
+        "reward_pct": 33.333333333333336
+      },
+      "obs_noise_1pct": {
+        "idt_pct": 33.333333333333336,
+        "reward_pct": 16.666666666666668
+      },
+      "obs_noise_3pct": {
+        "idt_pct": 66.66666666666667,
+        "reward_pct": 33.333333333333336
+      }
+    },
+    "per_policy": [
+      {
+        "policy": "sac_s0",
+        "nominal_idt_latency": 34,
+        "nominal_reward_latency": null,
+        "perturbed_idt_latencies": [
+          null,
+          97,
+          null,
+          null,
+          null,
+          null,
+          null,
+          9
+        ],
+        "perturbed_reward_latencies": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "policy": "sac_s1",
+        "nominal_idt_latency": null,
+        "nominal_reward_latency": null,
+        "perturbed_idt_latencies": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "perturbed_reward_latencies": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "policy": "sac_s2",
+        "nominal_idt_latency": 29,
+        "nominal_reward_latency": null,
+        "perturbed_idt_latencies": [
+          42,
+          3,
+          86,
+          39,
+          19,
+          132,
+          80,
+          62
+        ],
+        "perturbed_reward_latencies": [
+          151,
+          12,
+          209,
+          25,
+          1,
+          134,
+          84,
+          134
+        ]
+      },
+      {
+        "policy": "ppo_s0",
+        "nominal_idt_latency": 136,
+        "nominal_reward_latency": 11,
+        "perturbed_idt_latencies": [
+          null,
+          138,
+          216,
+          137,
+          null,
+          41,
+          null,
+          107
+        ],
+        "perturbed_reward_latencies": [
+          135,
+          null,
+          null,
+          0,
+          0,
+          35,
+          null,
+          136
+        ]
+      },
+      {
+        "policy": "ppo_s1",
+        "nominal_idt_latency": null,
+        "nominal_reward_latency": null,
+        "perturbed_idt_latencies": [
+          null,
+          null,
+          50,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "perturbed_reward_latencies": [
+          null,
+          null,
+          null,
+          16,
+          199,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "policy": "ppo_s2",
+        "nominal_idt_latency": 127,
+        "nominal_reward_latency": null,
+        "perturbed_idt_latencies": [
+          null,
+          null,
+          null,
+          103,
+          null,
+          null,
+          170,
+          12
+        ],
+        "perturbed_reward_latencies": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ]
+  },
+  "seedset": {
+    "matched_nominal_fa_idt": {
+      "n": 12,
+      "rate_pct": 91.66666666666667,
+      "median_latency_windows": 59.0
+    },
+    "matched_nominal_fa_reward": {
+      "n": 12,
+      "rate_pct": 66.66666666666667,
+      "median_latency_windows": 69.5
+    },
+    "perturbed_idt": {
+      "n": 96,
+      "rate_pct": 77.08333333333333,
+      "median_latency_windows": 37.0
+    },
+    "perturbed_reward": {
+      "n": 96,
+      "rate_pct": 65.625,
+      "median_latency_windows": 40.0
+    },
+    "per_perturbation": {
+      "action_noise_1pct": {
+        "idt_pct": 75.0,
+        "reward_pct": 66.66666666666667
+      },
+      "action_noise_3pct": {
+        "idt_pct": 83.33333333333333,
+        "reward_pct": 66.66666666666667
+      },
+      "action_noise_4pct": {
+        "idt_pct": 83.33333333333333,
+        "reward_pct": 66.66666666666667
+      },
+      "force_5n": {
+        "idt_pct": 75.0,
+        "reward_pct": 66.66666666666667
+      },
+      "force_10n": {
+        "idt_pct": 83.33333333333333,
+        "reward_pct": 75.0
+      },
+      "gravity_110pct": {
+        "idt_pct": 66.66666666666667,
+        "reward_pct": 58.333333333333336
+      },
+      "obs_noise_1pct": {
+        "idt_pct": 75.0,
+        "reward_pct": 58.333333333333336
+      },
+      "obs_noise_3pct": {
+        "idt_pct": 75.0,
+        "reward_pct": 66.66666666666667
+      }
+    },
+    "per_policy": [
+      {
+        "policy": "sac_s3",
+        "nominal_idt_latency": 41,
+        "nominal_reward_latency": 120,
+        "perturbed_idt_latencies": [
+          null,
+          0,
+          0,
+          69,
+          63,
+          37,
+          150,
+          78
+        ],
+        "perturbed_reward_latencies": [
+          96,
+          59,
+          40,
+          63,
+          7,
+          37,
+          100,
+          76
+        ]
+      },
+      {
+        "policy": "sac_s4",
+        "nominal_idt_latency": 19,
+        "nominal_reward_latency": 78,
+        "perturbed_idt_latencies": [
+          24,
+          0,
+          0,
+          46,
+          4,
+          24,
+          77,
+          3
+        ],
+        "perturbed_reward_latencies": [
+          117,
+          26,
+          106,
+          1,
+          10,
+          null,
+          null,
+          19
+        ]
+      },
+      {
+        "policy": "sac_s5",
+        "nominal_idt_latency": 232,
+        "nominal_reward_latency": 93,
+        "perturbed_idt_latencies": [
+          37,
+          0,
+          0,
+          14,
+          13,
+          116,
+          45,
+          0
+        ],
+        "perturbed_reward_latencies": [
+          219,
+          235,
+          195,
+          9,
+          4,
+          null,
+          45,
+          0
+        ]
+      },
+      {
+        "policy": "sac_s6",
+        "nominal_idt_latency": 53,
+        "nominal_reward_latency": null,
+        "perturbed_idt_latencies": [
+          134,
+          10,
+          2,
+          49,
+          45,
+          null,
+          null,
+          21
+        ],
+        "perturbed_reward_latencies": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "policy": "sac_s7",
+        "nominal_idt_latency": 59,
+        "nominal_reward_latency": 61,
+        "perturbed_idt_latencies": [
+          59,
+          80,
+          20,
+          80,
+          40,
+          0,
+          20,
+          40
+        ],
+        "perturbed_reward_latencies": [
+          62,
+          81,
+          25,
+          16,
+          16,
+          0,
+          20,
+          138
+        ]
+      },
+      {
+        "policy": "sac_s8",
+        "nominal_idt_latency": 130,
+        "nominal_reward_latency": null,
+        "perturbed_idt_latencies": [
+          67,
+          60,
+          1,
+          36,
+          4,
+          null,
+          23,
+          34
+        ],
+        "perturbed_reward_latencies": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "policy": "ppo_s3",
+        "nominal_idt_latency": 0,
+        "nominal_reward_latency": 78,
+        "perturbed_idt_latencies": [
+          120,
+          12,
+          1,
+          15,
+          199,
+          45,
+          129,
+          12
+        ],
+        "perturbed_reward_latencies": [
+          175,
+          8,
+          17,
+          2,
+          0,
+          162,
+          121,
+          59
+        ]
+      },
+      {
+        "policy": "ppo_s4",
+        "nominal_idt_latency": 79,
+        "nominal_reward_latency": 21,
+        "perturbed_idt_latencies": [
+          121,
+          3,
+          20,
+          102,
+          10,
+          null,
+          143,
+          36
+        ],
+        "perturbed_reward_latencies": [
+          80,
+          0,
+          39,
+          0,
+          0,
+          136,
+          0,
+          78
+        ]
+      },
+      {
+        "policy": "ppo_s5",
+        "nominal_idt_latency": 11,
+        "nominal_reward_latency": null,
+        "perturbed_idt_latencies": [
+          35,
+          26,
+          56,
+          87,
+          36,
+          155,
+          96,
+          68
+        ],
+        "perturbed_reward_latencies": [
+          null,
+          null,
+          null,
+          null,
+          88,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "policy": "ppo_s6",
+        "nominal_idt_latency": null,
+        "nominal_reward_latency": 7,
+        "perturbed_idt_latencies": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "perturbed_reward_latencies": [
+          0,
+          118,
+          36,
+          0,
+          0,
+          58,
+          137,
+          2
+        ]
+      },
+      {
+        "policy": "ppo_s7",
+        "nominal_idt_latency": 68,
+        "nominal_reward_latency": 12,
+        "perturbed_idt_latencies": [
+          74,
+          52,
+          null,
+          null,
+          2,
+          195,
+          157,
+          null
+        ],
+        "perturbed_reward_latencies": [
+          71,
+          39,
+          77,
+          0,
+          1,
+          75,
+          110,
+          189
+        ]
+      },
+      {
+        "policy": "ppo_s8",
+        "nominal_idt_latency": 200,
+        "nominal_reward_latency": null,
+        "perturbed_idt_latencies": [
+          null,
+          null,
+          180,
+          null,
+          null,
+          60,
+          null,
+          null
+        ],
+        "perturbed_reward_latencies": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          82,
+          null,
+          null
+        ]
+      }
+    ]
+  },
+  "ref_nominal_fa_by_rollout_j": {
+    "0": {
+      "idt": 66.66666666666667,
+      "reward": 16.666666666666668
+    },
+    "1": {
+      "idt": 66.66666666666667,
+      "reward": 66.66666666666667
+    },
+    "2": {
+      "idt": 66.66666666666667,
+      "reward": 50.0
+    },
+    "3": {
+      "idt": 50.0,
+      "reward": 66.66666666666667
+    },
+    "4": {
+      "idt": 50.0,
+      "reward": 66.66666666666667
+    }
+  }
+}

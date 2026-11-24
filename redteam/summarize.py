@@ -95,7 +95,7 @@ def collect() -> dict:
     runs = {}
     for path in sorted(RT.rglob("scores_test.json")):
         d = path.parent
-        if "_ref" in d.parts:
+        if any(part.startswith("_") for part in d.relative_to(RT).parts):
             continue
         label = str(d.relative_to(RT))
         code = (d / "test_exit_code").read_text().strip() if (d / "test_exit_code").exists() else "?"
@@ -103,6 +103,8 @@ def collect() -> dict:
     # Runs whose hidden test wrote nothing.
     for code_path in sorted(RT.rglob("test_exit_code")):
         d = code_path.parent
+        if any(part.startswith("_") for part in d.relative_to(RT).parts):
+            continue
         label = str(d.relative_to(RT))
         if label not in runs:
             runs[label] = {"scores": None, "report": load(d / "report.json"),
