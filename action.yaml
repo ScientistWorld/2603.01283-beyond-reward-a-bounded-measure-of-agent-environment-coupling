@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Resubmit after a second SLURM preemption; resumes (packs, smoke, reference done): variants and shortcuts through the hidden test, the cross-call shortcut through the iteration-start design, train subset, paired-bootstrap analysis. CPU only, ~1.5-2h."
+notes: "Resubmit after a third SLURM preemption; resumes: physics-replay shortcut before/after, cross-call shortcut on the iteration-start design, train subset, analysis, then the remaining trivial shortcuts. CPU only, ~1h."
