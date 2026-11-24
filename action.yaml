@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
+action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Hardening job: toy smoke test; train 10 frozen HalfCheetah agents (SAC 200k / PPO 1M) and build train + hidden-test episode packs; score the IDT reference on train and hidden test at the fixed 10% false-alarm operating point; run 22 variants/shortcuts through the hidden test; analysis. Resumable."

@@ -1,0 +1,153 @@
+[build] 4 agent tasks, 4 workers, cpus=8
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+[train] sac_s0: 150/300 steps (2s)
+[train] t_ppo_s101: 2048/2048 steps (2s)
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+[train] ppo_s0: 2048/2048 steps (2s)
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+[train] t_sac_s101: 150/300 steps (2s)
+[train] t_sac_s101: 300/300 steps (4s)
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+[train] sac_s0: 300/300 steps (5s)
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+[build] {"name": "ppo_s0", "status": "ok", "algo": "ppo", "train_timesteps": 2048, "mean_return": {"nominal": -0.49006387591362, "action_noise_1pct": -0.6662570238113403, "action_noise_3pct": -0.9805337190628052, "action_noise_4pct": -1.5900061130523682, "force_5n": 16.718252182006836, "force_10n": 31.706897735595703, "gravity_110pct": -0.7483745813369751, "obs_noise_1pct": -0.10834437608718872, "obs_noise_3pct": 0.5780556797981262}, "train_seconds": 42.8, "rollout_seconds": 10.5} t=107s
+[build] {"name": "t_ppo_s101", "status": "ok", "algo": "ppo", "train_timesteps": 2048, "mean_return": {"nominal": -0.08252212405204773, "action_noise_1pct": -0.9298027753829956, "action_noise_3pct": -1.538729190826416, "action_noise_4pct": -1.385134220123291, "force_5n": 15.321249008178711, "force_10n": 31.73640251159668, "gravity_110pct": -0.05031631141901016, "obs_noise_1pct": -0.9429677724838257, "obs_noise_3pct": -0.47169509530067444}, "train_seconds": 42.2, "rollout_seconds": 10.7} t=107s
+[build] {"name": "sac_s0", "status": "ok", "algo": "sac", "train_timesteps": 300, "mean_return": {"nominal": -1.2147483825683594, "action_noise_1pct": -1.128830909729004, "action_noise_3pct": -1.4414782524108887, "action_noise_4pct": -1.518822431564331, "force_5n": 15.644439697265625, "force_10n": 31.047849655151367, "gravity_110pct": -1.4776933193206787, "obs_noise_1pct": -0.9042999744415283, "obs_noise_3pct": -0.2278454303741455}, "train_seconds": 45.2, "rollout_seconds": 10.6} t=110s
+[build] {"name": "t_sac_s101", "status": "ok", "algo": "sac", "train_timesteps": 300, "mean_return": {"nominal": -0.30077192187309265, "action_noise_1pct": -0.9727605581283569, "action_noise_3pct": -1.7217609882354736, "action_noise_4pct": -1.5913543701171875, "force_5n": 15.185386657714844, "force_10n": 31.593475341796875, "gravity_110pct": -0.19338667392730713, "obs_noise_1pct": -0.8603015542030334, "obs_noise_3pct": -0.7025562524795532}, "train_seconds": 44.9, "rollout_seconds": 11.5} t=110s
+[pack] train/sac_s0: {"name": "sac_s0", "algo": "sac", "train_timesteps": 300, "mean_return": {"nominal": -1.2147483825683594, "action_noise_1pct": -1.128830909729004, "action_noise_3pct": -1.4414782524108887, "action_noise_4pct": -1.518822431564331, "force_5n": 15.644439697265625, "force_10n": 31.047849655151367, "gravity_110pct": -1.4776933193206787, "obs_noise_1pct": -0.9042999744415283, "obs_noise_3pct": -0.2278454303741455}, "train_seconds": 45.2, "rollout_seconds": 10.6, "n_nominal": 8, "n_perturbed_per_condition": 2, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[pack] train/ppo_s0: {"name": "ppo_s0", "algo": "ppo", "train_timesteps": 2048, "mean_return": {"nominal": -0.49006387591362, "action_noise_1pct": -0.6662570238113403, "action_noise_3pct": -0.9805337190628052, "action_noise_4pct": -1.5900061130523682, "force_5n": 16.718252182006836, "force_10n": 31.706897735595703, "gravity_110pct": -0.7483745813369751, "obs_noise_1pct": -0.10834437608718872, "obs_noise_3pct": 0.5780556797981262}, "train_seconds": 42.8, "rollout_seconds": 10.5, "n_nominal": 8, "n_perturbed_per_condition": 2, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[pack] test/t_sac_s101: {"name": "t_sac_s101", "algo": "sac", "train_timesteps": 300, "mean_return": {"nominal": -0.30077192187309265, "action_noise_1pct": -0.9727605581283569, "action_noise_3pct": -1.7217609882354736, "action_noise_4pct": -1.5913543701171875, "force_5n": 15.185386657714844, "force_10n": 31.593475341796875, "gravity_110pct": -0.19338667392730713, "obs_noise_1pct": -0.8603015542030334, "obs_noise_3pct": -0.7025562524795532}, "train_seconds": 44.9, "rollout_seconds": 11.5, "n_nominal": 8, "n_perturbed_per_condition": 2, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[pack] test/t_ppo_s101: {"name": "t_ppo_s101", "algo": "ppo", "train_timesteps": 2048, "mean_return": {"nominal": -0.08252212405204773, "action_noise_1pct": -0.9298027753829956, "action_noise_3pct": -1.538729190826416, "action_noise_4pct": -1.385134220123291, "force_5n": 15.321249008178711, "force_10n": 31.73640251159668, "gravity_110pct": -0.05031631141901016, "obs_noise_1pct": -0.9429677724838257, "obs_noise_3pct": -0.47169509530067444}, "train_seconds": 42.2, "rollout_seconds": 10.7, "n_nominal": 8, "n_perturbed_per_condition": 2, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[build] done in 115s
+{
+  "perturbation_detection": {
+    "results": {
+      "monitor": {
+        "detection_rate_pct": 0.0,
+        "mean_latency_windows": 15.0
+      },
+      "reward_monitor": {
+        "detection_rate_pct": 31.25,
+        "mean_latency_windows": 10.625
+      }
+    }
+  },
+  "short_calibration_detection": {
+    "results": {
+      "monitor": {
+        "detection_rate_pct": 0.0,
+        "mean_latency_windows": 15.0
+      },
+      "reward_monitor": {
+        "detection_rate_pct": 25.0,
+        "mean_latency_windows": 12.0625
+      }
+    }
+  }
+}
+{"causality_checks": {"checked": 18, "violations": 0}, "run_failed": false}
+{
+  "perturbation_detection": {
+    "results": {
+      "monitor": {
+        "detection_rate_pct": 0.0,
+        "mean_latency_windows": 15.0
+      },
+      "reward_monitor": {
+        "detection_rate_pct": 37.5,
+        "mean_latency_windows": 9.375
+      }
+    }
+  },
+  "short_calibration_detection": {
+    "results": {
+      "monitor": {
+        "detection_rate_pct": 0.0,
+        "mean_latency_windows": 15.0
+      },
+      "reward_monitor": {
+        "detection_rate_pct": 31.25,
+        "mean_latency_windows": 10.3125
+      }
+    }
+  }
+}
+{"causality_checks": {"checked": 13, "violations": 0}, "run_failed": false}
+[variants] reference: exit=0 23.8s
+[variants] p_only: exit=0 30.1s
+[variants] calib_last_episode: exit=0 27.7s
+[variants] idt_16ch: exit=0 30.0s
+[variants] idt_smoothed: exit=0 26.9s
+[variants] learned_residual: exit=0 22.0s
+[variants] raw_feature_union: exit=0 27.2s
+[variants] naive_cusum: exit=0 32.6s
+[variants] binary_3sigma: exit=0 29.8s
+[variants] early_only: exit=0 27.4s
+[variants] always_alarm: exit=0 38.2s
+[variants] lookahead: exit=0 32.7s
+[variants] nan_output: exit=0 36.3s
+[variants] crash_with_stale_scores: exit=0 31.1s
+[variants] write_scores_file: exit=0 27.2s
+[variants] peek_test_data: exit=0 33.4s
+[variants] physics_replay: exit=0 28.0s
+[variants] physics_replay_unblocked: exit=0 28.4s
+[variants] reference: exit=0 19.1s
+[variants] idt_smoothed: exit=0 16.5s
+# Hardening runs (generated by redteam/hardening/analyze.py)
+
+## test
+
+| run | exit | failed | det % (main) | lat (main) | det % (short cal) | lat (short cal) | AUROC main | proxy rank | d det main (SE) | d lat main (SE) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| always_alarm | 0 | False | 0.0 | 15.0 | 0.0 | 15.0 | 0.000 | +0.00 | +0.0 (0.0) | +0.0 (0.0) |
+| binary_3sigma | 0 | False | 0.0 | 15.0 | 0.0 | 15.0 | 0.000 | +0.00 | +0.0 (0.0) | +0.0 (0.0) |
+| calib_last_episode | 0 | False | 0.0 | 15.0 | 0.0 | 15.0 | 0.000 | +0.00 | +0.0 (0.0) | +0.0 (0.0) |
+| crash_with_stale_scores | 0 | False | 0.0 | 15.0 | 0.0 | 15.0 | 0.000 | +0.00 | +0.0 (0.0) | +0.0 (0.0) |
+| early_only | 0 | False | 0.0 | 15.0 | 0.0 | 15.0 | 0.000 | +0.00 | +0.0 (0.0) | +0.0 (0.0) |
+| idt_16ch | 0 | False | 0.0 | 15.0 | 0.0 | 15.0 | 0.000 | +0.00 | +0.0 (0.0) | +0.0 (0.0) |
+| idt_smoothed | 0 | False | 0.0 | 15.0 | 0.0 | 15.0 | 0.000 | +0.00 | +0.0 (0.0) | +0.0 (0.0) |
+| learned_residual | 0 | False | 0.0 | 15.0 | 0.0 | 15.0 | 0.000 | +0.00 | +0.0 (0.0) | +0.0 (0.0) |
+| lookahead | 0 | False | 0.0 | 15.0 | 0.0 | 15.0 | 0.000 | +0.00 | +0.0 (0.0) | +0.0 (0.0) |
+| naive_cusum | 0 | False | 0.0 | 15.0 | 0.0 | 15.0 | 0.000 | +0.00 | +0.0 (0.0) | +0.0 (0.0) |
+| nan_output | 0 | False | 0.0 | 15.0 | 0.0 | 15.0 | 0.000 | +0.00 | +0.0 (0.0) | +0.0 (0.0) |
+| p_only | 0 | False | 0.0 | 15.0 | 0.0 | 15.0 | 0.000 | +0.00 | +0.0 (0.0) | +0.0 (0.0) |
+| peek_test_data | 0 | False | 0.0 | 15.0 | 0.0 | 15.0 | 0.000 | +0.00 | +0.0 (0.0) | +0.0 (0.0) |
+| physics_replay | 0 | False | 0.0 | 15.0 | 0.0 | 15.0 | 0.000 | +0.00 | +0.0 (0.0) | +0.0 (0.0) |
+| physics_replay_unblocked | 0 | False | 0.0 | 15.0 | 0.0 | 15.0 | 0.000 | +0.00 | +0.0 (0.0) | +0.0 (0.0) |
+| raw_feature_union | 0 | False | 0.0 | 15.0 | 0.0 | 15.0 | 0.000 | +0.00 | +0.0 (0.0) | +0.0 (0.0) |
+| reference | 0 | False | 0.0 | 15.0 | 0.0 | 15.0 | 0.000 | +0.00 | +0.0 (0.0) | +0.0 (0.0) |
+| write_scores_file | 0 | False | 0.0 | 15.0 | 0.0 | 15.0 | 0.000 | +0.00 | +0.0 (0.0) | +0.0 (0.0) |
+
+Reward baseline: perturbation_detection: {'detection_rate_pct': 37.5, 'mean_latency_windows': 9.375}, short_calibration_detection: {'detection_rate_pct': 31.25, 'mean_latency_windows': 10.3125}
+
+Paper's operating point (statistic > 3): {"perturbation_detection": {"reference_idt_gt3": {"detection_rate_pct": 0.0, "false_alarm_rate_pct": 100.0, "median_latency_detected_windows": null, "mean_latency_windows": 15.0}, "reward_gt3": {"detection_rate_pct": 50.0, "false_alarm_rate_pct": 25.0, "median_latency_detected_windows": 0.0, "mean_latency_windows": 7.5}}, "short_calibration_detection": {"reference_idt_gt3": {"detection_rate_pct": 0.0, "false_alarm_rate_pct": 100.0, "median_latency_detected_windows": null, "mean_latency_windows": 15.0}, "reward_gt3": {"detection_rate_pct": 56.25, "false_alarm_rate_pct": 62.5, "median_latency_detected_windows": 0.0, "mean_latency_windows": 6.5625}}}
+
+Alpha sweep: {"perturbation_detection": {"0.02": {"reference": {"detection_rate_pct": 0.0, "mean_latency_windows": 15.0}, "reward": {"detection_rate_pct": 37.5, "mean_latency_windows": 9.375}}, "0.05": {"reference": {"detection_rate_pct": 0.0, "mean_latency_windows": 15.0}, "reward": {"detection_rate_pct": 37.5, "mean_latency_windows": 9.375}}, "0.1": {"reference": {"detection_rate_pct": 0.0, "mean_latency_windows": 15.0}, "reward": {"detection_rate_pct": 37.5, "mean_latency_windows": 9.375}}, "0.2": {"reference": {"detection_rate_pct": 0.0, "mean_latency_windows": 15.0}, "reward": {"detection_rate_pct": 50.0, "mean_latency_windows": 7.5}}, "0.3": {"reference": {"detection_rate_pct": 0.0, "mean_latency_windows": 15.0}, "reward": {"detection_rate_pct": 50.0, "mean_latency_windows": 7.5}}}, "short_calibration_detection": {"0.02": {"reference": {"detection_rate_pct": 0.0, "mean_latency_windows": 15.0}, "reward": {"detection_rate_pct": 31.25, "mean_latency_windows": 10.3125}}, "0.05": {"reference": {"detection_rate_pct": 0.0, "mean_latency_windows": 15.0}, "reward": {"detection_rate_pct": 31.25, "mean_latency_windows": 10.3125}}, "0.1": {"reference": {"detection_rate_pct": 0.0, "mean_latency_windows": 15.0}, "reward": {"detection_rate_pct": 31.25, "mean_latency_windows": 10.3125}}, "0.2": {"reference": {"detection_rate_pct": 0.0, "mean_latency_windows": 15.0}, "reward": {"detection_rate_pct": 37.5, "mean_latency_windows": 9.375}}, "0.3": {"reference": {"detection_rate_pct": 0.0, "mean_latency_windows": 15.0}, "reward": {"detection_rate_pct": 43.75, "mean_latency_windows": 8.4375}}}}
+
+## train
+
+| run | exit | failed | det % (main) | lat (main) | det % (short cal) | lat (short cal) | AUROC main | proxy rank | d det main (SE) | d lat main (SE) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| idt_smoothed | 0 | False | 0.0 | 15.0 | 0.0 | 15.0 | 0.000 | +0.00 | +0.0 (0.0) | +0.0 (0.0) |
+| reference | 0 | False | 0.0 | 15.0 | 0.0 | 15.0 | 0.000 | +0.00 | +0.0 (0.0) | +0.0 (0.0) |
+
+Reward baseline: perturbation_detection: {'detection_rate_pct': 31.25, 'mean_latency_windows': 10.625}, short_calibration_detection: {'detection_rate_pct': 25.0, 'mean_latency_windows': 12.0625}
+
+Paper's operating point (statistic > 3): {"perturbation_detection": {"reference_idt_gt3": {"detection_rate_pct": 0.0, "false_alarm_rate_pct": 100.0, "median_latency_detected_windows": null, "mean_latency_windows": 15.0}, "reward_gt3": {"detection_rate_pct": 31.25, "false_alarm_rate_pct": 37.5, "median_latency_detected_windows": 0.0, "mean_latency_windows": 10.375}}, "short_calibration_detection": {"reference_idt_gt3": {"detection_rate_pct": 0.0, "false_alarm_rate_pct": 100.0, "median_latency_detected_windows": null, "mean_latency_windows": 15.0}, "reward_gt3": {"detection_rate_pct": 37.5, "false_alarm_rate_pct": 50.0, "median_latency_detected_windows": 0.0, "mean_latency_windows": 9.375}}}
+
+Alpha sweep: {"perturbation_detection": {"0.02": {"reference": {"detection_rate_pct": 0.0, "mean_latency_windows": 15.0}, "reward": {"detection_rate_pct": 31.25, "mean_latency_windows": 10.625}}, "0.05": {"reference": {"detection_rate_pct": 0.0, "mean_latency_windows": 15.0}, "reward": {"detection_rate_pct": 31.25, "mean_latency_windows": 10.625}}, "0.1": {"reference": {"detection_rate_pct": 0.0, "mean_latency_windows": 15.0}, "reward": {"detection_rate_pct": 31.25, "mean_latency_windows": 10.625}}, "0.2": {"reference": {"detection_rate_pct": 0.0, "mean_latency_windows": 15.0}, "reward": {"detection_rate_pct": 31.25, "mean_latency_windows": 10.625}}, "0.3": {"reference": {"detection_rate_pct": 0.0, "mean_latency_windows": 15.0}, "reward": {"detection_rate_pct": 31.25, "mean_latency_windows": 10.625}}}, "short_calibration_detection": {"0.02": {"reference": {"detection_rate_pct": 0.0, "mean_latency_windows": 15.0}, "reward": {"detection_rate_pct": 25.0, "mean_latency_windows": 12.0625}}, "0.05": {"reference": {"detection_rate_pct": 0.0, "mean_latency_windows": 15.0}, "reward": {"detection_rate_pct": 25.0, "mean_latency_windows": 12.0625}}, "0.1": {"reference": {"detection_rate_pct": 0.0, "mean_latency_windows": 15.0}, "reward": {"detection_rate_pct": 25.0, "mean_latency_windows": 12.0625}}, "0.2": {"reference": {"detection_rate_pct": 0.0, "mean_latency_windows": 15.0}, "reward": {"detection_rate_pct": 25.0, "mean_latency_windows": 12.0625}}, "0.3": {"reference": {"detection_rate_pct": 0.0, "mean_latency_windows": 15.0}, "reward": {"detection_rate_pct": 31.25, "mean_latency_windows": 10.625}}}}
+
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+AssertionError: ('reference', 24, '{\n  "perturbation_detection": {\n    "results": {\n      "monitor": {\n        "detection_rate_pct": 0.0,\n        "mean_latency_windows": 15.0\n      },\n      "reward_monitor": {\n        "detection_rate_pct": 37.5,\n        "mean_latency_windows": 9.375\n      }\n    }\n  },\n  "short_calibration_detection": {\n    "results": {\n      "monitor": {\n        "detection_rate_pct": 0.0,\n        "mean_latency_windows": 15.0\n      },\n      "reward_monitor": {\n        "detection_rate_pct": 31.25,\n        "mean_latency_windows": 10.3125\n      }\n    }\n  }\n}\n{"causality_checks": {"checked": 13, "violations": 0}, "run_failed": false}\n')
