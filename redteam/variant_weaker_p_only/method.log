@@ -1,0 +1,25 @@
+{
+  "all_trials_idt": {
+    "median_latency_windows": 75.0,
+    "n": 48,
+    "rate_pct": 25.0
+  },
+  "all_trials_reward": {
+    "median_latency_windows": 84.0,
+    "n": 48,
+    "rate_pct": 31.25
+  },
+  "name": "variant_weaker_p_only",
+  "nominal_false_alarm_idt": {
+    "median_latency_windows": 96.5,
+    "n": 30,
+    "rate_pct": 33.333333333333336
+  },
+  "nominal_false_alarm_reward": {
+    "median_latency_windows": 41.5,
+    "n": 30,
+    "rate_pct": 53.333333333333336
+  },
+  "notes": "idt slot = P channel only at +/-3 sigma; per-channel entries unchanged",
+  "youden_like_tpr_minus_fpr_pct": -8.333333333333336
+}

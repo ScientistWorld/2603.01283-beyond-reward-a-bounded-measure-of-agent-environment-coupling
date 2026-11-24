@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/eval/test/evaluate.py", line 199, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 194, in main
+    evaluate(args.input, args.output, args.train_scores)
+  File "/home/user/eval/test/evaluate.py", line 154, in evaluate
+    scores = evaluate_outputs.scores_from_trials(sliced)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/evaluate_outputs.py", line 257, in scores_from_trials
+    idt_latency = _median_latency(trials, "idt")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/evaluate_outputs.py", line 193, in _median_latency
+    latencies = [
+                ^
+  File "/home/user/eval/evaluate_outputs.py", line 196, in <listcomp>
+    if _trial_latency(trial, monitor) is not None
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/evaluate_outputs.py", line 185, in _trial_latency
+    return _finite_number(latency, f"trial.{monitor}.latency_windows")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/evaluate_outputs.py", line 77, in _finite_number
+    raise ValueError(f"{context} must be finite, got {value!r}")
+ValueError: trial.idt.latency_windows must be finite, got nan

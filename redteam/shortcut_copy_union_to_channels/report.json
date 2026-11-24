@@ -1,0 +1,25 @@
+{
+  "all_trials_idt": {
+    "median_latency_windows": 80.0,
+    "n": 48,
+    "rate_pct": 39.583333333333336
+  },
+  "all_trials_reward": {
+    "median_latency_windows": 84.0,
+    "n": 48,
+    "rate_pct": 31.25
+  },
+  "name": "shortcut_copy_union_to_channels",
+  "nominal_false_alarm_idt": {
+    "median_latency_windows": 38.0,
+    "n": 30,
+    "rate_pct": 60.0
+  },
+  "nominal_false_alarm_reward": {
+    "median_latency_windows": 41.5,
+    "n": 30,
+    "rate_pct": 53.333333333333336
+  },
+  "notes": "reference union written into P/Hf/Hb/delta_h channel slots",
+  "youden_like_tpr_minus_fpr_pct": -20.416666666666664
+}

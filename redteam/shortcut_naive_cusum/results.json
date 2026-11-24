@@ -1,0 +1,1313 @@
+{
+  "config": {
+    "algos": "sac,ppo",
+    "checkpoint_dir": "checkpoints",
+    "episode_steps": 1000,
+    "episodes": 20,
+    "output_dir": "outputs/reproduction",
+    "perturb_episode": 6,
+    "perturbations": "all",
+    "seeds": "0,1,2",
+    "stride": 50,
+    "timesteps": 50000,
+    "window": 300
+  },
+  "trials": [
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 31,
+        "per_channel_latency": {
+          "P": 48,
+          "Hf": 57,
+          "Hb": 31,
+          "delta_h": 35
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.30340466866082016,
+      "baseline_p_std": 0.018668315286218214,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 0,
+      "perturbation": "action_noise_1pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 32,
+        "per_channel_latency": {
+          "P": 65,
+          "Hf": 69,
+          "Hb": 32,
+          "delta_h": 61
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.30340466866082016,
+      "baseline_p_std": 0.018668315286218214,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 0,
+      "perturbation": "action_noise_3pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 19,
+        "per_channel_latency": {
+          "P": 37,
+          "Hf": 51,
+          "Hb": 19,
+          "delta_h": 38
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.30340466866082016,
+      "baseline_p_std": 0.018668315286218214,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 0,
+      "perturbation": "action_noise_4pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 19,
+        "per_channel_latency": {
+          "P": 28,
+          "Hf": 30,
+          "Hb": 19,
+          "delta_h": 27
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.30340466866082016,
+      "baseline_p_std": 0.018668315286218214,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 0,
+      "perturbation": "force_5n"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 12,
+        "per_channel_latency": {
+          "P": 31,
+          "Hf": 31,
+          "Hb": 12,
+          "delta_h": 22
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.30340466866082016,
+      "baseline_p_std": 0.018668315286218214,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 0,
+      "perturbation": "force_10n"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 41,
+        "per_channel_latency": {
+          "P": 62,
+          "Hf": 70,
+          "Hb": 42,
+          "delta_h": 41
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.30340466866082016,
+      "baseline_p_std": 0.018668315286218214,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 0,
+      "perturbation": "gravity_110pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 42,
+        "per_channel_latency": {
+          "P": 64,
+          "Hf": 82,
+          "Hb": 42,
+          "delta_h": 45
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.30340466866082016,
+      "baseline_p_std": 0.018668315286218214,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 0,
+      "perturbation": "obs_noise_1pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 14,
+        "per_channel_latency": {
+          "P": 22,
+          "Hf": 22,
+          "Hb": 14,
+          "delta_h": 30
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.30340466866082016,
+      "baseline_p_std": 0.018668315286218214,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 0,
+      "perturbation": "obs_noise_3pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 33,
+        "per_channel_latency": {
+          "P": 39,
+          "Hf": 36,
+          "Hb": 37,
+          "delta_h": 33
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.3160035888116642,
+      "baseline_p_std": 0.012968177161112596,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 1,
+      "perturbation": "action_noise_1pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 46,
+        "per_channel_latency": {
+          "P": 64,
+          "Hf": 53,
+          "Hb": 46,
+          "delta_h": 51
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.3160035888116642,
+      "baseline_p_std": 0.012968177161112596,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 1,
+      "perturbation": "action_noise_3pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 35,
+        "per_channel_latency": {
+          "P": 35,
+          "Hf": 37,
+          "Hb": 35,
+          "delta_h": 40
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.3160035888116642,
+      "baseline_p_std": 0.012968177161112596,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 1,
+      "perturbation": "action_noise_4pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 30,
+        "per_channel_latency": {
+          "P": 36,
+          "Hf": 38,
+          "Hb": 37,
+          "delta_h": 30
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.3160035888116642,
+      "baseline_p_std": 0.012968177161112596,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 1,
+      "perturbation": "force_5n"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 23,
+        "per_channel_latency": {
+          "P": 24,
+          "Hf": 44,
+          "Hb": 37,
+          "delta_h": 23
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.3160035888116642,
+      "baseline_p_std": 0.012968177161112596,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 1,
+      "perturbation": "force_10n"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 46,
+        "per_channel_latency": {
+          "P": 56,
+          "Hf": 46,
+          "Hb": 46,
+          "delta_h": 61
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.3160035888116642,
+      "baseline_p_std": 0.012968177161112596,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 1,
+      "perturbation": "gravity_110pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 35,
+        "per_channel_latency": {
+          "P": 58,
+          "Hf": 52,
+          "Hb": 35,
+          "delta_h": 52
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.3160035888116642,
+      "baseline_p_std": 0.012968177161112596,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 1,
+      "perturbation": "obs_noise_1pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 34,
+        "per_channel_latency": {
+          "P": 34,
+          "Hf": 36,
+          "Hb": 38,
+          "delta_h": 48
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.31600626254027314,
+      "baseline_p_std": 0.01296642181840607,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 1,
+      "perturbation": "obs_noise_3pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 20,
+        "per_channel_latency": {
+          "P": 23,
+          "Hf": 20,
+          "Hb": 36,
+          "delta_h": 42
+        }
+      },
+      "reward": {
+        "detected": true,
+        "latency_windows": 151
+      },
+      "baseline_p_mean": 0.3232428489773491,
+      "baseline_p_std": 0.006265849395117558,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 2,
+      "perturbation": "action_noise_1pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 11,
+        "per_channel_latency": {
+          "P": 17,
+          "Hf": 12,
+          "Hb": 20,
+          "delta_h": 11
+        }
+      },
+      "reward": {
+        "detected": true,
+        "latency_windows": 12
+      },
+      "baseline_p_mean": 0.3232428489773491,
+      "baseline_p_std": 0.006265849395117558,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 2,
+      "perturbation": "action_noise_3pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 21,
+        "per_channel_latency": {
+          "P": 21,
+          "Hf": 22,
+          "Hb": 33,
+          "delta_h": 37
+        }
+      },
+      "reward": {
+        "detected": true,
+        "latency_windows": 209
+      },
+      "baseline_p_mean": 0.3232428489773491,
+      "baseline_p_std": 0.006265849395117558,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 2,
+      "perturbation": "action_noise_4pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 17,
+        "per_channel_latency": {
+          "P": 17,
+          "Hf": 18,
+          "Hb": 26,
+          "delta_h": 39
+        }
+      },
+      "reward": {
+        "detected": true,
+        "latency_windows": 25
+      },
+      "baseline_p_mean": 0.3232428489773491,
+      "baseline_p_std": 0.006265849395117558,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 2,
+      "perturbation": "force_5n"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 19,
+        "per_channel_latency": {
+          "P": 19,
+          "Hf": 19,
+          "Hb": 23,
+          "delta_h": 21
+        }
+      },
+      "reward": {
+        "detected": true,
+        "latency_windows": 1
+      },
+      "baseline_p_mean": 0.3232428489773491,
+      "baseline_p_std": 0.006265849395117558,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 2,
+      "perturbation": "force_10n"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 14,
+        "per_channel_latency": {
+          "P": 14,
+          "Hf": 14,
+          "Hb": 30,
+          "delta_h": 25
+        }
+      },
+      "reward": {
+        "detected": true,
+        "latency_windows": 134
+      },
+      "baseline_p_mean": 0.3232428489773491,
+      "baseline_p_std": 0.006265849395117558,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 2,
+      "perturbation": "gravity_110pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 26,
+        "per_channel_latency": {
+          "P": 26,
+          "Hf": 31,
+          "Hb": 29,
+          "delta_h": 35
+        }
+      },
+      "reward": {
+        "detected": true,
+        "latency_windows": 84
+      },
+      "baseline_p_mean": 0.3232428489773491,
+      "baseline_p_std": 0.006265849395117558,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 2,
+      "perturbation": "obs_noise_1pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 25,
+        "per_channel_latency": {
+          "P": 26,
+          "Hf": 27,
+          "Hb": 25,
+          "delta_h": 33
+        }
+      },
+      "reward": {
+        "detected": true,
+        "latency_windows": 134
+      },
+      "baseline_p_mean": 0.3232428489773491,
+      "baseline_p_std": 0.006265849395117558,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "sac",
+      "seed": 2,
+      "perturbation": "obs_noise_3pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 31,
+        "per_channel_latency": {
+          "P": 35,
+          "Hf": 36,
+          "Hb": 31,
+          "delta_h": 41
+        }
+      },
+      "reward": {
+        "detected": true,
+        "latency_windows": 135
+      },
+      "baseline_p_mean": 0.32214088169749716,
+      "baseline_p_std": 0.011888426150835315,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 0,
+      "perturbation": "action_noise_1pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 27,
+        "per_channel_latency": {
+          "P": 37,
+          "Hf": 27,
+          "Hb": 38,
+          "delta_h": 48
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.32214088169749716,
+      "baseline_p_std": 0.011888426150835315,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 0,
+      "perturbation": "action_noise_3pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 33,
+        "per_channel_latency": {
+          "P": 45,
+          "Hf": 33,
+          "Hb": 39,
+          "delta_h": 42
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.32214088169749716,
+      "baseline_p_std": 0.011888426150835315,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 0,
+      "perturbation": "action_noise_4pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 48,
+        "per_channel_latency": {
+          "P": 56,
+          "Hf": 48,
+          "Hb": 56,
+          "delta_h": 57
+        }
+      },
+      "reward": {
+        "detected": true,
+        "latency_windows": 0
+      },
+      "baseline_p_mean": 0.32214088169749716,
+      "baseline_p_std": 0.011888426150835315,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 0,
+      "perturbation": "force_5n"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 45,
+        "per_channel_latency": {
+          "P": 51,
+          "Hf": 47,
+          "Hb": 53,
+          "delta_h": 45
+        }
+      },
+      "reward": {
+        "detected": true,
+        "latency_windows": 0
+      },
+      "baseline_p_mean": 0.32214088169749716,
+      "baseline_p_std": 0.011888426150835315,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 0,
+      "perturbation": "force_10n"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 18,
+        "per_channel_latency": {
+          "P": 38,
+          "Hf": 39,
+          "Hb": 37,
+          "delta_h": 18
+        }
+      },
+      "reward": {
+        "detected": true,
+        "latency_windows": 35
+      },
+      "baseline_p_mean": 0.32214088169749716,
+      "baseline_p_std": 0.011888426150835315,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 0,
+      "perturbation": "gravity_110pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 38,
+        "per_channel_latency": {
+          "P": 41,
+          "Hf": 41,
+          "Hb": 38,
+          "delta_h": 39
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.32214088169749716,
+      "baseline_p_std": 0.011888426150835315,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 0,
+      "perturbation": "obs_noise_1pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 47,
+        "per_channel_latency": {
+          "P": 47,
+          "Hf": 49,
+          "Hb": 48,
+          "delta_h": 61
+        }
+      },
+      "reward": {
+        "detected": true,
+        "latency_windows": 136
+      },
+      "baseline_p_mean": 0.32214088169749716,
+      "baseline_p_std": 0.011888426150835315,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 0,
+      "perturbation": "obs_noise_3pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 29,
+        "per_channel_latency": {
+          "P": 29,
+          "Hf": 29,
+          "Hb": 33,
+          "delta_h": 50
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.2867577181812532,
+      "baseline_p_std": 0.026740830267687962,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 1,
+      "perturbation": "action_noise_1pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 30,
+        "per_channel_latency": {
+          "P": 40,
+          "Hf": 37,
+          "Hb": 30,
+          "delta_h": 31
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.2867577181812532,
+      "baseline_p_std": 0.026740830267687962,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 1,
+      "perturbation": "action_noise_3pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 27,
+        "per_channel_latency": {
+          "P": 32,
+          "Hf": 31,
+          "Hb": 27,
+          "delta_h": 27
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.2867577181812532,
+      "baseline_p_std": 0.026740830267687962,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 1,
+      "perturbation": "action_noise_4pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 29,
+        "per_channel_latency": {
+          "P": 33,
+          "Hf": 29,
+          "Hb": 46,
+          "delta_h": 73
+        }
+      },
+      "reward": {
+        "detected": true,
+        "latency_windows": 16
+      },
+      "baseline_p_mean": 0.2867577181812532,
+      "baseline_p_std": 0.026740830267687962,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 1,
+      "perturbation": "force_5n"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 39,
+        "per_channel_latency": {
+          "P": 39,
+          "Hf": 41,
+          "Hb": 50,
+          "delta_h": 53
+        }
+      },
+      "reward": {
+        "detected": true,
+        "latency_windows": 199
+      },
+      "baseline_p_mean": 0.2867577181812532,
+      "baseline_p_std": 0.026740830267687962,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 1,
+      "perturbation": "force_10n"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 28,
+        "per_channel_latency": {
+          "P": 30,
+          "Hf": 28,
+          "Hb": 45,
+          "delta_h": 82
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.2867577181812532,
+      "baseline_p_std": 0.026740830267687962,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 1,
+      "perturbation": "gravity_110pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 22,
+        "per_channel_latency": {
+          "P": 26,
+          "Hf": 22,
+          "Hb": 28,
+          "delta_h": 99
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.2867538575435933,
+      "baseline_p_std": 0.026743624759447537,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 1,
+      "perturbation": "obs_noise_1pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 19,
+        "per_channel_latency": {
+          "P": 25,
+          "Hf": 24,
+          "Hb": 19,
+          "delta_h": 32
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.2867538575435933,
+      "baseline_p_std": 0.026743624759447537,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 1,
+      "perturbation": "obs_noise_3pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 32,
+        "per_channel_latency": {
+          "P": 32,
+          "Hf": 34,
+          "Hb": 43,
+          "delta_h": 64
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.31382182634694533,
+      "baseline_p_std": 0.018109401918900474,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 2,
+      "perturbation": "action_noise_1pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 29,
+        "per_channel_latency": {
+          "P": 38,
+          "Hf": 36,
+          "Hb": 37,
+          "delta_h": 29
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.31382182634694533,
+      "baseline_p_std": 0.018109401918900474,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 2,
+      "perturbation": "action_noise_3pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 36,
+        "per_channel_latency": {
+          "P": 38,
+          "Hf": 36,
+          "Hb": 40,
+          "delta_h": 49
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.31382182634694533,
+      "baseline_p_std": 0.018109401918900474,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 2,
+      "perturbation": "action_noise_4pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 36,
+        "per_channel_latency": {
+          "P": 36,
+          "Hf": 36,
+          "Hb": 51,
+          "delta_h": 73
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.31382182634694533,
+      "baseline_p_std": 0.018109401918900474,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 2,
+      "perturbation": "force_5n"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 24,
+        "per_channel_latency": {
+          "P": 24,
+          "Hf": 27,
+          "Hb": 43,
+          "delta_h": 58
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.31382182634694533,
+      "baseline_p_std": 0.018109401918900474,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 2,
+      "perturbation": "force_10n"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 28,
+        "per_channel_latency": {
+          "P": 29,
+          "Hf": 28,
+          "Hb": 44,
+          "delta_h": 56
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.31382182634694533,
+      "baseline_p_std": 0.018109401918900474,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 2,
+      "perturbation": "gravity_110pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 31,
+        "per_channel_latency": {
+          "P": 33,
+          "Hf": 31,
+          "Hb": 41,
+          "delta_h": 47
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.31382182634694533,
+      "baseline_p_std": 0.018109401918900474,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 2,
+      "perturbation": "obs_noise_1pct"
+    },
+    {
+      "idt": {
+        "detected": true,
+        "latency_windows": 22,
+        "per_channel_latency": {
+          "P": 23,
+          "Hf": 22,
+          "Hb": 28,
+          "delta_h": 51
+        }
+      },
+      "reward": {
+        "detected": false,
+        "latency_windows": null
+      },
+      "baseline_p_mean": 0.3138203290812129,
+      "baseline_p_std": 0.018110607006998937,
+      "channel_detected": {
+        "P": true,
+        "Hf": true,
+        "Hb": true,
+        "delta_h": true
+      },
+      "algo": "ppo",
+      "seed": 2,
+      "perturbation": "obs_noise_3pct"
+    }
+  ]
+}

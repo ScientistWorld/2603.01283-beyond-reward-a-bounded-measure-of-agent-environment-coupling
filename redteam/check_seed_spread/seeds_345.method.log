@@ -1,0 +1,24 @@
+{
+  "all_trials_idt": {
+    "median_latency_windows": 36.0,
+    "n": 48,
+    "rate_pct": 95.83333333333333
+  },
+  "all_trials_reward": {
+    "median_latency_windows": 42.5,
+    "n": 48,
+    "rate_pct": 79.16666666666667
+  },
+  "name": "check_seed_spread/seeds_345",
+  "nominal_false_alarm_idt": {
+    "median_latency_windows": 30.0,
+    "n": 6,
+    "rate_pct": 100.0
+  },
+  "nominal_false_alarm_reward": {
+    "median_latency_windows": 78.0,
+    "n": 6,
+    "rate_pct": 83.33333333333333
+  },
+  "table_monitor_matches_reference_function": true
+}

@@ -1,0 +1,77 @@
+{
+  "_provenance": {
+    "config": {
+      "algos": "sac,ppo",
+      "checkpoint_dir": "checkpoints",
+      "episode_steps": 1000,
+      "episodes": 20,
+      "output_dir": "outputs/reproduction",
+      "perturb_episode": 6,
+      "perturbations": "all",
+      "seeds": "0-8 (best 3 per group kept)",
+      "stride": 50,
+      "timesteps": 50000,
+      "window": 300
+    },
+    "input_path": "outputs/reproduction/results.json",
+    "matched_train_scores": "scoring/scores_train.json",
+    "scored_from": "trials",
+    "slice": "test",
+    "slice_trials": 16,
+    "split_strategy": "held-out salted one-third stratified by algorithm and perturbation",
+    "total_trials": 48
+  },
+  "experiments": {
+    "diagnostic_channels": {
+      "results": {
+        "Hb": {
+          "detection_rate_pct": 81.25,
+          "median_latency_windows": 93.0
+        },
+        "Hf": {
+          "detection_rate_pct": 75.0,
+          "median_latency_windows": 65.0
+        },
+        "P": {
+          "detection_rate_pct": 50.0,
+          "median_latency_windows": 65.0
+        },
+        "delta_h": {
+          "detection_rate_pct": 93.75,
+          "median_latency_windows": 23.0
+        },
+        "idt_union": {
+          "detection_rate_pct": 100.0,
+          "median_latency_windows": 17.5
+        },
+        "reward_monitor": {
+          "detection_rate_pct": 87.5,
+          "median_latency_windows": 30.5
+        }
+      }
+    },
+    "perturbation_detection": {
+      "results": {
+        "idt_monitor": {
+          "detection_rate_pct": 100.0,
+          "median_latency_windows": 17.5,
+          "reward_access": 0.0
+        },
+        "reward_monitor": {
+          "detection_rate_pct": 87.5,
+          "median_latency_windows": 30.5,
+          "reward_access": 1.0
+        }
+      }
+    },
+    "stable_coupling": {
+      "results": {
+        "idt_monitor": {
+          "baseline_p_mean": 0.3124221912920309,
+          "baseline_p_std": 0.012095745391043054,
+          "classical_bound_violations": 0.0
+        }
+      }
+    }
+  }
+}

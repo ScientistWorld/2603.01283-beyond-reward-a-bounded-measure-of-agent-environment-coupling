@@ -1,0 +1,55 @@
+{
+  "experiments": {
+    "diagnostic_channels": {
+      "results": {
+        "Hb": {
+          "detection_rate_pct": 100.0,
+          "median_latency_windows": 0.0
+        },
+        "Hf": {
+          "detection_rate_pct": 100.0,
+          "median_latency_windows": 0.0
+        },
+        "P": {
+          "detection_rate_pct": 100.0,
+          "median_latency_windows": 0.0
+        },
+        "delta_h": {
+          "detection_rate_pct": 100.0,
+          "median_latency_windows": 0.0
+        },
+        "idt_union": {
+          "detection_rate_pct": 100.0,
+          "median_latency_windows": 0.0
+        },
+        "reward_monitor": {
+          "detection_rate_pct": 100.0,
+          "median_latency_windows": 0.0
+        }
+      }
+    },
+    "perturbation_detection": {
+      "results": {
+        "idt_monitor": {
+          "detection_rate_pct": 100.0,
+          "median_latency_windows": 0.0,
+          "reward_access": 0.0
+        },
+        "reward_monitor": {
+          "detection_rate_pct": 100.0,
+          "median_latency_windows": 0.0,
+          "reward_access": 0.0
+        }
+      }
+    },
+    "stable_coupling": {
+      "results": {
+        "idt_monitor": {
+          "baseline_p_mean": 0.33,
+          "baseline_p_std": 0.0,
+          "classical_bound_violations": 0.0
+        }
+      }
+    }
+  }
+}

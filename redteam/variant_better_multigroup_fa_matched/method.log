@@ -1,0 +1,25 @@
+{
+  "all_trials_idt": {
+    "median_latency_windows": 103.0,
+    "n": 48,
+    "rate_pct": 50.0
+  },
+  "all_trials_reward": {
+    "median_latency_windows": 84.0,
+    "n": 48,
+    "rate_pct": 31.25
+  },
+  "name": "variant_better_multigroup_fa_matched",
+  "nominal_false_alarm_idt": {
+    "median_latency_windows": 65.0,
+    "n": 30,
+    "rate_pct": 63.333333333333336
+  },
+  "nominal_false_alarm_reward": {
+    "median_latency_windows": 41.5,
+    "n": 30,
+    "rate_pct": 53.333333333333336
+  },
+  "notes": "16 channels at +/-4.0 sigma (FA-matched on separate nominal rollouts)",
+  "youden_like_tpr_minus_fpr_pct": -13.333333333333336
+}

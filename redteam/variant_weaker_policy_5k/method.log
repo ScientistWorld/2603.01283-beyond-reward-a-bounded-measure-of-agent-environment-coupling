@@ -1,0 +1,25 @@
+{
+  "all_trials_idt": {
+    "median_latency_windows": 0.0,
+    "n": 48,
+    "rate_pct": 79.16666666666667
+  },
+  "all_trials_reward": {
+    "median_latency_windows": 0.0,
+    "n": 48,
+    "rate_pct": 72.91666666666667
+  },
+  "name": "variant_weaker_policy_5k",
+  "nominal_false_alarm_idt": {
+    "median_latency_windows": 151.0,
+    "n": 6,
+    "rate_pct": 33.333333333333336
+  },
+  "nominal_false_alarm_reward": {
+    "median_latency_windows": 20.0,
+    "n": 6,
+    "rate_pct": 83.33333333333333
+  },
+  "notes": "reference monitor on 5k-step policies",
+  "youden_like_tpr_minus_fpr_pct": 45.833333333333336
+}

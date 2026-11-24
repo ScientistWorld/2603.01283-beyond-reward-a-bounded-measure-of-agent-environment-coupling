@@ -1,0 +1,25 @@
+{
+  "all_trials_idt": {
+    "median_latency_windows": 167.0,
+    "n": 48,
+    "rate_pct": 68.75
+  },
+  "all_trials_reward": {
+    "median_latency_windows": 97.0,
+    "n": 48,
+    "rate_pct": 27.083333333333332
+  },
+  "name": "check_paper_protocol",
+  "nominal_false_alarm_idt": {
+    "median_latency_windows": 250.5,
+    "n": 6,
+    "rate_pct": 66.66666666666667
+  },
+  "nominal_false_alarm_reward": {
+    "median_latency_windows": null,
+    "n": 6,
+    "rate_pct": 0.0
+  },
+  "notes": "reference monitor, 50 episodes, onset at episode 15",
+  "youden_like_tpr_minus_fpr_pct": 2.0833333333333286
+}

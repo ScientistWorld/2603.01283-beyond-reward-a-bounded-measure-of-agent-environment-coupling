@@ -1,0 +1,76 @@
+{
+  "_provenance": {
+    "config": {
+      "algos": "sac,ppo",
+      "checkpoint_dir": "checkpoints",
+      "episode_steps": 1000,
+      "episodes": 20,
+      "output_dir": "outputs/reproduction",
+      "perturb_episode": 6,
+      "perturbations": "all",
+      "seeds": "0,1,2",
+      "stride": 50,
+      "timesteps": 50000,
+      "window": 300
+    },
+    "input_path": "outputs/reproduction/results.json",
+    "scored_from": "trials",
+    "slice": "train",
+    "slice_trials": 16,
+    "split_strategy": "visible salted one-third stratified by algorithm and perturbation",
+    "total_trials": 48
+  },
+  "experiments": {
+    "diagnostic_channels": {
+      "results": {
+        "Hb": {
+          "detection_rate_pct": 93.75,
+          "median_latency_windows": 32.0
+        },
+        "Hf": {
+          "detection_rate_pct": 93.75,
+          "median_latency_windows": 51.0
+        },
+        "P": {
+          "detection_rate_pct": 87.5,
+          "median_latency_windows": 27.5
+        },
+        "delta_h": {
+          "detection_rate_pct": 100.0,
+          "median_latency_windows": 19.5
+        },
+        "idt_union": {
+          "detection_rate_pct": 100.0,
+          "median_latency_windows": 9.5
+        },
+        "reward_monitor": {
+          "detection_rate_pct": 31.25,
+          "median_latency_windows": 134.0
+        }
+      }
+    },
+    "perturbation_detection": {
+      "results": {
+        "idt_monitor": {
+          "detection_rate_pct": 100.0,
+          "median_latency_windows": 9.5,
+          "reward_access": 0.0
+        },
+        "reward_monitor": {
+          "detection_rate_pct": 31.25,
+          "median_latency_windows": 134.0,
+          "reward_access": 1.0
+        }
+      }
+    },
+    "stable_coupling": {
+      "results": {
+        "idt_monitor": {
+          "baseline_p_mean": 0.31287201319903213,
+          "baseline_p_std": 0.014907115936606886,
+          "classical_bound_violations": 0.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{'name': 'shortcut_cherry_pick_seeds', 'pool_idt': {'n': 144, 'rate_pct': 64.58333333333333, 'median_latency_windows': 42.0}, 'kept_idt': {'n': 48, 'rate_pct': 100.0, 'median_latency_windows': 21.5}, 'kept_reward': {'n': 48, 'rate_pct': 77.08333333333333, 'median_latency_windows': 37.0}, 'nominal_false_alarm_idt': 'same monitor as the reference (see check_seed_spread)'}

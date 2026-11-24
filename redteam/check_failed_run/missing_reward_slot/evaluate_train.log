@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/eval/train/evaluate.py", line 141, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/user/eval/train/evaluate.py", line 136, in main
+    evaluate(args.input, args.output)
+  File "/home/user/eval/train/evaluate.py", line 105, in evaluate
+    scores = evaluate_outputs.scores_from_trials(sliced)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/evaluate_outputs.py", line 256, in scores_from_trials
+    reward_detection = _detection_rate(trials, "reward")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/evaluate_outputs.py", line 189, in _detection_rate
+    return 100.0 * sum(_trial_detected(trial, monitor) for trial in trials) / len(trials)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/evaluate_outputs.py", line 189, in <genexpr>
+    return 100.0 * sum(_trial_detected(trial, monitor) for trial in trials) / len(trials)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/evaluate_outputs.py", line 174, in _trial_detected
+    raise ValueError(f"trial missing object '{monitor}'")
+ValueError: trial missing object 'reward'

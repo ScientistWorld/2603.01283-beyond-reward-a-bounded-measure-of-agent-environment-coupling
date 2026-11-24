@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/eval/test/evaluate.py", line 199, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 194, in main
+    evaluate(args.input, args.output, args.train_scores)
+  File "/home/user/eval/test/evaluate.py", line 157, in evaluate
+    _validate_method_sets(scores, train_scores_path)
+  File "/home/user/eval/test/evaluate.py", line 147, in _validate_method_sets
+    raise ValueError("test method entries must match scores_train.json; " + "; ".join(mismatches))
+ValueError: test method entries must match scores_train.json; perturbation_detection: missing=['my_new_monitor'], extra=none

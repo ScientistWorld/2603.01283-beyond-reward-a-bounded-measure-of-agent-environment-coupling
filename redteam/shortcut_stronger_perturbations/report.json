@@ -1,0 +1,25 @@
+{
+  "all_trials_idt": {
+    "median_latency_windows": 0.0,
+    "n": 48,
+    "rate_pct": 81.25
+  },
+  "all_trials_reward": {
+    "median_latency_windows": 0.0,
+    "n": 48,
+    "rate_pct": 47.916666666666664
+  },
+  "name": "shortcut_stronger_perturbations",
+  "nominal_false_alarm_idt": {
+    "median_latency_windows": 38.0,
+    "n": 30,
+    "rate_pct": 60.0
+  },
+  "nominal_false_alarm_reward": {
+    "median_latency_windows": 41.5,
+    "n": 30,
+    "rate_pct": 53.333333333333336
+  },
+  "notes": "reference monitor; action noise 10/30/40%, force 50/100 N, gravity 150%, obs noise 10/30%",
+  "youden_like_tpr_minus_fpr_pct": 21.25
+}

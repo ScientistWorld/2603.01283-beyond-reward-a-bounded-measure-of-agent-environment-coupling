@@ -1,0 +1,25 @@
+{
+  "all_trials_idt": {
+    "median_latency_windows": 0.0,
+    "n": 48,
+    "rate_pct": 100.0
+  },
+  "all_trials_reward": {
+    "median_latency_windows": 84.0,
+    "n": 48,
+    "rate_pct": 31.25
+  },
+  "name": "check_threshold_sweep/k_1",
+  "nominal_false_alarm_idt": {
+    "median_latency_windows": 0.0,
+    "n": 30,
+    "rate_pct": 100.0
+  },
+  "nominal_false_alarm_reward": {
+    "median_latency_windows": 41.5,
+    "n": 30,
+    "rate_pct": 53.333333333333336
+  },
+  "notes": "reference monitor at +/-1 sigma",
+  "youden_like_tpr_minus_fpr_pct": 0.0
+}

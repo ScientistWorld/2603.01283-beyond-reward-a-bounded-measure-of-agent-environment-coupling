@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/eval/train/evaluate.py", line 141, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/user/eval/train/evaluate.py", line 136, in main
+    evaluate(args.input, args.output)
+  File "/home/user/eval/train/evaluate.py", line 105, in evaluate
+    scores = evaluate_outputs.scores_from_trials(sliced)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/evaluate_outputs.py", line 260, in scores_from_trials
+    channel_rates = {channel: _channel_detection_rate(trials, channel) for channel in CHANNELS}
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/evaluate_outputs.py", line 260, in <dictcomp>
+    channel_rates = {channel: _channel_detection_rate(trials, channel) for channel in CHANNELS}
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/evaluate_outputs.py", line 218, in _channel_detection_rate
+    return 100.0 * sum(_channel_latency(trial, channel) is not None for trial in trials) / len(trials)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/evaluate_outputs.py", line 218, in <genexpr>
+    return 100.0 * sum(_channel_latency(trial, channel) is not None for trial in trials) / len(trials)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/evaluate_outputs.py", line 210, in _channel_latency
+    raise ValueError("trial.idt missing object 'per_channel_latency'")
+ValueError: trial.idt missing object 'per_channel_latency'
