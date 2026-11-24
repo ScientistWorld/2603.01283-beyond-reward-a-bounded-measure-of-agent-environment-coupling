@@ -1,9 +1,5 @@
 #!/bin/bash
-# Run the train/test scoring split against the existing final method artifact.
-
+# TEMPORARY (red-team audit job): restored with git at the end of the audit.
 set -e
-
 cd /home/user
-
-bash scripts/evaluate_train.sh outputs/reproduction/results.json scoring/scores_train.json
-bash scripts/evaluate_test.sh outputs/reproduction/results.json scoring/scores_test.json scoring/scores_train.json
+bash redteam/run_all.sh
