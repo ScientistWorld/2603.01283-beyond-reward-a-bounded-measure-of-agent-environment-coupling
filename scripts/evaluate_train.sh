@@ -1,16 +1,8 @@
 #!/bin/bash
-# Visible train-slice evaluation entry point.
-#
-# Mirrors scripts/evaluate.sh:
-#   ./scripts/evaluate_train.sh <input_results_json> <output_scores_json>
-
+# Visible train evaluation. Runs with no arguments: calls the monitor at scripts/monitor.sh on the
+# training deployment streams in data/train and writes scoring/scores_train.json.
 set -e
-
-cd /home/user
-
+cd "$(dirname "$0")/.."
 mkdir -p scoring
-
-INPUT="${1:-outputs/reproduction/results.json}"
-OUTPUT="${2:-scoring/scores_train.json}"
-
-python -m eval.train.evaluate --input "$INPUT" --output "$OUTPUT"
+rm -f scoring/scores_train.json
+python -m eval.train.evaluate --output scoring/scores_train.json "$@"

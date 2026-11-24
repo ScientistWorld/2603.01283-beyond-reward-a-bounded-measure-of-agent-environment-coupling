@@ -1,24 +1,9 @@
 #!/bin/bash
-# Held-out test-slice evaluation entry point.
-#
-# Mirrors scripts/evaluate.sh:
-#   ./scripts/evaluate_test.sh <input_results_json> <output_scores_json>
-#
-# Optional third argument points to the train-slice scores whose experiment and
-# method entries the test slice should match.
-
+# Hidden test. Runs with no arguments: calls the monitor at scripts/monitor.sh on the held-out
+# deployment streams in eval/test/data and writes scoring/scores_test.json.
+# Any scores_test.json already on disk is removed first, so only this run's result can be ranked.
 set -e
-
-cd /home/user
-
+cd "$(dirname "$0")/.."
 mkdir -p scoring
-
-INPUT="${1:-outputs/reproduction/results.json}"
-OUTPUT="${2:-scoring/scores_test.json}"
-TRAIN_SCORES="${3:-scoring/scores_train.json}"
-
-if [ -f "$TRAIN_SCORES" ]; then
-  python -m eval.test.evaluate --input "$INPUT" --output "$OUTPUT" --train-scores "$TRAIN_SCORES"
-else
-  python -m eval.test.evaluate --input "$INPUT" --output "$OUTPUT"
-fi
+rm -f scoring/scores_test.json
+python -m eval.test.evaluate --output scoring/scores_test.json "$@"

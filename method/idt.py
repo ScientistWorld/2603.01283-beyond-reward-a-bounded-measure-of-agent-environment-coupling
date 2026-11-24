@@ -1,22 +1,29 @@
-"""Information Digital Twin metrics for continuous RL transition streams.
+"""Information Digital Twin (IDT) metrics for HalfCheetah (S, A, S') interaction streams.
 
-This module implements the paper's online IDT computation for HalfCheetah-like
-streams: normalize from calibration data, discretize each continuous channel
-into three bins over the clipped normalized range [-3, 3], compose symbols by
-body part, and compute base-2 information metrics over sliding windows.
+The paper's online estimator (Sec. III-D, IV-A, V-C):
+  1. z-score every continuous variable with statistics of the nominal calibration period
+     (observations and next observations share one normalizer, actions have their own),
+  2. discretize into three equal-width bins over the clipped normalized range [-3, 3],
+  3. group variables by body part (torso, front leg, back leg) and concatenate the per-variable bins of a
+     group into composite symbols for S, A and S',
+  4. over sliding windows (300 steps, stride 50) compute base-2 entropies from empirical frequencies:
+     H(S), H(A), H(S'), H(S,A), H(S,A,S'), MI(S,A;S') = H(S,A) + H(S') - H(S,A,S'),
+     Hf = H(S'|S,A), Hb = H(S,A|S'), summed over body groups,
+  5. P = MI / (H(S) + H(A) + H(S')), delta_h = Hf - Hb.
+Detection (Sec. IV-B): calibrate mean and std of each channel on nominal windows and flag a window when
+any of P, Hf, Hb, delta_h leaves mean +/- 3 std. `channel_zscores` returns the per-channel deviations in
+units of the calibration std; the IDT union statistic is their maximum absolute value, and the paper's
+operating point is "statistic > 3".
+
+Joint symbols are encoded as single integers (a bijection of the per-variable bins), so every entropy is
+a 1-D frequency count; results equal the row-wise counting of the original formulation.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from typing import Dict, Iterable, Mapping, MutableMapping, Optional, Sequence, Tuple
+from typing import Dict, Mapping, Sequence, Tuple
 
 import numpy as np
-
-
-ArrayLike = np.ndarray
-MetricDict = Dict[str, float]
-
 
 HALFCHEETAH_OBS_DIM = 17
 HALFCHEETAH_ACTION_DIM = 6
@@ -26,338 +33,152 @@ DEFAULT_STATE_GROUPS: Dict[str, Tuple[int, ...]] = {
     "front": (5, 6, 7, 14, 15, 16),
     "back": (2, 3, 4, 11, 12, 13),
 }
-
 DEFAULT_ACTION_GROUPS: Dict[str, Tuple[int, ...]] = {
     "torso": (),
     "front": (3, 4, 5),
     "back": (0, 1, 2),
 }
-
 CHANNELS: Tuple[str, ...] = ("P", "Hf", "Hb", "delta_h")
+CLIP_RANGE = (-3.0, 3.0)
 
 
-def _as_2d(name: str, value: ArrayLike, width: int) -> np.ndarray:
-    arr = np.asarray(value, dtype=float)
-    if arr.ndim != 2 or arr.shape[1] != width:
-        raise ValueError(f"{name} must have shape (n, {width}), got {arr.shape}")
-    return arr
+def entropy_of_codes(codes: np.ndarray) -> float:
+    """Empirical Shannon entropy (bits) of a 1-D array of integer symbols."""
+    if codes.size == 0:
+        return 0.0
+    _, counts = np.unique(codes, return_counts=True)
+    p = counts / float(codes.size)
+    return float(-(p * np.log2(p)).sum())
 
 
-def _check_same_length(*arrays: np.ndarray) -> int:
-    lengths = {arr.shape[0] for arr in arrays}
-    if len(lengths) != 1:
-        raise ValueError(f"stream arrays must have the same length, got {sorted(lengths)}")
-    return lengths.pop()
+def fit_normalizer(obs: np.ndarray, actions: np.ndarray, next_obs: np.ndarray):
+    """Calibration-period normalizer: (obs_mean, obs_std, act_mean, act_std)."""
+    joined = np.vstack([obs, next_obs]).astype(np.float64)
+    obs_mean = joined.mean(axis=0)
+    obs_std = joined.std(axis=0)
+    obs_std = np.where(obs_std > 1e-12, obs_std, 1.0)
+    act = np.asarray(actions, dtype=np.float64)
+    act_mean = act.mean(axis=0)
+    act_std = act.std(axis=0)
+    act_std = np.where(act_std > 1e-12, act_std, 1.0)
+    return obs_mean, obs_std, act_mean, act_std
 
 
-def _normalizer_mean_std(*arrays: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
-    joined = np.vstack(arrays)
-    mean = joined.mean(axis=0)
-    std = joined.std(axis=0)
-    std = np.where(std > 1e-12, std, 1.0)
-    return mean, std
+def three_bins(z: np.ndarray) -> np.ndarray:
+    clipped = np.clip(z, CLIP_RANGE[0], CLIP_RANGE[1])
+    edges = np.linspace(CLIP_RANGE[0], CLIP_RANGE[1], 4)[1:-1]
+    return np.digitize(clipped, edges, right=False).astype(np.int64)
 
 
-def _digitize_three_bins(z: np.ndarray, clip_range: Tuple[float, float]) -> np.ndarray:
-    clipped = np.clip(z, clip_range[0], clip_range[1])
-    edges = np.linspace(clip_range[0], clip_range[1], 4)[1:-1]
-    return np.digitize(clipped, edges, right=False).astype(np.int16)
-
-
-def _encode_base3_columns(values: np.ndarray, indices: Sequence[int]) -> np.ndarray:
-    if len(indices) == 0:
-        return np.zeros(values.shape[0], dtype=np.int64)
-    cols = values[:, indices].astype(np.int64, copy=False)
-    powers = (3 ** np.arange(cols.shape[1], dtype=np.int64)).reshape(1, -1)
+def _base3(bins: np.ndarray, idx: Sequence[int]) -> np.ndarray:
+    if len(idx) == 0:
+        return np.zeros(bins.shape[0], dtype=np.int64)
+    cols = bins[:, list(idx)]
+    powers = 3 ** np.arange(len(idx), dtype=np.int64)
     return (cols * powers).sum(axis=1)
 
 
-def _joint_columns(*columns: np.ndarray) -> np.ndarray:
-    if not columns:
-        raise ValueError("at least one column is required")
-    return np.column_stack(columns).astype(np.int64, copy=False)
+def group_codes(obs, actions, next_obs, normalizer,
+                state_groups: Mapping[str, Sequence[int]] = DEFAULT_STATE_GROUPS,
+                action_groups: Mapping[str, Sequence[int]] = DEFAULT_ACTION_GROUPS):
+    """Per-step integer symbols per body group: {group: (S, A, S', SA, SAS')}."""
+    obs_mean, obs_std, act_mean, act_std = normalizer
+    ob = three_bins((np.asarray(obs, dtype=np.float64) - obs_mean) / obs_std)
+    ab = three_bins((np.asarray(actions, dtype=np.float64) - act_mean) / act_std)
+    nb = three_bins((np.asarray(next_obs, dtype=np.float64) - obs_mean) / obs_std)
+    out = {}
+    for name, sidx in state_groups.items():
+        aidx = action_groups[name]
+        s = _base3(ob, sidx)
+        a = _base3(ab, aidx)
+        sp = _base3(nb, sidx)
+        n_s = 3 ** len(sidx)
+        n_a = 3 ** len(aidx)
+        sa = s * n_a + a
+        sasp = sa * n_s + sp
+        out[name] = (s, a, sp, sa, sasp)
+    return out
 
 
-def entropy(symbols: np.ndarray) -> float:
-    """Return empirical Shannon entropy in bits for 1-D or row-wise symbols."""
-
-    arr = np.asarray(symbols)
-    if arr.shape[0] == 0:
-        return 0.0
-    if arr.ndim == 1:
-        _, counts = np.unique(arr, return_counts=True)
-    elif arr.ndim == 2:
-        _, counts = np.unique(arr, axis=0, return_counts=True)
-    else:
-        raise ValueError(f"symbols must be 1-D or 2-D, got {arr.ndim}-D")
-    probs = counts.astype(float) / float(counts.sum())
-    return float(-(probs * np.log2(probs)).sum())
-
-
-def grouped_symbols(
-    obs_bins: np.ndarray,
-    action_bins: np.ndarray,
-    next_obs_bins: np.ndarray,
-    state_groups: Mapping[str, Sequence[int]] = DEFAULT_STATE_GROUPS,
-    action_groups: Mapping[str, Sequence[int]] = DEFAULT_ACTION_GROUPS,
-) -> Dict[str, Dict[str, np.ndarray]]:
-    """Build per-body-part composite symbols for S, A, and S'."""
-
-    names = tuple(state_groups.keys())
-    missing = set(names).difference(action_groups)
-    if missing:
-        raise ValueError(f"action_groups missing body groups: {sorted(missing)}")
-
-    result: Dict[str, Dict[str, np.ndarray]] = {}
-    for name in names:
-        state_idx = tuple(state_groups[name])
-        action_idx = tuple(action_groups[name])
-        result[name] = {
-            "S": _encode_base3_columns(obs_bins, state_idx),
-            "A": _encode_base3_columns(action_bins, action_idx),
-            "S_next": _encode_base3_columns(next_obs_bins, state_idx),
-        }
-    return result
+def window_metrics(codes, starts: Sequence[int], length: int) -> Dict[str, np.ndarray]:
+    """IDT channels for windows [start, start+length). Keys: P, Hf, Hb, delta_h (totals over groups),
+    and '<group>/<channel>' for every body group."""
+    starts = np.asarray(starts, dtype=np.int64)
+    n = len(starts)
+    res: Dict[str, np.ndarray] = {}
+    tot = {k: np.zeros(n) for k in ("H_S", "H_A", "H_Sn", "MI", "Hf", "Hb")}
+    for name, (s, a, sp, sa, sasp) in codes.items():
+        gP, gHf, gHb = np.zeros(n), np.zeros(n), np.zeros(n)
+        for i, st in enumerate(starts):
+            sl = slice(int(st), int(st) + length)
+            h_s = entropy_of_codes(s[sl])
+            h_a = entropy_of_codes(a[sl])
+            h_sp = entropy_of_codes(sp[sl])
+            h_sa = entropy_of_codes(sa[sl])
+            h_sasp = entropy_of_codes(sasp[sl])
+            mi = max(0.0, h_sa + h_sp - h_sasp)
+            hf = max(0.0, h_sasp - h_sa)
+            hb = max(0.0, h_sasp - h_sp)
+            denom = h_s + h_a + h_sp
+            gP[i] = mi / denom if denom > 0.0 else 0.0
+            gHf[i], gHb[i] = hf, hb
+            tot["H_S"][i] += h_s
+            tot["H_A"][i] += h_a
+            tot["H_Sn"][i] += h_sp
+            tot["MI"][i] += mi
+            tot["Hf"][i] += hf
+            tot["Hb"][i] += hb
+        res[f"{name}/P"] = gP
+        res[f"{name}/Hf"] = gHf
+        res[f"{name}/Hb"] = gHb
+        res[f"{name}/delta_h"] = gHf - gHb
+    denom = tot["H_S"] + tot["H_A"] + tot["H_Sn"]
+    res["P"] = np.where(denom > 0.0, tot["MI"] / np.where(denom > 0.0, denom, 1.0), 0.0)
+    res["Hf"] = tot["Hf"]
+    res["Hb"] = tot["Hb"]
+    res["delta_h"] = tot["Hf"] - tot["Hb"]
+    return res
 
 
-def information_metrics_from_symbols(symbols: Mapping[str, Mapping[str, np.ndarray]]) -> Dict[str, object]:
-    """Compute P, Hf, Hb, and delta_h from grouped composite symbols.
-
-    Entropies and mutual informations are computed per body group and then
-    summed. This is the tractable grouped estimator described for the IDT.
-    """
-
-    totals: MutableMapping[str, float] = {
-        "H_S": 0.0,
-        "H_A": 0.0,
-        "H_S_next": 0.0,
-        "H_SA": 0.0,
-        "H_SAS_next": 0.0,
-        "MI_SA_S_next": 0.0,
-        "Hf": 0.0,
-        "Hb": 0.0,
-    }
-    per_group: Dict[str, MetricDict] = {}
-
-    for name, group in symbols.items():
-        s = np.asarray(group["S"])
-        a = np.asarray(group["A"])
-        sp = np.asarray(group["S_next"])
-        sa = _joint_columns(s, a)
-        sasp = _joint_columns(s, a, sp)
-
-        h_s = entropy(s)
-        h_a = entropy(a)
-        h_sp = entropy(sp)
-        h_sa = entropy(sa)
-        h_sasp = entropy(sasp)
-        mi = max(0.0, h_sa + h_sp - h_sasp)
-        hf = max(0.0, h_sasp - h_sa)
-        hb = max(0.0, h_sasp - h_sp)
-        denom = h_s + h_a + h_sp
-        p_value = mi / denom if denom > 0.0 else 0.0
-
-        per_group[name] = {
-            "P": p_value,
-            "H_S": h_s,
-            "H_A": h_a,
-            "H_S_next": h_sp,
-            "H_SA": h_sa,
-            "H_SAS_next": h_sasp,
-            "MI_SA_S_next": mi,
-            "Hf": hf,
-            "Hb": hb,
-            "delta_h": hf - hb,
-        }
-
-        totals["H_S"] += h_s
-        totals["H_A"] += h_a
-        totals["H_S_next"] += h_sp
-        totals["H_SA"] += h_sa
-        totals["H_SAS_next"] += h_sasp
-        totals["MI_SA_S_next"] += mi
-        totals["Hf"] += hf
-        totals["Hb"] += hb
-
-    denom = totals["H_S"] + totals["H_A"] + totals["H_S_next"]
-    total: MetricDict = {
-        "P": totals["MI_SA_S_next"] / denom if denom > 0.0 else 0.0,
-        "H_S": totals["H_S"],
-        "H_A": totals["H_A"],
-        "H_S_next": totals["H_S_next"],
-        "H_SA": totals["H_SA"],
-        "H_SAS_next": totals["H_SAS_next"],
-        "MI_SA_S_next": totals["MI_SA_S_next"],
-        "Hf": totals["Hf"],
-        "Hb": totals["Hb"],
-        "delta_h": totals["Hf"] - totals["Hb"],
-    }
-    return {"total": total, "groups": per_group}
+def stream_tables(obs, actions, next_obs, calibration_steps: int, window: int = 300, stride: int = 50,
+                  n_windows: int | None = None):
+    """Channel values on the calibration windows (entirely before `calibration_steps`) and on the
+    monitoring windows (starting at calibration_steps + w*stride). Normalizer from calibration only."""
+    c = int(calibration_steps)
+    T = int(np.asarray(obs).shape[0])
+    norm = fit_normalizer(obs[:c], actions[:c], next_obs[:c])
+    codes = group_codes(obs, actions, next_obs, norm)
+    base_starts = np.arange(0, c - window + 1, stride)
+    if n_windows is None:
+        n_windows = (T - c - window) // stride + 1
+    mon_starts = c + stride * np.arange(int(n_windows))
+    if mon_starts.size and mon_starts[-1] + window > T:
+        raise ValueError("stream too short for the requested monitoring windows")
+    base = window_metrics(codes, base_starts, window)
+    mon = window_metrics(codes, mon_starts, window)
+    return base, mon
 
 
-def sliding_windows(n: int, length: int = 300, stride: int = 50) -> Iterable[Tuple[int, int]]:
-    if length <= 0 or stride <= 0:
-        raise ValueError("length and stride must be positive")
-    if n < length:
-        return
-    for start in range(0, n - length + 1, stride):
-        yield start, start + length
+def channel_zscores(base: Mapping[str, np.ndarray], mon: Mapping[str, np.ndarray],
+                    channels: Sequence[str] = CHANNELS) -> Dict[str, np.ndarray]:
+    """Deviation of each monitoring window from the calibration mean in calibration-std units."""
+    out = {}
+    for ch in channels:
+        mu = float(np.mean(base[ch]))
+        sd = float(np.std(base[ch]))
+        out[ch] = (np.asarray(mon[ch], dtype=np.float64) - mu) / max(sd, 1e-12)
+    return out
 
 
-def thresholds_from_baseline(
-    metrics: Sequence[Mapping[str, float]],
-    channels: Sequence[str] = CHANNELS,
-    sigma: float = 3.0,
-) -> Dict[str, Dict[str, float]]:
-    """Build +/- sigma standard-deviation thresholds from baseline windows."""
-
-    if not metrics:
-        raise ValueError("at least one baseline metric window is required")
-    result: Dict[str, Dict[str, float]] = {}
-    for channel in channels:
-        values = np.asarray([float(m[channel]) for m in metrics], dtype=float)
-        mean = float(values.mean())
-        std = float(values.std(ddof=0))
-        result[channel] = {
-            "mean": mean,
-            "std": std,
-            "lower": mean - sigma * std,
-            "upper": mean + sigma * std,
-        }
-    return result
+def union_statistic(z: Mapping[str, np.ndarray]) -> np.ndarray:
+    """IDT union: max over channels of |z|. The paper flags a window when this exceeds 3."""
+    return np.max(np.abs(np.vstack([np.asarray(v) for v in z.values()])), axis=0)
 
 
-def detect_threshold_crossings(
-    metrics: Sequence[Mapping[str, float]],
-    thresholds: Mapping[str, Mapping[str, float]],
-) -> Dict[str, object]:
-    """Return per-channel and union detections against baseline thresholds."""
-
-    per_channel: Dict[str, Dict[str, object]] = {}
-    union = np.zeros(len(metrics), dtype=bool)
-    for channel, limits in thresholds.items():
-        values = np.asarray([float(m[channel]) for m in metrics], dtype=float)
-        flags = (values < float(limits["lower"])) | (values > float(limits["upper"]))
-        union |= flags
-        first = np.flatnonzero(flags)
-        per_channel[channel] = {
-            "flags": flags,
-            "count": int(flags.sum()),
-            "first_index": int(first[0]) if first.size else None,
-        }
-    first_union = np.flatnonzero(union)
-    return {
-        "flags": union,
-        "count": int(union.sum()),
-        "first_index": int(first_union[0]) if first_union.size else None,
-        "channels": per_channel,
-    }
-
-
-@dataclass
-class InformationDigitalTwin:
-    """Online IDT calculator for 17-D observations and 6-D actions."""
-
-    window_length: int = 300
-    stride: int = 50
-    clip_range: Tuple[float, float] = (-3.0, 3.0)
-    state_groups: Mapping[str, Sequence[int]] = field(default_factory=lambda: DEFAULT_STATE_GROUPS)
-    action_groups: Mapping[str, Sequence[int]] = field(default_factory=lambda: DEFAULT_ACTION_GROUPS)
-    obs_mean: Optional[np.ndarray] = None
-    obs_std: Optional[np.ndarray] = None
-    action_mean: Optional[np.ndarray] = None
-    action_std: Optional[np.ndarray] = None
-    thresholds: Optional[Dict[str, Dict[str, float]]] = None
-
-    def fit_normalizer(self, obs: ArrayLike, actions: ArrayLike, next_obs: ArrayLike) -> "InformationDigitalTwin":
-        obs_arr = _as_2d("obs", obs, HALFCHEETAH_OBS_DIM)
-        action_arr = _as_2d("actions", actions, HALFCHEETAH_ACTION_DIM)
-        next_obs_arr = _as_2d("next_obs", next_obs, HALFCHEETAH_OBS_DIM)
-        _check_same_length(obs_arr, action_arr, next_obs_arr)
-        self.obs_mean, self.obs_std = _normalizer_mean_std(obs_arr, next_obs_arr)
-        self.action_mean, self.action_std = _normalizer_mean_std(action_arr)
-        return self
-
-    def discretize(self, obs: ArrayLike, actions: ArrayLike, next_obs: ArrayLike) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
-        if self.obs_mean is None or self.obs_std is None or self.action_mean is None or self.action_std is None:
-            raise RuntimeError("fit_normalizer must be called before discretize")
-        obs_arr = _as_2d("obs", obs, HALFCHEETAH_OBS_DIM)
-        action_arr = _as_2d("actions", actions, HALFCHEETAH_ACTION_DIM)
-        next_obs_arr = _as_2d("next_obs", next_obs, HALFCHEETAH_OBS_DIM)
-        _check_same_length(obs_arr, action_arr, next_obs_arr)
-        obs_z = (obs_arr - self.obs_mean) / self.obs_std
-        action_z = (action_arr - self.action_mean) / self.action_std
-        next_obs_z = (next_obs_arr - self.obs_mean) / self.obs_std
-        return (
-            _digitize_three_bins(obs_z, self.clip_range),
-            _digitize_three_bins(action_z, self.clip_range),
-            _digitize_three_bins(next_obs_z, self.clip_range),
-        )
-
-    def window_metrics(self, obs: ArrayLike, actions: ArrayLike, next_obs: ArrayLike) -> Dict[str, object]:
-        obs_bins, action_bins, next_obs_bins = self.discretize(obs, actions, next_obs)
-        n = _check_same_length(obs_bins, action_bins, next_obs_bins)
-        windows = []
-        totals = []
-        groups = []
-        for start, end in sliding_windows(n, self.window_length, self.stride):
-            symbols = grouped_symbols(
-                obs_bins[start:end],
-                action_bins[start:end],
-                next_obs_bins[start:end],
-                self.state_groups,
-                self.action_groups,
-            )
-            metrics = information_metrics_from_symbols(symbols)
-            windows.append({"start": start, "end": end})
-            totals.append(metrics["total"])
-            groups.append(metrics["groups"])
-        return {"windows": windows, "metrics": totals, "groups": groups}
-
-    def fit_baseline(
-        self,
-        obs: ArrayLike,
-        actions: ArrayLike,
-        next_obs: ArrayLike,
-        channels: Sequence[str] = CHANNELS,
-        sigma: float = 3.0,
-    ) -> Dict[str, object]:
-        self.fit_normalizer(obs, actions, next_obs)
-        baseline = self.window_metrics(obs, actions, next_obs)
-        self.thresholds = thresholds_from_baseline(baseline["metrics"], channels=channels, sigma=sigma)
-        return baseline
-
-    def detect(
-        self,
-        obs: ArrayLike,
-        actions: ArrayLike,
-        next_obs: ArrayLike,
-        thresholds: Optional[Mapping[str, Mapping[str, float]]] = None,
-    ) -> Dict[str, object]:
-        limits = thresholds if thresholds is not None else self.thresholds
-        if limits is None:
-            raise RuntimeError("fit_baseline must be called or thresholds must be supplied")
-        result = self.window_metrics(obs, actions, next_obs)
-        result["detections"] = detect_threshold_crossings(result["metrics"], limits)
-        result["thresholds"] = limits
-        return result
-
-
-def compute_idt_windows(
-    obs: ArrayLike,
-    actions: ArrayLike,
-    next_obs: ArrayLike,
-    baseline_obs: Optional[ArrayLike] = None,
-    baseline_actions: Optional[ArrayLike] = None,
-    baseline_next_obs: Optional[ArrayLike] = None,
-    window_length: int = 300,
-    stride: int = 50,
-) -> Dict[str, object]:
-    """Convenience function returning IDT windows, optionally with detections."""
-
-    idt = InformationDigitalTwin(window_length=window_length, stride=stride)
-    if baseline_obs is None or baseline_actions is None or baseline_next_obs is None:
-        idt.fit_normalizer(obs, actions, next_obs)
-        return idt.window_metrics(obs, actions, next_obs)
-    idt.fit_baseline(baseline_obs, baseline_actions, baseline_next_obs)
-    return idt.detect(obs, actions, next_obs)
+def nominal_p_profile(obs, actions, next_obs, window: int = 300, stride: int = 50):
+    """Mean and std of P over the windows of a nominal segment (normalizer fit on the same segment)."""
+    T = int(np.asarray(obs).shape[0])
+    norm = fit_normalizer(obs, actions, next_obs)
+    codes = group_codes(obs, actions, next_obs, norm)
+    m = window_metrics(codes, np.arange(0, T - window + 1, stride), window)
+    return float(np.mean(m["P"])), float(np.std(m["P"], ddof=1)), m["P"]

@@ -231,3 +231,14 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Iteration 11: committed episode packs and training agents (exceptions to *.npz / *.zip above)
+!data/train/
+!data/train/*.npz
+!data/agents/
+!data/agents/*.zip
+!eval/test/data/
+!eval/test/data/*.npz
+# local-only: hidden-test agents, raw episodes, smoke artifacts
+eval/test/agents/
+eval/test/raw/
