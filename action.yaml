@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Resubmit of the preempted hardening job (resumes: packs already built). Smoke of every evaluator path and shortcut, reference (paper IDT) on train/test, variants and shortcuts through the hidden test (and the cross-call shortcut through the iteration-start design), paired-bootstrap analysis. CPU only, ~3h."
+notes: "Resubmit after a second SLURM preemption; resumes (packs, smoke, reference done): variants and shortcuts through the hidden test, the cross-call shortcut through the iteration-start design, train subset, paired-bootstrap analysis. CPU only, ~1.5-2h."
