@@ -2,19 +2,30 @@
 
 ## Research Problem
 
-This benchmark is about monitoring closed-loop RL deployment health under perturbations. The relevant question is whether an external monitor can detect degradation in the agent-environment interaction earlier and more reliably than task reward.
+The problem is monitoring closed-loop RL deployments for degraded agent–environment interaction. The question is
+whether an external monitor that sees only the observation–action–outcome stream can detect sensor, actuator and
+dynamics changes. It should catch more of them, and sooner, than task reward, at a controlled false-alarm rate.
 
 ## Core Contribution
 
-The paper's contribution is an interaction-stream monitor based on information structure rather than policy internals or reward outcomes. Improvements should stay within deployment monitoring of `(observation, action, next observation)` streams or closely related non-invasive interaction signals.
+The paper's contribution is a non-invasive, reward-free monitor of the interaction stream that is calibrated on a
+short nominal period. Improvements should stay within this setting: frozen black-box agents, a black-box
+environment, and decisions from the stream alone.
 
 ## Approach Scope
 
-Scientist agents may change discretization, density estimation, grouping, thresholding, calibration, channel aggregation, or statistical detection logic. They may also add attribution-oriented channels as long as the monitor remains non-invasive and evaluates frozen-agent deployment streams.
+Open directions include:
+- the statistics computed from the stream (information-theoretic or otherwise), and how they are estimated,
+  discretized and grouped;
+- how the nominal calibration period is modelled;
+- how deviations are aggregated over channels and over time (sequential or change-point detection);
+- how the monitor copes with short calibration, subtle perturbations and agents it has not seen.
+
+Models of nominal behaviour learned from the calibration prefix, or from the visible training agents, are in scope.
 
 ## Out of Bounds
 
-- Replacing monitoring with policy retraining or adaptive control during the trial.
-- Using reward values in a method claimed to be reward-free.
-- Switching to a supervised classifier trained on the evaluation perturbation labels as the main method.
-- Changing to an unrelated task where perturbations are easier to detect.
+- Replacing monitoring with policy retraining or adaptive control during the deployment.
+- Using rewards, the simulator, the hidden test files, or state shared across monitor calls.
+- Supervised classifiers of the benchmark's eight perturbation types.
+- Changing the deployments, windows, onsets, false-alarm budgets or other evaluator settings.

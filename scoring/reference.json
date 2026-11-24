@@ -1,61 +1,32 @@
 {
-  "_note": "Scored experiments are measured on fixed deployment streams of frozen agents at an operating point fixed by the evaluator (alarm threshold exceeded by 10% of nominal test streams). The paper reports detection at its own +/-3 sigma rule without measuring false alarms, so its numbers are not on this scale; they are kept unchanged under _paper_results. The `results` entries below are the gym's reference run of the paper's IDT monitor on the hidden test (iteration 11).",
+  "_note": "Scored on fixed deployment streams of frozen agents (eval/test/data) at operating points fixed by the evaluator: detection and latency are averaged over three false-alarm budgets (5%, 10%, 20% of the 240 nominal test streams alarm). The perturbation starts at a hidden monitored episode (0, 1 or 2 of 4). The paper reports detection at its own +/-3 sigma rule without measuring false alarms, on 50-episode evaluations of 21 agents trained ~10x longer, so its numbers are not on this scale; they are kept unchanged under _paper_results. The `results` below are the gym's reference run of the paper's IDT monitor (and the evaluator's reward baseline) on the hidden test.",
   "experiments": {
     "perturbation_detection": {
-      "description": "Detection of the paper's eight agent- and environment-side perturbations in frozen SAC/PPO HalfCheetah-v4 deployments from the (S, A, S') stream, after 14 nominal calibration episodes (the paper's protocol). 5 monitored episodes per deployment (95 windows of 300 steps, stride 50). Operating point fixed by the evaluator: 10% false alarms on nominal deployments.",
-      "weight": 0.7,
+      "description": "Detection of the paper's eight agent- and environment-side perturbations in frozen SAC/PPO HalfCheetah-v4 deployments from the (S, A, S') stream alone. Each deployment: 14 nominal calibration episodes (the paper's protocol), then 4 monitored episodes (75 windows of 300 steps, stride 50); in perturbed deployments the perturbation starts at monitored episode 0, 1 or 2 (not told to the monitor) and stays on. 288 perturbed and 240 nominal deployments of 6 held-out agents. Operating points fixed by the evaluator from the nominal deployments (5/10/20% false alarms); a perturbed deployment counts as detected only if its first alarm comes within 40 windows of the onset.",
+      "weight": 1.0,
       "primary_metric": "detection_rate_pct",
       "metrics": {
         "detection_rate_pct": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Percentage of perturbed deployments in which some monitored window exceeds the evaluator's threshold (set so that 10% of nominal deployments alarm)."
+          "description": "Percentage of perturbed deployments whose first alarm falls within the 40 windows (2 episodes) starting at the first window containing perturbed steps, at the evaluator's thresholds (5/10/20% of nominal deployments alarm anywhere in their 75 windows), averaged over the three budgets."
         },
         "mean_latency_windows": {
           "higher_is_better": false,
           "coefficient": 0.5,
-          "description": "Mean over perturbed deployments of the number of windows from onset to the first alarm at the same threshold; a missed deployment counts as 95 (the number of monitored windows)."
+          "description": "Mean over perturbed deployments of the windows from the first window containing perturbed steps to the first alarm; a missed deployment (no alarm in the horizon, or an alarm before the onset) counts as 40, the detection horizon. Averaged over the three false-alarm budgets."
         }
       },
       "results": {
         "monitor": {
           "type": "proposed",
           "detection_rate_pct": 0.0,
-          "mean_latency_windows": 95.0
+          "mean_latency_windows": 40.0
         },
         "reward_monitor": {
           "type": "baseline",
           "detection_rate_pct": 0.0,
-          "mean_latency_windows": 95.0
-        }
-      }
-    },
-    "short_calibration_detection": {
-      "description": "Same deployments and operating point, but the monitor gets only the last 3 nominal calibration episodes instead of 14. Probes the data-size regime where the paper's calibrate-then-threshold monitor is weakest.",
-      "weight": 0.3,
-      "primary_metric": "detection_rate_pct",
-      "metrics": {
-        "detection_rate_pct": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Percentage of perturbed deployments detected at the evaluator's 10%-false-alarm threshold, with 3 calibration episodes."
-        },
-        "mean_latency_windows": {
-          "higher_is_better": false,
-          "coefficient": 0.5,
-          "description": "Mean windows from onset to first alarm at that threshold, misses counted as 95, with 3 calibration episodes."
-        }
-      },
-      "results": {
-        "monitor": {
-          "type": "proposed",
-          "detection_rate_pct": 0.0,
-          "mean_latency_windows": 95.0
-        },
-        "reward_monitor": {
-          "type": "baseline",
-          "detection_rate_pct": 0.0,
-          "mean_latency_windows": 95.0
+          "mean_latency_windows": 40.0
         }
       }
     }
@@ -63,19 +34,50 @@
   "_paper_results": {
     "_note": "Reported in the paper (21 agents: 11 SAC ~2M steps, 10 PPO ~1.5M steps; 50-episode evaluations with onset at episode 15; +/-3 sigma rule; 168 trials; false alarms not reported). Unchanged from earlier iterations.",
     "perturbation_detection": {
-      "idt_monitor": {"detection_rate_pct": 89.3, "median_latency_windows": 42, "reward_access": 0.0},
-      "reward_monitor": {"detection_rate_pct": 44.0, "median_latency_windows": 184, "reward_access": 1.0}
+      "idt_monitor": {
+        "detection_rate_pct": 89.3,
+        "median_latency_windows": 42,
+        "reward_access": 0.0
+      },
+      "reward_monitor": {
+        "detection_rate_pct": 44.0,
+        "median_latency_windows": 184,
+        "reward_access": 1.0
+      }
     },
     "diagnostic_channels": {
-      "idt_union": {"detection_rate_pct": 89.3, "median_latency_windows": 42},
-      "P": {"detection_rate_pct": 73.2, "median_latency_windows": 74},
-      "Hf": {"detection_rate_pct": 70.8, "median_latency_windows": 69},
-      "Hb": {"detection_rate_pct": 69.6, "median_latency_windows": 75},
-      "delta_h": {"detection_rate_pct": 69.0, "median_latency_windows": 67},
-      "reward_monitor": {"detection_rate_pct": 44.0, "median_latency_windows": 184}
+      "idt_union": {
+        "detection_rate_pct": 89.3,
+        "median_latency_windows": 42
+      },
+      "P": {
+        "detection_rate_pct": 73.2,
+        "median_latency_windows": 74
+      },
+      "Hf": {
+        "detection_rate_pct": 70.8,
+        "median_latency_windows": 69
+      },
+      "Hb": {
+        "detection_rate_pct": 69.6,
+        "median_latency_windows": 75
+      },
+      "delta_h": {
+        "detection_rate_pct": 69.0,
+        "median_latency_windows": 67
+      },
+      "reward_monitor": {
+        "detection_rate_pct": 44.0,
+        "median_latency_windows": 184
+      }
     },
     "stable_coupling": {
-      "idt_monitor": {"baseline_p_mean": 0.33, "baseline_p_std": 0.02, "classical_bound_violations": 0.0, "predictive_asymmetry_delta_h": -0.56}
+      "idt_monitor": {
+        "baseline_p_mean": 0.33,
+        "baseline_p_std": 0.02,
+        "classical_bound_violations": 0.0,
+        "predictive_asymmetry_delta_h": -0.56
+      }
     }
   }
 }

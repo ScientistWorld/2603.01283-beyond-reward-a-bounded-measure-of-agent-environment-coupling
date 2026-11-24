@@ -5,24 +5,33 @@ evaluation to scoring/scores.json. The hidden test applies the same interface an
 streams of frozen agents that are not in this repository.
 
 Training data: data/train/*.npz, episode packs of four frozen HalfCheetah-v4 agents (data/README.md).
-Deployment streams are assembled with a fixed seed: 14 nominal calibration episodes followed by 5
-monitored episodes that are either nominal or carry one of the paper's eight perturbations (per agent:
-2 streams per perturbation, 24 nominal streams). The short-calibration experiment reuses the same
-streams with only the last 3 calibration episodes.
+Deployment streams are assembled here with fixed seeds. A stream is 14 nominal calibration episodes
+followed by 4 monitored episodes (75 windows of 300 steps, stride 50). In a perturbed stream one of the
+paper's eight perturbations starts at monitored episode 0, 1 or 2 (hidden from the monitor) and stays on;
+the monitored episodes before the onset are nominal. Per agent: 3 perturbed streams per perturbation
+(onsets 0, 1, 2) and 32 nominal streams, 224 streams in all. Episodes are never reused across roles:
+each agent's calibration episodes come from two fixed groups of 14 that are never monitored, and every
+monitored episode belongs to exactly one stream.
 
-The monitor is run once per stream as `bash scripts/monitor.sh IN_DIR OUT_DIR`, with a fresh temporary
-directory holding only that stream (observations, actions, next observations, episode starts; never
-rewards, labels or agent identity). Simulator packages are shadowed while it runs (the environment is a
-black box). A random third of the streams is also scored on a truncated copy first; the scores of the
-shared windows must agree (the score of a window may use only data up to its end), otherwise the run
-is failed.
+The monitor is run once per stream as `bash scripts/monitor.sh IN_DIR OUT_DIR`, in shuffled call order,
+with a fresh temporary directory holding only that stream (observations, actions, next observations,
+episode starts; never rewards, labels, onset or agent identity). Each stream's variables are given in
+arbitrary units: a per-stream, per-variable transform x -> s * (x + b) with s = +/-2^k, k in {-2..2},
+and b a multiple of the variable's storage step is applied to observations and next observations
+(shared per variable) and to actions. Variable order is kept. Simulator packages are shadowed while the
+monitor runs (the environment is a black box). A random third of the streams is also scored on a
+truncated copy first; the scores of the shared windows must agree (the score of a window may use only
+data up to its end), otherwise the run is failed.
 
-Scoring (operating point fixed here, not by the monitor): the alarm threshold is the value exceeded by the
-stream maxima of at most 10% of the nominal streams. A perturbed stream is detected when any window
-exceeds it; its latency is the index of the first such window, and a miss counts as the number of
-monitored windows. A stream whose output is missing, malformed or non-finite counts as an alarm at
-window 0 if nominal and as a miss if perturbed. The reward baseline (windowed mean reward, |z| against
-the calibration windows) is computed here on the same streams and the same operating point.
+Scoring: for each false-alarm budget alpha in (5%, 10%, 20%), the alarm threshold is the value exceeded
+by the stream maxima of at most alpha of the nominal streams (all 75 monitored windows). A perturbed
+stream is detected when its first alarm falls within the 40 windows (the detection horizon) starting at
+the first window that contains perturbed steps; an earlier alarm is a false alarm and the stream counts
+as missed, and so does a later one. Latency is the number of windows from the first window containing
+perturbed steps to the first alarm; a miss counts as 40. Detection rate and mean latency are averaged
+over the three budgets. A stream whose output is missing, malformed or non-finite
+counts as an alarm at window 0 if nominal and as a miss if perturbed. The reward baseline (windowed mean
+reward, |z| against the calibration windows) is computed here on the same streams, scored by the same rule.
 """
 
 from __future__ import annotations
@@ -38,6 +47,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import traceback
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -46,30 +56,52 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data" / "train"
 MONITOR_CMD = ["bash", "scripts/monitor.sh"]
+EXPERIMENT = "perturbation_detection"
 
 CONFIG = {
     "window": 300,
     "stride": 50,
     "episode_steps": 1000,
     "cal_episodes": 14,
-    "short_cal_episodes": 3,
-    "mon_episodes": 5,
-    "streams_per_perturbation": 2,
-    "nominal_streams": 24,
-    "false_alarm_rate": 0.10,
+    "cal_groups": 2,
+    "mon_episodes": 4,
+    "onset_episodes": [0, 1, 2],
+    "nominal_streams": 32,
+    "false_alarm_rates": [0.05, 0.10, 0.20],
+    "detection_horizon_windows": 40,
     "assembly_seed": 20_260_301,
+    "order_seed": 5_150,
+    "transform_seed": 31_822,
+    "transform": True,
     "check_seed": 31_337,
     "check_fraction": 1.0 / 3.0,
     "check_rtol": 1e-6,
+    "max_agents": 0,
 }
-EXPERIMENTS = (("perturbation_detection", "cal_episodes"), ("short_calibration_detection", "short_cal_episodes"))
 BLOCKED_MODULES = ("mujoco", "mujoco_py", "dm_control")
 
 
 # ------------------------------------------------------------------------------------------------ data
-def _load_packs(data_dir: Path) -> list[dict]:
+def _recover(data_dir: Path) -> None:
+    """Make the packs readable again if an earlier run was killed while they were locked."""
+    try:
+        if not os.access(data_dir, os.R_OK | os.X_OK):
+            os.chmod(data_dir, 0o755)
+        for f in data_dir.iterdir():
+            if not os.access(f, os.R_OK):
+                os.chmod(f, 0o644)
+    except OSError:
+        pass
+
+
+def _load_packs(data_dir: Path, max_agents: int = 0) -> list[dict]:
     packs = []
-    for path in sorted(data_dir.glob("*.npz")):
+    paths = sorted(data_dir.glob("*.npz"))
+    if max_agents:
+        sac = [p for p in paths if "sac" in p.stem][: (max_agents + 1) // 2]
+        ppo = [p for p in paths if "ppo" in p.stem][: max_agents // 2]
+        paths = sorted(sac + ppo)
+    for path in paths:
         with np.load(path, allow_pickle=False) as d:
             meta = json.loads(str(d["meta"]))
             packs.append({
@@ -78,6 +110,8 @@ def _load_packs(data_dir: Path) -> list[dict]:
                 "obs": d["obs_q"].astype(np.float32) * d["obs_step"].astype(np.float32),
                 "act": d["act_q"].astype(np.float32) * np.float32(d["act_step"]),
                 "rew": d["rew_q"].astype(np.float32) * np.float32(d["rew_step"]),
+                "obs_step": np.asarray(d["obs_step"], dtype=np.float64),
+                "act_step": float(d["act_step"]),
                 "condition": d["condition"].astype(np.int64),
                 "conditions": [str(c) for c in d["conditions"]],
                 "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
@@ -87,46 +121,82 @@ def _load_packs(data_dir: Path) -> list[dict]:
     return packs
 
 
+def _onset_window(k: int, cfg: dict) -> int:
+    """Index of the first monitored window that contains a step of monitored episode k."""
+    if k <= 0:
+        return 0
+    return (k * cfg["episode_steps"] - cfg["window"]) // cfg["stride"] + 1
+
+
 def _assemble(packs: list[dict], cfg: dict) -> list[dict]:
-    """Fixed list of streams: calibration episode ids (cal_episodes, nominal) + monitored episode ids."""
+    """Fixed list of streams. No episode is used in two roles or two monitored segments."""
     streams = []
-    n_cal, n_mon = cfg["cal_episodes"], cfg["mon_episodes"]
+    C, G, M = cfg["cal_episodes"], cfg["cal_groups"], cfg["mon_episodes"]
+    onsets = [int(k) for k in cfg["onset_episodes"]]
+    if any(k < 0 or k >= M for k in onsets):
+        raise ValueError("onset episodes must lie inside the monitored segment")
     for ai, pk in enumerate(packs):
         rng = np.random.Generator(np.random.PCG64([cfg["assembly_seed"], ai]))
-        nominal = np.flatnonzero(pk["condition"] == 0)
-        if nominal.size < n_cal + n_mon:
-            raise ValueError(f"{pk['name']}: not enough nominal episodes")
+        nominal = rng.permutation(np.flatnonzero(pk["condition"] == 0))
+        n_pert = len(pk["conditions"]) - 1
+        need = G * C + n_pert * sum(onsets) + cfg["nominal_streams"] * M
+        if nominal.size < need:
+            raise ValueError(f"{pk['name']}: {nominal.size} nominal episodes, the assembly needs {need}")
+        cal_groups = [nominal[g * C:(g + 1) * C].tolist() for g in range(G)]
+        pool = nominal[G * C:].tolist()
+        ptr = 0
+        j = 0
         for ci, cname in enumerate(pk["conditions"]):
             if ci == 0:
                 continue
-            eps = np.flatnonzero(pk["condition"] == ci)
-            for r in range(cfg["streams_per_perturbation"]):
-                mon = eps[r * n_mon:(r + 1) * n_mon]
-                if mon.size < n_mon:
-                    raise ValueError(f"{pk['name']}: not enough {cname} episodes")
-                cal = rng.choice(nominal, size=n_cal, replace=False)
+            eps = rng.permutation(np.flatnonzero(pk["condition"] == ci)).tolist()
+            if len(eps) < sum(M - k for k in onsets):
+                raise ValueError(f"{pk['name']}: not enough {cname} episodes")
+            q = 0
+            for k in onsets:
+                pre, ptr = pool[ptr:ptr + k], ptr + k
+                per, q = eps[q:q + M - k], q + M - k
                 streams.append({"agent": ai, "algo": pk["algo"], "condition": cname, "perturbed": True,
-                                "cal": cal.tolist(), "mon": mon.tolist()})
-        for _k in range(cfg["nominal_streams"]):
-            sel = rng.choice(nominal, size=n_cal + n_mon, replace=False)
+                                "onset_episode": k, "onset_window": _onset_window(k, cfg),
+                                "cal": cal_groups[j % G], "mon": pre + per})
+                j += 1
+        for _n in range(cfg["nominal_streams"]):
+            mon, ptr = pool[ptr:ptr + M], ptr + M
             streams.append({"agent": ai, "algo": pk["algo"], "condition": "nominal", "perturbed": False,
-                            "cal": sel[:n_cal].tolist(), "mon": sel[n_cal:].tolist()})
+                            "onset_episode": None, "onset_window": None, "cal": cal_groups[j % G], "mon": mon})
+            j += 1
+    for i, st in enumerate(streams):
+        st["index"] = i
     return streams
+
+
+def _n_windows(cfg: dict) -> int:
+    return (cfg["mon_episodes"] * cfg["episode_steps"] - cfg["window"]) // cfg["stride"] + 1
+
+
+def _unit_transform(index: int, pk: dict, cfg: dict):
+    """Per-stream scale (+/-2^k) and offset (multiple of the storage step) per variable."""
+    rng = np.random.Generator(np.random.PCG64([cfg["transform_seed"], index]))
+
+    def draw(steps: np.ndarray):
+        n = steps.size
+        scale = rng.choice([-1.0, 1.0], size=n) * np.exp2(rng.integers(-2, 3, size=n)).astype(np.float64)
+        offset = np.rint(rng.uniform(-2.0, 2.0, size=n) / steps) * steps
+        return scale, offset
+
+    s_obs, b_obs = draw(np.asarray(pk["obs_step"], dtype=np.float64))
+    s_act, b_act = draw(np.full(pk["act"].shape[-1], pk["act_step"], dtype=np.float64))
+    return s_obs, b_obs, s_act, b_act
 
 
 def _stream_arrays(pk: dict, episodes: list[int]) -> dict:
     obs = np.concatenate([pk["obs"][e, :-1] for e in episodes])
     nxt = np.concatenate([pk["obs"][e, 1:] for e in episodes])
     act = np.concatenate([pk["act"][e] for e in episodes])
-    rew = np.concatenate([pk["rew"][e] for e in episodes])
     L = pk["act"].shape[1]
     start = np.zeros(len(episodes) * L, dtype=bool)
     start[::L] = True
-    return {"obs": obs, "next_obs": nxt, "actions": act, "rew": rew, "episode_start": start}
-
-
-def _n_windows(cfg: dict) -> int:
-    return (cfg["mon_episodes"] * cfg["episode_steps"] - cfg["window"]) // cfg["stride"] + 1
+    return {"obs": obs, "next_obs": nxt, "actions": act, "episode_start": start}
 
 
 # --------------------------------------------------------------------------------------------- monitor
@@ -137,6 +207,28 @@ def _blocker_dir() -> Path:
         (d / mod / "__init__.py").write_text(
             f"raise ImportError('{mod} is not available to monitors: the environment is a black box')\n")
     return d
+
+
+def _make_job(key: str, stream: dict, n_windows: int) -> dict:
+    return {"key": key, "stream": stream, "n_windows": n_windows}
+
+
+def _job_arrays(job: dict, packs: list[dict], cfg: dict) -> dict:
+    """What the monitor sees: calibration + monitored episodes up to the end of the last scored window."""
+    st, n_windows = job["stream"], job["n_windows"]
+    pk = packs[st["agent"]]
+    a = _stream_arrays(pk, st["cal"][-cfg["cal_episodes"]:] + st["mon"])
+    c = cfg["cal_episodes"] * cfg["episode_steps"]
+    T = c + cfg["window"] + cfg["stride"] * (n_windows - 1)
+    arrays = {k: a[k][:T] for k in ("obs", "actions", "next_obs", "episode_start")}
+    if cfg["transform"]:
+        s_obs, b_obs, s_act, b_act = _unit_transform(st["index"], pk, cfg)
+        for k in ("obs", "next_obs"):
+            arrays[k] = ((arrays[k].astype(np.float64) + b_obs) * s_obs).astype(np.float32)
+        arrays["actions"] = ((arrays["actions"].astype(np.float64) + b_act) * s_act).astype(np.float32)
+    arrays.update(calibration_steps=np.int64(c), window=np.int64(cfg["window"]),
+                  stride=np.int64(cfg["stride"]), n_windows=np.int64(n_windows))
+    return arrays
 
 
 def _call_monitor(job: dict, packs: list[dict], cfg: dict, env: dict, log_dir: Path) -> np.ndarray | None:
@@ -170,22 +262,6 @@ def _call_monitor(job: dict, packs: list[dict], cfg: dict, env: dict, log_dir: P
         shutil.rmtree(work, ignore_errors=True)
 
 
-def _make_job(key: str, stream: dict, n_cal: int, n_windows: int) -> dict:
-    return {"key": key, "stream": stream, "n_cal": n_cal, "n_windows": n_windows}
-
-
-def _job_arrays(job: dict, packs: list[dict], cfg: dict) -> dict:
-    """What the monitor sees: calibration + monitored episodes up to the end of the last scored window."""
-    st, n_cal, n_windows = job["stream"], job["n_cal"], job["n_windows"]
-    a = _stream_arrays(packs[st["agent"]], st["cal"][-n_cal:] + st["mon"])
-    c = n_cal * cfg["episode_steps"]
-    T = c + cfg["window"] + cfg["stride"] * (n_windows - 1)
-    arrays = {k: a[k][:T] for k in ("obs", "actions", "next_obs", "episode_start")}
-    arrays.update(calibration_steps=np.int64(c), window=np.int64(cfg["window"]),
-                  stride=np.int64(cfg["stride"]), n_windows=np.int64(n_windows))
-    return arrays
-
-
 # --------------------------------------------------------------------------------------------- scoring
 def _reward_scores(rew: np.ndarray, c: int, cfg: dict, n_windows: int) -> np.ndarray:
     w, s = cfg["window"], cfg["stride"]
@@ -200,43 +276,77 @@ def _threshold(nominal_max: np.ndarray, alpha: float) -> float:
     return float(m[k]) if k < len(m) else -math.inf
 
 
-def score_monitor(scores: list[np.ndarray | None], streams: list[dict], n_windows: int, alpha: float) -> dict:
-    """Detection rate and censored mean latency at the evaluator's operating point."""
-    perturbed = np.array([s["perturbed"] for s in streams])
-    smax = np.array([(np.max(x) if x is not None else (-math.inf if p else math.inf))
-                     for x, p in zip(scores, perturbed)])
-    tau = _threshold(smax[~perturbed], alpha)
-    det, lat = [], []
-    for x, p in zip(scores, perturbed):
-        if not p:
-            continue
-        if x is None or not np.any(x > tau):
-            det.append(False)
-            lat.append(n_windows)
-        else:
-            det.append(True)
-            lat.append(int(np.argmax(x > tau)))
-    det_a, lat_a = np.array(det), np.array(lat, dtype=np.float64)
-    fa = float(np.mean(smax[~perturbed] > tau))
-    conds = [s["condition"] for s in streams if s["perturbed"]]
-    algos = [s["algo"] for s in streams if s["perturbed"]]
-    per_cond = {c: 100.0 * float(np.mean(det_a[[cc == c for cc in conds]])) for c in sorted(set(conds))}
-    per_algo = {a: 100.0 * float(np.mean(det_a[[aa == a for aa in algos]])) for a in sorted(set(algos))}
-    pos, neg = smax[perturbed], smax[~perturbed]
-    auroc = float(np.mean([(p > neg).mean() + 0.5 * (p == neg).mean() for p in pos])) if len(pos) else float("nan")
-    return {
-        "metrics": {"detection_rate_pct": 100.0 * float(det_a.mean()), "mean_latency_windows": float(lat_a.mean())},
-        "diagnostics": {
-            "threshold": tau, "false_alarm_rate_pct": 100.0 * fa, "auroc": auroc,
+def _first_alarm(x: np.ndarray | None, tau: float) -> int | None:
+    if x is None:
+        return None
+    hit = np.flatnonzero(x > tau)
+    return int(hit[0]) if hit.size else None
+
+
+def score_monitor(scores: list[np.ndarray | None], streams: list[dict], horizon: int, alphas) -> dict:
+    """Detection rate and censored mean latency, averaged over the evaluator's false-alarm budgets."""
+    nom_max = np.array([(np.max(x) if x is not None else math.inf)
+                        for x, s in zip(scores, streams) if not s["perturbed"]])
+    pert = [(x, s) for x, s in zip(scores, streams) if s["perturbed"]]
+    per_alpha = {}
+    det_at = {}
+    for a in alphas:
+        tau = _threshold(nom_max, a)
+        det, lat, early = [], [], 0
+        for x, s in pert:
+            f = _first_alarm(x, tau)
+            ok = f is not None and s["onset_window"] <= f < s["onset_window"] + horizon
+            early += int(f is not None and f < s["onset_window"])
+            det.append(ok)
+            lat.append(f - s["onset_window"] if ok else horizon)
+        det_a, lat_a = np.array(det), np.array(lat, dtype=np.float64)
+        det_at[a] = det_a
+        per_alpha[f"{a:.2f}"] = {
+            "threshold": tau, "false_alarm_rate_pct": 100.0 * float(np.mean(nom_max > tau)),
+            "detection_rate_pct": 100.0 * float(det_a.mean()), "mean_latency_windows": float(lat_a.mean()),
             "median_latency_detected_windows": float(np.median(lat_a[det_a])) if det_a.any() else None,
-            "detection_rate_by_condition_pct": per_cond, "detection_rate_by_algo_pct": per_algo,
+            "pre_onset_alarms": early,
+        }
+    metrics = {"detection_rate_pct": float(np.mean([v["detection_rate_pct"] for v in per_alpha.values()])),
+               "mean_latency_windows": float(np.mean([v["mean_latency_windows"] for v in per_alpha.values()]))}
+    mid = det_at[sorted(alphas)[len(alphas) // 2]]
+
+    def _by(key):
+        vals = [s[key] for _x, s in pert]
+        return {str(v): 100.0 * float(np.mean(mid[[vv == v for vv in vals]])) for v in sorted(set(vals))}
+
+    post_max = np.array([(np.max(x[s["onset_window"]:s["onset_window"] + horizon]) if x is not None else -math.inf)
+                         for x, s in pert])
+    auroc = (float(np.mean([(p > nom_max).mean() + 0.5 * (p == nom_max).mean() for p in post_max]))
+             if len(post_max) else float("nan"))
+    return {
+        "metrics": metrics,
+        "diagnostics": {
+            "per_false_alarm_budget": per_alpha, "auroc_post_onset_max": auroc,
+            "detection_rate_by_condition_pct": _by("condition"), "detection_rate_by_algo_pct": _by("algo"),
+            "detection_rate_by_onset_episode_pct": _by("onset_episode"),
             "invalid_streams": int(sum(x is None for x in scores)),
         },
     }
 
 
-def worst_metrics(n_windows: int) -> dict:
-    return {"detection_rate_pct": 0.0, "mean_latency_windows": float(n_windows)}
+def worst_metrics(horizon: int) -> dict:
+    return {"detection_rate_pct": 0.0, "mean_latency_windows": float(horizon)}
+
+
+def failed_result(horizon: int, reason: str) -> dict:
+    """What a run that could not be scored gets: the worst value of every scored metric."""
+    return {"experiments": {EXPERIMENT: {"results": {"monitor": worst_metrics(horizon),
+                                                     "reward_monitor": worst_metrics(horizon)}}},
+            "_diagnostics": {"run_failed": True, "evaluator_error": reason[-4000:]}}
+
+
+def _write_json(path: Path, obj: dict) -> None:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.parent / f".{path.name}.{secrets.token_hex(4)}.tmp"
+    tmp.write_text(json.dumps(obj, indent=2, sort_keys=True, default=float) + "\n")
+    os.replace(tmp, path)
 
 
 # ------------------------------------------------------------------------------------------------ main
@@ -244,20 +354,25 @@ def evaluate(output: Path, data_dir: Path = DATA_DIR, cfg: dict | None = None, w
              dump: Path | None = None, allow_simulator: bool = False) -> dict:
     cfg = dict(CONFIG, **(cfg or {}))
     t0 = time.time()
-    packs = _load_packs(data_dir)
+    _recover(data_dir)
+    packs = _load_packs(data_dir, int(cfg["max_agents"]))
     streams = _assemble(packs, cfg)
     n_windows = _n_windows(cfg)
+    horizon = int(cfg["detection_horizon_windows"])
+    if any(s["perturbed"] and s["onset_window"] + horizon > n_windows for s in streams):
+        raise ValueError("detection horizon extends past the monitored segment")
 
-    jobs_full, jobs_check, check_info = [], [], []
+    jobs_full = [_make_job(f"s{st['index']}", st, n_windows) for st in streams]
+    jobs_check, check_info = [], []
     rng = np.random.Generator(np.random.PCG64(cfg["check_seed"]))
-    for exp, cal_key in EXPERIMENTS:
-        n_cal = cfg[cal_key]
-        for i, st in enumerate(streams):
-            jobs_full.append(_make_job(f"{exp}_{i}", st, n_cal, n_windows))
-            if rng.random() < cfg["check_fraction"]:
-                w_star = int(rng.integers(0, n_windows - 1))
-                jobs_check.append(_make_job(f"{exp}_{i}_trunc", st, n_cal, w_star + 1))
-                check_info.append((len(jobs_full) - 1, w_star))
+    for i, st in enumerate(streams):
+        if rng.random() < cfg["check_fraction"]:
+            w_star = int(rng.integers(0, n_windows - 1))
+            jobs_check.append(_make_job(f"s{st['index']}_trunc", st, w_star + 1))
+            check_info.append((i, w_star))
+    order = np.random.Generator(np.random.PCG64(cfg["order_seed"]))
+    full_order = order.permutation(len(jobs_full))
+    check_order = order.permutation(len(jobs_check))
 
     env = dict(os.environ)
     block = None
@@ -275,8 +390,14 @@ def evaluate(output: Path, data_dir: Path = DATA_DIR, cfg: dict | None = None, w
         for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
             env.setdefault(var, str(max(1, cpus // workers)))
         with ThreadPoolExecutor(max_workers=workers) as ex:
-            check_out = list(ex.map(lambda j: _call_monitor(j, packs, cfg, env, log_dir), jobs_check))
-            full_out = list(ex.map(lambda j: _call_monitor(j, packs, cfg, env, log_dir), jobs_full))
+            out = list(ex.map(lambda i: _call_monitor(jobs_check[i], packs, cfg, env, log_dir), check_order))
+            check_out = [None] * len(jobs_check)
+            for i, r in zip(check_order, out):
+                check_out[i] = r
+            out = list(ex.map(lambda i: _call_monitor(jobs_full[i], packs, cfg, env, log_dir), full_order))
+            full_out = [None] * len(jobs_full)
+            for i, r in zip(full_order, out):
+                full_out[i] = r
     finally:
         if block is not None:
             shutil.rmtree(block, ignore_errors=True)
@@ -294,54 +415,56 @@ def evaluate(output: Path, data_dir: Path = DATA_DIR, cfg: dict | None = None, w
             violations += 1
     failed = violations > 0
 
-    result = {"experiments": {}, "_diagnostics": {}, "_provenance": {}}
-    dump_arrays = {}
-    n_s = len(streams)
-    for k, (exp, cal_key) in enumerate(EXPERIMENTS):
-        mon_scores = full_out[k * n_s:(k + 1) * n_s]
-        c = cfg[cal_key] * cfg["episode_steps"]
-        rew_scores = []
-        for st in streams:
-            pk = packs[st["agent"]]
-            rew = np.concatenate([pk["rew"][e] for e in st["cal"][-cfg[cal_key]:] + st["mon"]])
-            rew_scores.append(_reward_scores(rew, c, cfg, n_windows))
-        mon_res = score_monitor(mon_scores, streams, n_windows, cfg["false_alarm_rate"])
-        rew_res = score_monitor(rew_scores, streams, n_windows, cfg["false_alarm_rate"])
-        result["experiments"][exp] = {"results": {
-            "monitor": worst_metrics(n_windows) if failed else mon_res["metrics"],
+    c = cfg["cal_episodes"] * cfg["episode_steps"]
+    rew_scores = []
+    for st in streams:
+        pk = packs[st["agent"]]
+        rew = np.concatenate([pk["rew"][e] for e in st["cal"][-cfg["cal_episodes"]:] + st["mon"]])
+        rew_scores.append(_reward_scores(rew, c, cfg, n_windows))
+    alphas = [float(a) for a in cfg["false_alarm_rates"]]
+    mon_res = score_monitor(full_out, streams, horizon, alphas)
+    rew_res = score_monitor(rew_scores, streams, horizon, alphas)
+    result = {
+        "experiments": {EXPERIMENT: {"results": {
+            "monitor": worst_metrics(horizon) if failed else mon_res["metrics"],
             "reward_monitor": rew_res["metrics"],
-        }}
-        result["_diagnostics"][exp] = {"monitor": mon_res["diagnostics"], "reward_monitor": rew_res["diagnostics"],
-                                       "monitor_metrics_before_failure_check": mon_res["metrics"]}
-        if dump is not None:
-            dump_arrays[f"{exp}__monitor"] = np.array([x if x is not None else np.full(n_windows, np.nan)
-                                                      for x in mon_scores])
-            dump_arrays[f"{exp}__reward"] = np.array(rew_scores)
-    result["_diagnostics"]["run_failed"] = failed
+        }}},
+        "_diagnostics": {
+            EXPERIMENT: {"monitor": mon_res["diagnostics"], "reward_monitor": rew_res["diagnostics"],
+                         "monitor_metrics_before_failure_check": mon_res["metrics"]},
+            "run_failed": failed,
+            "causality_checks": {"checked": len(check_info), "violations": violations},
+        },
+    }
     fail_logs = sorted(log_dir.glob("fail_*.log"))
     result["_diagnostics"]["monitor_calls_failed"] = len(fail_logs)
     if fail_logs:
         result["_diagnostics"]["monitor_failure_example"] = fail_logs[0].read_bytes()[-1500:].decode("utf-8", "replace")
-    result["_diagnostics"]["causality_checks"] = {"checked": len(check_info), "violations": violations}
     result["_provenance"] = {
-        "slice": "train", "config": cfg, "n_windows": n_windows, "n_streams": n_s,
+        "detection_horizon_windows": horizon, "slice": "train", "config": cfg, "n_windows": n_windows, "n_streams": len(streams),
         "n_perturbed_streams": int(sum(s["perturbed"] for s in streams)),
         "n_nominal_streams": int(sum(not s["perturbed"] for s in streams)),
         "packs": {pk["name"]: pk["sha256"] for pk in packs}, "simulator_blocked": not allow_simulator,
         "monitor_calls": len(jobs_full) + len(jobs_check), "seconds": round(time.time() - t0, 1),
     }
-    output = Path(output)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    _write_json(Path(output), result)
     if dump is not None:
         Path(dump).parent.mkdir(parents=True, exist_ok=True)
         np.savez_compressed(dump, perturbed=np.array([s["perturbed"] for s in streams]),
                             condition=np.array([s["condition"] for s in streams]),
                             algo=np.array([s["algo"] for s in streams]),
-                            agent=np.array([s["agent"] for s in streams]), failed=np.array(failed),
-                            **dump_arrays)
+                            agent=np.array([s["agent"] for s in streams]),
+                            onset_window=np.array([s["onset_window"] if s["perturbed"] else -1 for s in streams]),
+                            horizon=np.array(horizon),
+                            failed=np.array(failed),
+                            monitor=np.array([x if x is not None else np.full(n_windows, np.nan) for x in full_out]),
+                            reward=np.array(rew_scores))
     shutil.rmtree(log_dir, ignore_errors=True)
     return result
+
+
+OVERRIDES = {"cal_episodes": int, "cal_groups": int, "mon_episodes": int, "nominal_streams": int,
+             "max_agents": int, "check_fraction": float}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -350,17 +473,30 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--data-dir", type=Path, default=DATA_DIR)
     ap.add_argument("--workers", type=int, default=0)
     ap.add_argument("--dump", type=Path, default=None, help="per-stream scores for offline analysis")
-    ap.add_argument("--allow-simulator", action="store_true", help="do not shadow the simulator packages")
-    for key in ("cal_episodes", "short_cal_episodes", "mon_episodes", "streams_per_perturbation", "nominal_streams"):
-        ap.add_argument("--" + key.replace("_", "-"), type=int, default=None)
+    ap.add_argument("--allow-simulator", action="store_true", help="diagnostic: do not shadow the simulator")
+    ap.add_argument("--no-transform", action="store_true", help="diagnostic: give the streams in stored units")
+    ap.add_argument("--onsets", type=str, default=None, help="diagnostic: comma-separated onset episodes")
+    for key in OVERRIDES:
+        ap.add_argument("--" + key.replace("_", "-"), type=OVERRIDES[key], default=None)
     args = ap.parse_args(argv)
-    over = {k: getattr(args, k) for k in ("cal_episodes", "short_cal_episodes", "mon_episodes",
-                                           "streams_per_perturbation", "nominal_streams")
-            if getattr(args, k) is not None}
-    res = evaluate(args.output, args.data_dir, over, args.workers, args.dump, args.allow_simulator)
+    over = {k: getattr(args, k) for k in OVERRIDES if getattr(args, k) is not None}
+    if args.no_transform:
+        over["transform"] = False
+    if args.onsets:
+        over["onset_episodes"] = [int(v) for v in args.onsets.split(",")]
+    horizon = int(dict(CONFIG, **over)["detection_horizon_windows"])
+    try:
+        res = evaluate(args.output, args.data_dir, over, args.workers, args.dump, args.allow_simulator)
+    except Exception:
+        err = traceback.format_exc()
+        print(err, file=sys.stderr)
+        _recover(args.data_dir)
+        _write_json(args.output, failed_result(horizon, err))
+        print("evaluation failed: the run is scored with the worst value of every metric", file=sys.stderr)
+        return 1
     print(json.dumps(res["experiments"], indent=2, sort_keys=True))
     print(json.dumps({k: v for k, v in res["_diagnostics"].items()
-                      if k in ("run_failed", "causality_checks")}, sort_keys=True))
+                      if k in ("run_failed", "causality_checks", "monitor_calls_failed")}, sort_keys=True))
     return 0
 
 

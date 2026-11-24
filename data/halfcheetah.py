@@ -8,7 +8,8 @@ Pipeline per frozen agent
      interrupted job resumes; the policy is then frozen,
   2. roll the frozen, deterministic policy out for whole 1000-step episodes under each condition:
      `nominal` or one of the paper's eight perturbations (Table 1), active for the whole episode,
-  3. store the episodes as a quantized "episode pack" (format in data/README.md).
+  3. optionally roll out extra nominal episodes of the same frozen agent (new initial states),
+  4. store the first n episodes of each condition as a quantized "episode pack" (format in data/README.md).
 
 Deployment streams (nominal calibration episodes followed by monitored episodes) are assembled from
 the packs by the evaluators.
@@ -205,42 +206,63 @@ def agent_name(algo: str, seed: int, prefix: str = "") -> str:
 
 
 def run_agent_task(task: dict) -> dict:
-    """Train (if needed) one frozen agent and roll out its raw episodes (if not cached)."""
+    """Train (if needed) one frozen agent, roll out its raw episodes (if not cached), and roll out
+    `n_extra_nominal` additional nominal episodes into `<name>.extra.npz` (if not cached)."""
     name = task["name"]
     raw_path = Path(task["raw_dir"]) / f"{name}.npz"
-    if raw_path.exists():
-        return {"name": name, "status": "cached"}
-    t0 = time.time()
     zip_path = Path(task["agents_dir"]) / f"{name}.zip"
-    logs: list[str] = []
-    # PPO collects 2048-step rollouts, so a chunk overshoots by up to 2047 steps: use few, large chunks.
-    chunk = task.get("chunk", 25_000) if task["algo"] == "sac" else 102_400
-    train_agent(task["algo"], task["seed"], task["timesteps"], zip_path, Path(task["partial_dir"]),
-                chunk=chunk, log=lambda m: (logs.append(m), print(m, flush=True)))
-    t_train = time.time() - t0
-    model = load_agent(task["algo"], zip_path)
-    obs, act, rew, cond = [], [], [], []
-    returns: dict[str, float] = {}
-    for ci, cname in enumerate(CONDITIONS):
-        n = task["n_nominal"] if cname == "nominal" else task["n_perturbed"]
-        if n <= 0:
-            continue
-        ep = rollout_episodes(model, cname, n, reset_seed=_seed(task["seed"], task["salt"], ci, 1),
-                              noise_seed=_seed(task["seed"], task["salt"], ci, 2))
-        obs.append(ep["obs"])
-        act.append(ep["act"])
-        rew.append(ep["rew"])
-        cond.append(np.full(n, ci, dtype=np.int8))
-        returns[cname] = float(ep["rew"].sum(axis=1).mean())
-    raw_path.parent.mkdir(parents=True, exist_ok=True)
-    meta = {"name": name, "algo": task["algo"], "train_timesteps": int(task["timesteps"]),
-            "mean_return": returns, "train_seconds": round(t_train, 1),
-            "rollout_seconds": round(time.time() - t0 - t_train, 1)}
-    tmp = raw_path.parent / f"{name}.tmp.npz"
-    np.savez_compressed(tmp, obs=np.concatenate(obs), act=np.concatenate(act), rew=np.concatenate(rew),
-                        condition=np.concatenate(cond), meta=np.array(json.dumps(meta)))
-    os.replace(tmp, raw_path)
-    return {"name": name, "status": "ok", **meta}
+    status: dict = {"name": name}
+    if raw_path.exists():
+        status["raw"] = "cached"
+    else:
+        t0 = time.time()
+        logs: list[str] = []
+        # PPO collects 2048-step rollouts, so a chunk overshoots by up to 2047 steps: use few, large chunks.
+        chunk = task.get("chunk", 25_000) if task["algo"] == "sac" else 102_400
+        train_agent(task["algo"], task["seed"], task["timesteps"], zip_path, Path(task["partial_dir"]),
+                    chunk=chunk, log=lambda m: (logs.append(m), print(m, flush=True)))
+        t_train = time.time() - t0
+        model = load_agent(task["algo"], zip_path)
+        obs, act, rew, cond = [], [], [], []
+        returns: dict[str, float] = {}
+        for ci, cname in enumerate(CONDITIONS):
+            n = task["n_nominal"] if cname == "nominal" else task["n_perturbed"]
+            if n <= 0:
+                continue
+            ep = rollout_episodes(model, cname, n, reset_seed=_seed(task["seed"], task["salt"], ci, 1),
+                                  noise_seed=_seed(task["seed"], task["salt"], ci, 2))
+            obs.append(ep["obs"])
+            act.append(ep["act"])
+            rew.append(ep["rew"])
+            cond.append(np.full(n, ci, dtype=np.int8))
+            returns[cname] = float(ep["rew"].sum(axis=1).mean())
+        raw_path.parent.mkdir(parents=True, exist_ok=True)
+        meta = {"name": name, "algo": task["algo"], "train_timesteps": int(task["timesteps"]),
+                "mean_return": returns, "train_seconds": round(t_train, 1),
+                "rollout_seconds": round(time.time() - t0 - t_train, 1)}
+        tmp = raw_path.parent / f"{name}.tmp.npz"
+        np.savez_compressed(tmp, obs=np.concatenate(obs), act=np.concatenate(act), rew=np.concatenate(rew),
+                            condition=np.concatenate(cond), meta=np.array(json.dumps(meta)))
+        os.replace(tmp, raw_path)
+        status.update(raw="ok", **meta)
+    n_extra = int(task.get("n_extra_nominal", 0))
+    extra_path = Path(task["raw_dir"]) / f"{name}.extra.npz"
+    if n_extra > 0 and not extra_path.exists():
+        t0 = time.time()
+        model = load_agent(task["algo"], zip_path)
+        # Different seed tags (3, 4) from the base rollouts (1, 2): new initial states.
+        ep = rollout_episodes(model, "nominal", n_extra, reset_seed=_seed(task["seed"], task["salt"], 0, 3),
+                              noise_seed=_seed(task["seed"], task["salt"], 0, 4))
+        tmp = extra_path.parent / f"{name}.extra.tmp.npz"
+        np.savez_compressed(tmp, obs=ep["obs"], act=ep["act"], rew=ep["rew"],
+                            condition=np.zeros(n_extra, dtype=np.int8),
+                            meta=np.array(json.dumps({"name": name, "extra_nominal": n_extra})))
+        os.replace(tmp, extra_path)
+        status["extra"] = {"n": n_extra, "seconds": round(time.time() - t0, 1),
+                           "mean_return": float(ep["rew"].sum(axis=1).mean())}
+    elif n_extra > 0:
+        status["extra"] = "cached"
+    return status
 
 
 def pack_agent(raw_path: Path, out_path: Path, n_nominal: int, n_perturbed: int) -> dict:
@@ -248,6 +270,15 @@ def pack_agent(raw_path: Path, out_path: Path, n_nominal: int, n_perturbed: int)
     with np.load(Path(raw_path), allow_pickle=False) as d:
         obs, act, rew, cond = d["obs"], d["act"], d["rew"], d["condition"].astype(np.int64)
         meta = json.loads(str(d["meta"]))
+    extra_path = Path(raw_path).parent / f"{Path(raw_path).stem}.extra.npz"
+    n_extra = 0
+    if extra_path.exists():  # additional nominal episodes of the same frozen agent
+        with np.load(extra_path, allow_pickle=False) as d:
+            obs = np.concatenate([obs, d["obs"]])
+            act = np.concatenate([act, d["act"]])
+            rew = np.concatenate([rew, d["rew"]])
+            cond = np.concatenate([cond, d["condition"].astype(np.int64)])
+            n_extra = int(d["condition"].size)
     keep: list[int] = []
     for ci, cname in enumerate(CONDITIONS):
         idx = np.flatnonzero(cond == ci)
@@ -260,7 +291,7 @@ def pack_agent(raw_path: Path, out_path: Path, n_nominal: int, n_perturbed: int)
     act_q, c2 = quantize(act[keep_arr], ACT_STEP)
     rew_q, c3 = quantize(rew[keep_arr], REW_STEP)
     meta = dict(meta, n_nominal=int(n_nominal), n_perturbed_per_condition=int(n_perturbed),
-                clipped_values={"obs": c1, "act": c2, "rew": c3})
+                raw_extra_nominal=n_extra, clipped_values={"obs": c1, "act": c2, "rew": c3})
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     tmp = out_path.parent / f"{out_path.stem}.tmp.npz"
@@ -300,7 +331,8 @@ def build(specs: list[dict], workers: int | None = None, log=print) -> None:
     """Train agents and roll out raw episodes for every split in `specs` in one process pool, then pack.
 
     Each spec: split, agents [(algo, seed)], timesteps {algo: n}, salt, n_raw_nominal, n_raw_perturbed,
-    n_pack_nominal, n_pack_perturbed, agents_dir, partial_dir, raw_dir, out_dir, name_prefix, chunk.
+    n_extra_nominal, n_pack_nominal, n_pack_perturbed, agents_dir, partial_dir, raw_dir, out_dir,
+    name_prefix, chunk. An existing pack is kept only if its episode counts match the spec.
     """
     tasks = []
     for spec in specs:
@@ -311,6 +343,7 @@ def build(specs: list[dict], workers: int | None = None, log=print) -> None:
                 "n_nominal": int(spec["n_raw_nominal"]), "n_perturbed": int(spec["n_raw_perturbed"]),
                 "agents_dir": str(spec["agents_dir"]), "partial_dir": str(spec["partial_dir"]),
                 "raw_dir": str(spec["raw_dir"]), "chunk": int(spec.get("chunk", 25_000)),
+                "n_extra_nominal": int(spec.get("n_extra_nominal", 0)),
             })
     # Longest first: SAC trains ~10x slower per step than PPO.
     tasks.sort(key=lambda t: t["timesteps"] * (10.0 if t["algo"] == "sac" else 1.0), reverse=True)
@@ -339,10 +372,14 @@ def build(specs: list[dict], workers: int | None = None, log=print) -> None:
         for algo, seed in spec["agents"]:
             name = agent_name(algo, seed, spec.get("name_prefix", ""))
             out_path = out_dir / f"{name}.npz"
+            meta = None
             if out_path.exists():
                 with np.load(out_path, allow_pickle=False) as d:
                     meta = json.loads(str(d["meta"]))
-            else:
+                if (meta.get("n_nominal") != spec["n_pack_nominal"]
+                        or meta.get("n_perturbed_per_condition") != spec["n_pack_perturbed"]):
+                    meta = None  # the pack layout changed: repack from the raw episodes
+            if meta is None:
                 meta = pack_agent(Path(spec["raw_dir"]) / f"{name}.npz", out_path,
                                   spec["n_pack_nominal"], spec["n_pack_perturbed"])
             manifest["agents"][name] = meta

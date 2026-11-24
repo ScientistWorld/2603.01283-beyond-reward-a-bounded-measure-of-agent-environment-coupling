@@ -1,10 +1,13 @@
 """Build the hidden test set: eval/test/data/<agent>.npz episode packs.
 
 Six frozen agents that appear nowhere else (SAC and PPO, three seeds each, the same training recipe as
-the visible training agents). Per agent the pack keeps 60 nominal episodes and 15 episodes of each of the
-paper's eight perturbations. The packs are generated once and committed: MuJoCo rollouts are not
-bit-reproducible across CPU types, so the stored packs, not this script, define the test. Agent
-checkpoints (eval/test/agents/) and raw episodes (eval/test/raw/) stay local and are not committed.
+the visible training agents). Per agent the pack keeps 236 nominal episodes (100 base rollouts + 140
+extra nominal rollouts with new initial states) and 18 episodes of each of the paper's eight
+perturbations: exactly what eval/test/evaluate.py assembles (2 x 14 calibration episodes, 48 pre-onset
+nominal episodes, 40 nominal streams x 4 monitored episodes; 6 perturbed streams per perturbation).
+The packs are generated once and committed: MuJoCo rollouts are not bit-reproducible across CPU types,
+so the stored packs, not this script, define the test. Agent checkpoints (eval/test/agents/) and raw
+episodes (eval/test/raw/) stay local and are not committed.
 
 Usage: python -m eval.test.build_test_set [--with-train] [--profile smoke] [--workers N]
   --with-train also builds the visible training set in the same process pool (one parallel job).
@@ -27,8 +30,9 @@ TEST_SPEC = {
     "salt": 977,
     "n_raw_nominal": 100,
     "n_raw_perturbed": 20,
-    "n_pack_nominal": 60,
-    "n_pack_perturbed": 15,
+    "n_extra_nominal": 140,
+    "n_pack_nominal": 236,
+    "n_pack_perturbed": 18,
     "agents_dir": HERE / "agents",
     "partial_dir": HERE / "agents" / "partial",
     "raw_dir": HERE / "raw",
@@ -42,7 +46,7 @@ SMOKE_TEST_SPEC = dict(
     TEST_SPEC,
     agents=[("sac", 101), ("ppo", 101)],
     timesteps={"sac": 300, "ppo": 2048},
-    n_raw_nominal=8, n_raw_perturbed=2, n_pack_nominal=8, n_pack_perturbed=2,
+    n_raw_nominal=8, n_raw_perturbed=4, n_extra_nominal=40, n_pack_nominal=48, n_pack_perturbed=4,
     agents_dir=SMOKE_DIR / "agents_test", partial_dir=SMOKE_DIR / "partial_test",
     raw_dir=SMOKE_DIR / "raw_test", out_dir=SMOKE_DIR / "test", chunk=150,
 )

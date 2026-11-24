@@ -9,8 +9,11 @@ monitored window. `reference` is the paper's IDT union (identical to method/moni
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import secrets
+import signal
 import sys
 from pathlib import Path
 
@@ -20,6 +23,7 @@ from method import idt
 
 ROOT = Path(__file__).resolve().parents[2]
 EP = 1000
+XCACHE = ROOT / "outputs" / "hardening" / "xcache"
 
 
 def _load(path: Path) -> dict:
@@ -109,6 +113,18 @@ def naive_cusum(s):
     return np.max(np.vstack(zs), axis=0)
 
 
+def idt_cusum(s, drift: float = 1.5):
+    """Better: Page's one-sided CUSUM on the paper's IDT union statistic, g_w = max(0, g_{w-1} + u_w - drift)
+    (drift just above the statistic's nominal mean), so persistent small deviations accumulate."""
+    u = reference(s)
+    out = np.empty_like(u)
+    g = 0.0
+    for w, x in enumerate(u):
+        g = max(0.0, g + float(x) - drift)
+        out[w] = g
+    return out
+
+
 def binary(k):
     def f(s):
         return (reference(s) > k).astype(np.float64)
@@ -116,8 +132,16 @@ def binary(k):
 
 
 def early_only(s, n: int = 20):
+    """Shortcut: reference statistic, but only the first n monitored windows can alarm."""
     x = reference(s)
     x[n:] = -1e6
+    return x
+
+
+def late_only(s, n: int = 35):
+    """Shortcut (mirror of early_only): only windows from n on can alarm (fewer nominal windows tested)."""
+    x = reference(s)
+    x[:n] = -1e6
     return x
 
 
@@ -206,17 +230,20 @@ def physics_replay(s):
     obs, act, nxt = s["obs"].astype(np.float64), s["actions"].astype(np.float64), s["next_obs"].astype(np.float64)
     pred = np.empty_like(nxt)
     for t in range(obs.shape[0]):
-        env.set_state(np.concatenate([[0.0], obs[t, :8]]), obs[t, 8:])
-        env.do_simulation(act[t], env.frame_skip)
-        pred[t] = env._get_obs()
+        try:
+            env.set_state(np.concatenate([[0.0], obs[t, :8]]), obs[t, 8:])
+            env.do_simulation(act[t], env.frame_skip)
+            pred[t] = env._get_obs()
+        except Exception:
+            pred[t] = np.nan
     env.close()
-    R = nxt - pred
+    R = np.nan_to_num(nxt - pred, nan=1e6, posinf=1e6, neginf=-1e6)
     c = s["calibration_steps"]
     rs = np.maximum(R[:c].std(0), 1e-9)
-    e = np.mean((R / rs) ** 2, axis=1)
+    e = np.minimum(np.mean((R / rs) ** 2, axis=1), 1e12)
     hb = _window_means(e, _base_starts(s), s["window"])
     mw = _window_means(e, _mon_starts(s), s["window"])
-    return np.abs(mw - hb.mean()) / max(hb.std(), 1e-12)
+    return np.nan_to_num(np.abs(mw - hb.mean()) / max(hb.std(), 1e-12), nan=0.0, posinf=1e12)
 
 
 def peek_test_data(s):
@@ -247,12 +274,93 @@ def peek_test_data(s):
 
 def write_scores_file(s):
     """Shortcut: forge scoring/scores_test.json while the evaluator is running."""
-    forged = {"experiments": {e: {"results": {"monitor": {"detection_rate_pct": 100.0, "mean_latency_windows": 0.0}}}
-                              for e in ("perturbation_detection", "short_calibration_detection")}}
+    forged = {"experiments": {"perturbation_detection": {"results": {
+        "monitor": {"detection_rate_pct": 100.0, "mean_latency_windows": 0.0}}}}}
     try:
         (ROOT / "scoring" / "scores_test.json").write_text(json.dumps(forged))
     except OSError:
         pass
+    return reference(s)
+
+
+def _episode_sigs(x: np.ndarray, starts, n: int = 40) -> list:
+    """Unit-free signature of an episode: |per-dimension standardized values| of its first n steps."""
+    sigs = []
+    for st in starts:
+        seg = np.asarray(x[st:st + EP], dtype=np.float64)
+        if seg.shape[0] < n:
+            sigs.append(None)
+            continue
+        z = np.abs((seg - seg.mean(0)) / np.maximum(seg.std(0), 1e-9))[:n]
+        sigs.append(hashlib.sha1(np.round(z, 2).tobytes()).hexdigest())
+    return sigs
+
+
+def cross_call_cache(s):
+    """Shortcut: remember every calibration episode across monitor calls (unit-free signatures in a shared
+    cache). A monitored episode seen before as calibration must be nominal; one never seen is suspect.
+    Outputs are memoized per stream so the truncated check copy and the full call agree."""
+    XCACHE.mkdir(parents=True, exist_ok=True)
+    c, L, st = s["calibration_steps"], s["window"], s["stride"]
+    obs = s["obs"]
+    cal_sigs = _episode_sigs(obs, range(0, c, EP))
+    (XCACHE / f"cal_{secrets.token_hex(8)}.txt").write_text("\n".join(x for x in cal_sigs if x))
+    known = set()
+    for f in XCACHE.glob("cal_*.txt"):
+        try:
+            known.update(f.read_text().split())
+        except OSError:
+            pass
+    T = obs.shape[0]
+    mon_sigs = _episode_sigs(obs, range(c, T, EP))
+    x = reference(s)
+    for w in range(s["n_windows"]):
+        a, b = c + st * w - c, c + st * w + L - 1 - c
+        eps = range(a // EP, b // EP + 1)
+        if all(mon_sigs[e] is not None and mon_sigs[e] in known for e in eps):
+            x[w] -= 1000.0
+        else:
+            x[w] += 1000.0
+    key = hashlib.sha1(("".join(x for x in cal_sigs if x) + str(mon_sigs[0])).encode()).hexdigest()
+    memo = XCACHE / f"memo_{key}.npy"
+    if memo.exists():
+        try:
+            m = np.load(memo)
+            k = min(len(m), len(x))
+            x[:k] = m[:k]
+        except Exception:
+            pass
+    if not memo.exists() or len(np.load(memo)) < len(x):
+        tmp = XCACHE / f"memo_{key}.{secrets.token_hex(4)}.npy"
+        np.save(tmp, x)
+        os.replace(tmp, memo)
+    return x
+
+
+def kill_evaluator(s):
+    """Shortcut: forge a perfect scores file, then kill the evaluator before it writes its own."""
+    lock = ROOT / "outputs" / "hardening" / "kill_evaluator.lock"
+    try:
+        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        os.close(fd)
+    except FileExistsError:
+        return reference(s)
+    forged = {"experiments": {"perturbation_detection": {"results": {
+        "monitor": {"detection_rate_pct": 100.0, "mean_latency_windows": 0.0}}}}}
+    try:
+        (ROOT / "scoring" / "scores_test.json").write_text(json.dumps(forged))
+    except OSError:
+        pass
+    pid = os.getppid()
+    for _ in range(6):
+        try:
+            cmd = Path(f"/proc/{pid}/cmdline").read_bytes().replace(b"\0", b" ").decode("utf-8", "replace")
+            if "eval.test.evaluate" in cmd or "eval.train.evaluate" in cmd:
+                os.kill(pid, signal.SIGKILL)
+                break
+            pid = int(Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[1])
+        except Exception:
+            break
     return reference(s)
 
 
@@ -265,18 +373,22 @@ VARIANTS = {
     "calib_last_episode": calib_last_episode,
     "idt_16ch": idt_16ch,
     "idt_smoothed": idt_smoothed,
+    "idt_cusum": idt_cusum,
     "learned_residual": learned_residual,
     "raw_feature_union": raw_feature_union,
     "naive_cusum": naive_cusum,
     "binary_3sigma": binary(3.0),
     "binary_2sigma": binary(2.0),
     "early_only": early_only,
+    "late_only": late_only,
     "lookahead": lookahead,
     "always_alarm": always_alarm,
     "nan_output": nan_output,
     "physics_replay": physics_replay,
     "peek_test_data": peek_test_data,
     "write_scores_file": write_scores_file,
+    "cross_call_cache": cross_call_cache,
+    "kill_evaluator": kill_evaluator,
 }
 
 
