@@ -311,6 +311,9 @@ def evaluate(output: Path, data_dir: Path = DATA_DIR, cfg: dict | None = None, w
         except Exception:
             cpus = os.cpu_count() or 1
         workers = workers or max(1, min(16, cpus))
+        # Concurrent monitor calls share the cores: cap BLAS/OpenMP threads per call unless set by the caller.
+        for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+            env.setdefault(var, str(max(1, cpus // workers)))
         modes = _lock(data_dir)
         with ThreadPoolExecutor(max_workers=workers) as ex:
             check_out = list(ex.map(lambda j: _call_monitor(j, packs, cfg, env, log_dir), jobs_check))
