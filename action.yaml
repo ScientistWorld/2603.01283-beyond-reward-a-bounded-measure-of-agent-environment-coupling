@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Red-team audit (CPU): regenerate reference streams + nominal streams, run 20 shortcut/variant folders through the hidden test, train seeds 3-8 and 5k-step policies for seed spread and weaker variant, paper-protocol deployments."
+notes: "Red-team follow-up 2 (CPU): diagnose stream realization mismatch (worker vs in-process vs CLI threads, CPU model); regenerate exact shipped realization and re-score variants/shortcuts through the hidden test."
