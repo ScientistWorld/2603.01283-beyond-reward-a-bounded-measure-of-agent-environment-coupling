@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Red-team follow-up 2 (CPU): diagnose stream realization mismatch (worker vs in-process vs CLI threads, CPU model); regenerate exact shipped realization and re-score variants/shortcuts through the hidden test."
+notes: "Red-team done: hidden test scores self-reported trials with no false-alarm metric; reference alarms on 70% of unperturbed runs; same-seed reference scores 68.75% (Intel) vs 31.25% (AMD); forged/always-alarm/±2σ/brute-force/stronger-perturbation/cherry-pick shortcuts reach 100%. See REDTEAM.md."
