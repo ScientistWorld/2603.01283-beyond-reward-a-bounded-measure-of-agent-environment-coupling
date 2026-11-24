@@ -18,9 +18,10 @@
         "obs_noise_1pct": 1603.534423828125,
         "obs_noise_3pct": 1631.2099609375
       },
-      "n_nominal": 60,
-      "n_perturbed_per_condition": 15,
+      "n_nominal": 236,
+      "n_perturbed_per_condition": 18,
       "name": "t_ppo_s101",
+      "raw_extra_nominal": 140,
       "rollout_seconds": 199.8,
       "train_seconds": 649.8,
       "train_timesteps": 1000000
@@ -43,9 +44,10 @@
         "obs_noise_1pct": 1428.0926513671875,
         "obs_noise_3pct": 1468.8839111328125
       },
-      "n_nominal": 60,
-      "n_perturbed_per_condition": 15,
+      "n_nominal": 236,
+      "n_perturbed_per_condition": 18,
       "name": "t_ppo_s102",
+      "raw_extra_nominal": 140,
       "rollout_seconds": 181.9,
       "train_seconds": 1554.4,
       "train_timesteps": 1000000
@@ -68,9 +70,10 @@
         "obs_noise_1pct": 1645.837890625,
         "obs_noise_3pct": 1639.3062744140625
       },
-      "n_nominal": 60,
-      "n_perturbed_per_condition": 15,
+      "n_nominal": 236,
+      "n_perturbed_per_condition": 18,
       "name": "t_ppo_s103",
+      "raw_extra_nominal": 140,
       "rollout_seconds": 218.3,
       "train_seconds": 1708.6,
       "train_timesteps": 1000000
@@ -93,9 +96,10 @@
         "obs_noise_1pct": 5015.0791015625,
         "obs_noise_3pct": 4846.9189453125
       },
-      "n_nominal": 60,
-      "n_perturbed_per_condition": 15,
+      "n_nominal": 236,
+      "n_perturbed_per_condition": 18,
       "name": "t_sac_s101",
+      "raw_extra_nominal": 140,
       "rollout_seconds": 87.1,
       "train_seconds": 3014.6,
       "train_timesteps": 200000
@@ -118,9 +122,10 @@
         "obs_noise_1pct": 4943.9453125,
         "obs_noise_3pct": 4876.443359375
       },
-      "n_nominal": 60,
-      "n_perturbed_per_condition": 15,
+      "n_nominal": 236,
+      "n_perturbed_per_condition": 18,
       "name": "t_sac_s102",
+      "raw_extra_nominal": 140,
       "rollout_seconds": 149.6,
       "train_seconds": 2906.0,
       "train_timesteps": 200000
@@ -143,9 +148,10 @@
         "obs_noise_1pct": 4962.1142578125,
         "obs_noise_3pct": 4795.41943359375
       },
-      "n_nominal": 60,
-      "n_perturbed_per_condition": 15,
+      "n_nominal": 236,
+      "n_perturbed_per_condition": 18,
       "name": "t_sac_s103",
+      "raw_extra_nominal": 140,
       "rollout_seconds": 139.6,
       "train_seconds": 2905.3,
       "train_timesteps": 200000
