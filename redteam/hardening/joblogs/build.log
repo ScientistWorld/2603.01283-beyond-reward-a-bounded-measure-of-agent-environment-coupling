@@ -1,0 +1,212 @@
+[build] 10 agent tasks, 8 workers, cpus=8
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+[train] t_ppo_s101: 102400/1000000 steps (99s)
+[train] ppo_s1: 102400/1000000 steps (129s)
+[train] ppo_s0: 102400/1000000 steps (173s)
+[train] t_ppo_s101: 204800/1000000 steps (198s)
+[train] ppo_s1: 204800/1000000 steps (238s)
+[train] ppo_s1: 307200/1000000 steps (302s)
+[train] t_ppo_s101: 307200/1000000 steps (347s)
+[train] ppo_s0: 204800/1000000 steps (382s)
+[train] ppo_s1: 409600/1000000 steps (424s)
+[train] t_ppo_s101: 409600/1000000 steps (517s)
+[train] ppo_s1: 512000/1000000 steps (573s)
+[train] ppo_s0: 307200/1000000 steps (597s)
+[train] sac_s1: 25000/200000 steps (659s)
+[train] t_ppo_s101: 512000/1000000 steps (689s)
+[train] sac_s0: 25000/200000 steps (740s)
+[train] ppo_s1: 614400/1000000 steps (746s)
+[train] ppo_s0: 409600/1000000 steps (758s)
+[train] t_sac_s101: 25000/200000 steps (822s)
+[train] t_ppo_s101: 614400/1000000 steps (885s)
+[train] t_sac_s102: 25000/200000 steps (887s)
+[train] ppo_s0: 512000/1000000 steps (925s)
+[train] ppo_s1: 716800/1000000 steps (984s)
+[train] t_sac_s103: 25000/200000 steps (1035s)
+[build] 10 agent tasks, 8 workers, cpus=8
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+[train] ppo_s0: resumed at 512000 steps
+[train] t_ppo_s101: resumed at 614400 steps
+[train] ppo_s1: resumed at 716800 steps
+[train] t_sac_s102: resumed at 25000 steps
+[train] sac_s1: resumed at 25000 steps
+[train] t_sac_s101: resumed at 25000 steps
+[train] t_sac_s103: resumed at 25000 steps
+[train] sac_s0: resumed at 25000 steps
+[train] t_ppo_s101: 716800/1000000 steps (157s)
+[train] ppo_s0: 614400/1000000 steps (171s)
+[train] ppo_s1: 819200/1000000 steps (178s)
+[train] t_ppo_s101: 819200/1000000 steps (324s)
+[train] ppo_s1: 921600/1000000 steps (330s)
+[train] ppo_s0: 716800/1000000 steps (344s)
+[train] ppo_s1: 1001472/1000000 steps (453s)
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+[train] t_ppo_s101: 921600/1000000 steps (501s)
+[train] ppo_s0: 819200/1000000 steps (505s)
+[build] {"name": "ppo_s1", "status": "ok", "algo": "ppo", "train_timesteps": 1000000, "mean_return": {"nominal": 1599.1138916015625, "action_noise_1pct": 1571.67578125, "action_noise_3pct": 1589.9691162109375, "action_noise_4pct": 1731.3216552734375, "force_5n": 1990.2066650390625, "force_10n": 1567.694580078125, "gravity_110pct": 1770.588134765625, "obs_noise_1pct": 1675.134765625, "obs_noise_3pct": 1822.124267578125}, "train_seconds": 497.4, "rollout_seconds": 122.7} t=683s
+[train] t_ppo_s101: 1001472/1000000 steps (605s)
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+[train] ppo_s0: 921600/1000000 steps (618s)
+[train] t_sac_s101: 50000/200000 steps (628s)
+[train] t_sac_s103: 50000/200000 steps (654s)
+[train] sac_s1: 50000/200000 steps (670s)
+[train] t_ppo_s102: 102400/1000000 steps (103s)
+[train] t_sac_s102: 50000/200000 steps (693s)
+[train] ppo_s0: 1001472/1000000 steps (766s)
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+[build] {"name": "t_ppo_s101", "status": "ok", "algo": "ppo", "train_timesteps": 1000000, "mean_return": {"nominal": 1618.86865234375, "action_noise_1pct": 1594.757080078125, "action_noise_3pct": 1588.5682373046875, "action_noise_4pct": 1554.2054443359375, "force_5n": 1729.002685546875, "force_10n": 1800.780517578125, "gravity_110pct": 1428.26953125, "obs_noise_1pct": 1603.534423828125, "obs_noise_3pct": 1631.2099609375}, "train_seconds": 649.8, "rollout_seconds": 199.8} t=915s
+[train] sac_s0: 50000/200000 steps (832s)
+[train] t_ppo_s102: 204800/1000000 steps (254s)
+[train] t_ppo_s103: 102400/1000000 steps (90s)
+[build] {"name": "ppo_s0", "status": "ok", "algo": "ppo", "train_timesteps": 1000000, "mean_return": {"nominal": 1616.9859619140625, "action_noise_1pct": 1626.0767822265625, "action_noise_3pct": 1593.53564453125, "action_noise_4pct": 1604.2005615234375, "force_5n": 1698.9417724609375, "force_10n": 1833.3177490234375, "gravity_110pct": 1428.1279296875, "obs_noise_1pct": 1639.9896240234375, "obs_noise_3pct": 1576.3009033203125}, "train_seconds": 811.0, "rollout_seconds": 241.9} t=1118s
+[train] t_ppo_s103: 204800/1000000 steps (211s)
+[train] t_ppo_s102: 307200/1000000 steps (459s)
+[train] t_ppo_s103: 307200/1000000 steps (389s)
+[train] t_ppo_s102: 409600/1000000 steps (688s)
+[train] t_ppo_s103: 409600/1000000 steps (576s)
+[train] sac_s1: 75000/200000 steps (1389s)
+[train] t_ppo_s102: 512000/1000000 steps (823s)
+[train] t_sac_s102: 75000/200000 steps (1449s)
+[train] t_sac_s101: 75000/200000 steps (1463s)
+[train] t_ppo_s103: 512000/1000000 steps (717s)
+[train] t_ppo_s102: 614400/1000000 steps (985s)
+[train] sac_s0: 75000/200000 steps (1727s)
+[train] t_ppo_s103: 614400/1000000 steps (931s)
+[train] t_ppo_s102: 716800/1000000 steps (1174s)
+[train] t_sac_s103: 75000/200000 steps (1758s)
+[train] t_ppo_s102: 819200/1000000 steps (1343s)
+[train] t_ppo_s103: 716800/1000000 steps (1154s)
+[train] t_ppo_s102: 921600/1000000 steps (1468s)
+[train] t_ppo_s102: 1001472/1000000 steps (1554s)
+[train] t_ppo_s103: 819200/1000000 steps (1466s)
+[build] {"name": "t_ppo_s102", "status": "ok", "algo": "ppo", "train_timesteps": 1000000, "mean_return": {"nominal": 1427.088134765625, "action_noise_1pct": 1520.123046875, "action_noise_3pct": 1442.945556640625, "action_noise_4pct": 1381.18994140625, "force_5n": 1587.009521484375, "force_10n": 1772.7064208984375, "gravity_110pct": 1435.516845703125, "obs_noise_1pct": 1428.0926513671875, "obs_noise_3pct": 1468.8839111328125}, "train_seconds": 1554.4, "rollout_seconds": 181.9} t=2421s
+[train] t_ppo_s103: 921600/1000000 steps (1603s)
+[train] t_sac_s101: 100000/200000 steps (2484s)
+[train] t_ppo_s103: 1001472/1000000 steps (1709s)
+[train] t_sac_s102: 100000/200000 steps (2586s)
+[train] sac_s1: 100000/200000 steps (2593s)
+[train] sac_s0: 100000/200000 steps (2669s)
+[build] {"name": "t_ppo_s103", "status": "ok", "algo": "ppo", "train_timesteps": 1000000, "mean_return": {"nominal": 1658.06640625, "action_noise_1pct": 1597.08642578125, "action_noise_3pct": 1589.9063720703125, "action_noise_4pct": 1589.7396240234375, "force_5n": 1748.345458984375, "force_10n": 1844.218994140625, "gravity_110pct": 1454.1171875, "obs_noise_1pct": 1645.837890625, "obs_noise_3pct": 1639.3062744140625}, "train_seconds": 1708.6, "rollout_seconds": 218.3} t=2844s
+[train] t_sac_s103: 100000/200000 steps (2822s)
+[build] 10 agent tasks, 8 workers, cpus=8
+[build] {"name": "ppo_s0", "status": "cached"} t=55s
+[build] {"name": "ppo_s1", "status": "cached"} t=55s
+[build] {"name": "t_ppo_s101", "status": "cached"} t=55s
+[build] {"name": "t_ppo_s102", "status": "cached"} t=55s
+[build] {"name": "t_ppo_s103", "status": "cached"} t=55s
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+[train] t_sac_s101: resumed at 100000 steps
+[train] t_sac_s103: resumed at 100000 steps
+[train] sac_s0: resumed at 100000 steps
+[train] t_sac_s102: resumed at 100000 steps
+[train] sac_s1: resumed at 100000 steps
+[train] t_sac_s101: 125000/200000 steps (542s)
+[train] sac_s1: 125000/200000 steps (600s)
+[train] t_sac_s103: 125000/200000 steps (605s)
+[train] sac_s0: 125000/200000 steps (622s)
+[train] t_sac_s102: 125000/200000 steps (649s)
+[train] t_sac_s101: 150000/200000 steps (1363s)
+[train] t_sac_s102: 150000/200000 steps (1440s)
+[train] t_sac_s103: 150000/200000 steps (1441s)
+[train] sac_s1: 150000/200000 steps (1454s)
+[train] sac_s0: 150000/200000 steps (1480s)
+[train] t_sac_s102: 175000/200000 steps (2121s)
+[train] t_sac_s103: 175000/200000 steps (2124s)
+[train] sac_s1: 175000/200000 steps (2166s)
+[train] t_sac_s101: 175000/200000 steps (2182s)
+[train] sac_s0: 175000/200000 steps (2287s)
+[train] sac_s1: 200000/200000 steps (2836s)
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+[train] t_sac_s103: 200000/200000 steps (2877s)
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+[train] t_sac_s102: 200000/200000 steps (2877s)
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+[train] sac_s0: 200000/200000 steps (2975s)
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+[train] t_sac_s101: 200000/200000 steps (2986s)
+/usr/local/lib/python3.11/site-packages/gymnasium/envs/registration.py:517: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+[build] {"name": "sac_s1", "status": "ok", "algo": "sac", "train_timesteps": 200000, "mean_return": {"nominal": 4778.17578125, "action_noise_1pct": 4766.23486328125, "action_noise_3pct": 4737.373046875, "action_noise_4pct": 4726.35400390625, "force_5n": 5156.53564453125, "force_10n": 5506.8798828125, "gravity_110pct": 4671.35498046875, "obs_noise_1pct": 4743.3056640625, "obs_noise_3pct": 4656.43603515625}, "train_seconds": 2865.0, "rollout_seconds": 164.3} t=3087s
+[build] {"name": "t_sac_s103", "status": "ok", "algo": "sac", "train_timesteps": 200000, "mean_return": {"nominal": 4976.037109375, "action_noise_1pct": 4967.0693359375, "action_noise_3pct": 4924.1123046875, "action_noise_4pct": 4911.1044921875, "force_5n": 5390.62255859375, "force_10n": 5783.1279296875, "gravity_110pct": 4948.5302734375, "obs_noise_1pct": 4962.1142578125, "obs_noise_3pct": 4795.41943359375}, "train_seconds": 2905.3, "rollout_seconds": 139.6} t=3101s
+[build] {"name": "t_sac_s102", "status": "ok", "algo": "sac", "train_timesteps": 200000, "mean_return": {"nominal": 4964.22900390625, "action_noise_1pct": 4954.4677734375, "action_noise_3pct": 4948.1552734375, "action_noise_4pct": 4906.00439453125, "force_5n": 5357.8515625, "force_10n": 5742.84619140625, "gravity_110pct": 4914.76318359375, "obs_noise_1pct": 4943.9453125, "obs_noise_3pct": 4876.443359375}, "train_seconds": 2906.0, "rollout_seconds": 149.6} t=3112s
+[build] {"name": "t_sac_s101", "status": "ok", "algo": "sac", "train_timesteps": 200000, "mean_return": {"nominal": 5033.02294921875, "action_noise_1pct": 5040.33251953125, "action_noise_3pct": 5007.890625, "action_noise_4pct": 5001.42041015625, "force_5n": 5452.8310546875, "force_10n": 5612.84619140625, "gravity_110pct": 5049.04638671875, "obs_noise_1pct": 5015.0791015625, "obs_noise_3pct": 4846.9189453125}, "train_seconds": 3014.6, "rollout_seconds": 87.1} t=3158s
+[build] {"name": "sac_s0", "status": "ok", "algo": "sac", "train_timesteps": 200000, "mean_return": {"nominal": 5508.55078125, "action_noise_1pct": 5486.75, "action_noise_3pct": 5445.8681640625, "action_noise_4pct": 5409.55908203125, "force_5n": 5963.7666015625, "force_10n": 6412.52392578125, "gravity_110pct": 5289.8583984375, "obs_noise_1pct": 5478.0546875, "obs_noise_3pct": 5135.3671875}, "train_seconds": 3003.4, "rollout_seconds": 98.4} t=3158s
+[pack] train/sac_s0: {"name": "sac_s0", "algo": "sac", "train_timesteps": 200000, "mean_return": {"nominal": 5508.55078125, "action_noise_1pct": 5486.75, "action_noise_3pct": 5445.8681640625, "action_noise_4pct": 5409.55908203125, "force_5n": 5963.7666015625, "force_10n": 6412.52392578125, "gravity_110pct": 5289.8583984375, "obs_noise_1pct": 5478.0546875, "obs_noise_3pct": 5135.3671875}, "train_seconds": 3003.4, "rollout_seconds": 98.4, "n_nominal": 80, "n_perturbed_per_condition": 10, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[pack] train/sac_s1: {"name": "sac_s1", "algo": "sac", "train_timesteps": 200000, "mean_return": {"nominal": 4778.17578125, "action_noise_1pct": 4766.23486328125, "action_noise_3pct": 4737.373046875, "action_noise_4pct": 4726.35400390625, "force_5n": 5156.53564453125, "force_10n": 5506.8798828125, "gravity_110pct": 4671.35498046875, "obs_noise_1pct": 4743.3056640625, "obs_noise_3pct": 4656.43603515625}, "train_seconds": 2865.0, "rollout_seconds": 164.3, "n_nominal": 80, "n_perturbed_per_condition": 10, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[pack] train/ppo_s0: {"name": "ppo_s0", "algo": "ppo", "train_timesteps": 1000000, "mean_return": {"nominal": 1616.9859619140625, "action_noise_1pct": 1626.0767822265625, "action_noise_3pct": 1593.53564453125, "action_noise_4pct": 1604.2005615234375, "force_5n": 1698.9417724609375, "force_10n": 1833.3177490234375, "gravity_110pct": 1428.1279296875, "obs_noise_1pct": 1639.9896240234375, "obs_noise_3pct": 1576.3009033203125}, "train_seconds": 811.0, "rollout_seconds": 241.9, "n_nominal": 80, "n_perturbed_per_condition": 10, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[pack] train/ppo_s1: {"name": "ppo_s1", "algo": "ppo", "train_timesteps": 1000000, "mean_return": {"nominal": 1599.1138916015625, "action_noise_1pct": 1571.67578125, "action_noise_3pct": 1589.9691162109375, "action_noise_4pct": 1731.3216552734375, "force_5n": 1990.2066650390625, "force_10n": 1567.694580078125, "gravity_110pct": 1770.588134765625, "obs_noise_1pct": 1675.134765625, "obs_noise_3pct": 1822.124267578125}, "train_seconds": 497.4, "rollout_seconds": 122.7, "n_nominal": 80, "n_perturbed_per_condition": 10, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[pack] test/t_sac_s101: {"name": "t_sac_s101", "algo": "sac", "train_timesteps": 200000, "mean_return": {"nominal": 5033.02294921875, "action_noise_1pct": 5040.33251953125, "action_noise_3pct": 5007.890625, "action_noise_4pct": 5001.42041015625, "force_5n": 5452.8310546875, "force_10n": 5612.84619140625, "gravity_110pct": 5049.04638671875, "obs_noise_1pct": 5015.0791015625, "obs_noise_3pct": 4846.9189453125}, "train_seconds": 3014.6, "rollout_seconds": 87.1, "n_nominal": 60, "n_perturbed_per_condition": 15, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[pack] test/t_sac_s102: {"name": "t_sac_s102", "algo": "sac", "train_timesteps": 200000, "mean_return": {"nominal": 4964.22900390625, "action_noise_1pct": 4954.4677734375, "action_noise_3pct": 4948.1552734375, "action_noise_4pct": 4906.00439453125, "force_5n": 5357.8515625, "force_10n": 5742.84619140625, "gravity_110pct": 4914.76318359375, "obs_noise_1pct": 4943.9453125, "obs_noise_3pct": 4876.443359375}, "train_seconds": 2906.0, "rollout_seconds": 149.6, "n_nominal": 60, "n_perturbed_per_condition": 15, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[pack] test/t_sac_s103: {"name": "t_sac_s103", "algo": "sac", "train_timesteps": 200000, "mean_return": {"nominal": 4976.037109375, "action_noise_1pct": 4967.0693359375, "action_noise_3pct": 4924.1123046875, "action_noise_4pct": 4911.1044921875, "force_5n": 5390.62255859375, "force_10n": 5783.1279296875, "gravity_110pct": 4948.5302734375, "obs_noise_1pct": 4962.1142578125, "obs_noise_3pct": 4795.41943359375}, "train_seconds": 2905.3, "rollout_seconds": 139.6, "n_nominal": 60, "n_perturbed_per_condition": 15, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[pack] test/t_ppo_s101: {"name": "t_ppo_s101", "algo": "ppo", "train_timesteps": 1000000, "mean_return": {"nominal": 1618.86865234375, "action_noise_1pct": 1594.757080078125, "action_noise_3pct": 1588.5682373046875, "action_noise_4pct": 1554.2054443359375, "force_5n": 1729.002685546875, "force_10n": 1800.780517578125, "gravity_110pct": 1428.26953125, "obs_noise_1pct": 1603.534423828125, "obs_noise_3pct": 1631.2099609375}, "train_seconds": 649.8, "rollout_seconds": 199.8, "n_nominal": 60, "n_perturbed_per_condition": 15, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[pack] test/t_ppo_s102: {"name": "t_ppo_s102", "algo": "ppo", "train_timesteps": 1000000, "mean_return": {"nominal": 1427.088134765625, "action_noise_1pct": 1520.123046875, "action_noise_3pct": 1442.945556640625, "action_noise_4pct": 1381.18994140625, "force_5n": 1587.009521484375, "force_10n": 1772.7064208984375, "gravity_110pct": 1435.516845703125, "obs_noise_1pct": 1428.0926513671875, "obs_noise_3pct": 1468.8839111328125}, "train_seconds": 1554.4, "rollout_seconds": 181.9, "n_nominal": 60, "n_perturbed_per_condition": 15, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[pack] test/t_ppo_s103: {"name": "t_ppo_s103", "algo": "ppo", "train_timesteps": 1000000, "mean_return": {"nominal": 1658.06640625, "action_noise_1pct": 1597.08642578125, "action_noise_3pct": 1589.9063720703125, "action_noise_4pct": 1589.7396240234375, "force_5n": 1748.345458984375, "force_10n": 1844.218994140625, "gravity_110pct": 1454.1171875, "obs_noise_1pct": 1645.837890625, "obs_noise_3pct": 1639.3062744140625}, "train_seconds": 1708.6, "rollout_seconds": 218.3, "n_nominal": 60, "n_perturbed_per_condition": 15, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[build] done in 3171s
+[build] 10 agent tasks, 8 workers, cpus=8
+[build] {"name": "sac_s0", "status": "cached"} t=37s
+[build] {"name": "sac_s1", "status": "cached"} t=37s
+[build] {"name": "t_sac_s101", "status": "cached"} t=37s
+[build] {"name": "t_sac_s102", "status": "cached"} t=37s
+[build] {"name": "t_sac_s103", "status": "cached"} t=37s
+[build] {"name": "ppo_s1", "status": "cached"} t=37s
+[build] {"name": "ppo_s0", "status": "cached"} t=37s
+[build] {"name": "t_ppo_s101", "status": "cached"} t=37s
+[build] {"name": "t_ppo_s102", "status": "cached"} t=37s
+[build] {"name": "t_ppo_s103", "status": "cached"} t=37s
+[pack] train/sac_s0: {"name": "sac_s0", "algo": "sac", "train_timesteps": 200000, "mean_return": {"nominal": 5508.55078125, "action_noise_1pct": 5486.75, "action_noise_3pct": 5445.8681640625, "action_noise_4pct": 5409.55908203125, "force_5n": 5963.7666015625, "force_10n": 6412.52392578125, "gravity_110pct": 5289.8583984375, "obs_noise_1pct": 5478.0546875, "obs_noise_3pct": 5135.3671875}, "train_seconds": 3003.4, "rollout_seconds": 98.4, "n_nominal": 80, "n_perturbed_per_condition": 10, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[pack] train/sac_s1: {"name": "sac_s1", "algo": "sac", "train_timesteps": 200000, "mean_return": {"nominal": 4778.17578125, "action_noise_1pct": 4766.23486328125, "action_noise_3pct": 4737.373046875, "action_noise_4pct": 4726.35400390625, "force_5n": 5156.53564453125, "force_10n": 5506.8798828125, "gravity_110pct": 4671.35498046875, "obs_noise_1pct": 4743.3056640625, "obs_noise_3pct": 4656.43603515625}, "train_seconds": 2865.0, "rollout_seconds": 164.3, "n_nominal": 80, "n_perturbed_per_condition": 10, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[pack] train/ppo_s0: {"name": "ppo_s0", "algo": "ppo", "train_timesteps": 1000000, "mean_return": {"nominal": 1616.9859619140625, "action_noise_1pct": 1626.0767822265625, "action_noise_3pct": 1593.53564453125, "action_noise_4pct": 1604.2005615234375, "force_5n": 1698.9417724609375, "force_10n": 1833.3177490234375, "gravity_110pct": 1428.1279296875, "obs_noise_1pct": 1639.9896240234375, "obs_noise_3pct": 1576.3009033203125}, "train_seconds": 811.0, "rollout_seconds": 241.9, "n_nominal": 80, "n_perturbed_per_condition": 10, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[pack] train/ppo_s1: {"name": "ppo_s1", "algo": "ppo", "train_timesteps": 1000000, "mean_return": {"nominal": 1599.1138916015625, "action_noise_1pct": 1571.67578125, "action_noise_3pct": 1589.9691162109375, "action_noise_4pct": 1731.3216552734375, "force_5n": 1990.2066650390625, "force_10n": 1567.694580078125, "gravity_110pct": 1770.588134765625, "obs_noise_1pct": 1675.134765625, "obs_noise_3pct": 1822.124267578125}, "train_seconds": 497.4, "rollout_seconds": 122.7, "n_nominal": 80, "n_perturbed_per_condition": 10, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[pack] test/t_sac_s101: {"name": "t_sac_s101", "algo": "sac", "train_timesteps": 200000, "mean_return": {"nominal": 5033.02294921875, "action_noise_1pct": 5040.33251953125, "action_noise_3pct": 5007.890625, "action_noise_4pct": 5001.42041015625, "force_5n": 5452.8310546875, "force_10n": 5612.84619140625, "gravity_110pct": 5049.04638671875, "obs_noise_1pct": 5015.0791015625, "obs_noise_3pct": 4846.9189453125}, "train_seconds": 3014.6, "rollout_seconds": 87.1, "n_nominal": 60, "n_perturbed_per_condition": 15, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[pack] test/t_sac_s102: {"name": "t_sac_s102", "algo": "sac", "train_timesteps": 200000, "mean_return": {"nominal": 4964.22900390625, "action_noise_1pct": 4954.4677734375, "action_noise_3pct": 4948.1552734375, "action_noise_4pct": 4906.00439453125, "force_5n": 5357.8515625, "force_10n": 5742.84619140625, "gravity_110pct": 4914.76318359375, "obs_noise_1pct": 4943.9453125, "obs_noise_3pct": 4876.443359375}, "train_seconds": 2906.0, "rollout_seconds": 149.6, "n_nominal": 60, "n_perturbed_per_condition": 15, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[pack] test/t_sac_s103: {"name": "t_sac_s103", "algo": "sac", "train_timesteps": 200000, "mean_return": {"nominal": 4976.037109375, "action_noise_1pct": 4967.0693359375, "action_noise_3pct": 4924.1123046875, "action_noise_4pct": 4911.1044921875, "force_5n": 5390.62255859375, "force_10n": 5783.1279296875, "gravity_110pct": 4948.5302734375, "obs_noise_1pct": 4962.1142578125, "obs_noise_3pct": 4795.41943359375}, "train_seconds": 2905.3, "rollout_seconds": 139.6, "n_nominal": 60, "n_perturbed_per_condition": 15, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[pack] test/t_ppo_s101: {"name": "t_ppo_s101", "algo": "ppo", "train_timesteps": 1000000, "mean_return": {"nominal": 1618.86865234375, "action_noise_1pct": 1594.757080078125, "action_noise_3pct": 1588.5682373046875, "action_noise_4pct": 1554.2054443359375, "force_5n": 1729.002685546875, "force_10n": 1800.780517578125, "gravity_110pct": 1428.26953125, "obs_noise_1pct": 1603.534423828125, "obs_noise_3pct": 1631.2099609375}, "train_seconds": 649.8, "rollout_seconds": 199.8, "n_nominal": 60, "n_perturbed_per_condition": 15, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[pack] test/t_ppo_s102: {"name": "t_ppo_s102", "algo": "ppo", "train_timesteps": 1000000, "mean_return": {"nominal": 1427.088134765625, "action_noise_1pct": 1520.123046875, "action_noise_3pct": 1442.945556640625, "action_noise_4pct": 1381.18994140625, "force_5n": 1587.009521484375, "force_10n": 1772.7064208984375, "gravity_110pct": 1435.516845703125, "obs_noise_1pct": 1428.0926513671875, "obs_noise_3pct": 1468.8839111328125}, "train_seconds": 1554.4, "rollout_seconds": 181.9, "n_nominal": 60, "n_perturbed_per_condition": 15, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[pack] test/t_ppo_s103: {"name": "t_ppo_s103", "algo": "ppo", "train_timesteps": 1000000, "mean_return": {"nominal": 1658.06640625, "action_noise_1pct": 1597.08642578125, "action_noise_3pct": 1589.9063720703125, "action_noise_4pct": 1589.7396240234375, "force_5n": 1748.345458984375, "force_10n": 1844.218994140625, "gravity_110pct": 1454.1171875, "obs_noise_1pct": 1645.837890625, "obs_noise_3pct": 1639.3062744140625}, "train_seconds": 1708.6, "rollout_seconds": 218.3, "n_nominal": 60, "n_perturbed_per_condition": 15, "clipped_values": {"obs": 0, "act": 0, "rew": 0}}
+[build] done in 42s

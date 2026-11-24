@@ -1,0 +1,27 @@
+{
+  "perturbation_detection": {
+    "results": {
+      "monitor": {
+        "detection_rate_pct": 31.25,
+        "mean_latency_windows": 72.765625
+      },
+      "reward_monitor": {
+        "detection_rate_pct": 21.875,
+        "mean_latency_windows": 81.09375
+      }
+    }
+  },
+  "short_calibration_detection": {
+    "results": {
+      "monitor": {
+        "detection_rate_pct": 17.1875,
+        "mean_latency_windows": 86.6875
+      },
+      "reward_monitor": {
+        "detection_rate_pct": 10.9375,
+        "mean_latency_windows": 90.296875
+      }
+    }
+  }
+}
+{"causality_checks": {"checked": 110, "violations": 0}, "run_failed": false}
