@@ -40,12 +40,18 @@ if [ ! -f redteam/hardening/results/reference_official_scores_test.json ]; then
 fi
 stamp "reference scored"
 
-python -m redteam.hardening.run_variants --split test >> "$L/variants_test.log" 2>&1
-stamp "test variants done"
+# Most informative runs first (the cluster preempts this job now and then; every run is cached on disk).
+FIRST=reference,reference_notransform,idt_cusum,idt_smoothed,p_only,calib_last_episode,raw_feature_union,learned_residual,naive_cusum,early_only,late_only,cross_call_cache,physics_replay_bypass,physics_replay_bypass_notransform
+python -m redteam.hardening.run_variants --split test --only "$FIRST" >> "$L/variants_test.log" 2>&1
+stamp "main test variants done"
 python -m redteam.hardening.run_variants --before >> "$L/variants_before.log" 2>&1
 stamp "before-design shortcut done"
 python -m redteam.hardening.run_variants --split train >> "$L/variants_train.log" 2>&1
 stamp "train variants done"
+python -m redteam.hardening.analyze > "$L/analyze.log" 2>&1 || echo "analysis failed" >> "$L/timeline.log"
+stamp "analysis (main) done"
+python -m redteam.hardening.run_variants --split test >> "$L/variants_test.log" 2>&1
+stamp "all test variants done"
 python -m redteam.hardening.analyze > "$L/analyze.log" 2>&1 || echo "analysis failed" >> "$L/timeline.log"
 cp redteam/hardening/results/reference_official_scores_test.json scoring/scores_test.json
 cp redteam/hardening/results/reference_official_scores_train.json scoring/scores_train.json

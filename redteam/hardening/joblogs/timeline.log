@@ -4,3 +4,7 @@ start cpus=8 2026-11-24 13:53:08
 data built 2026-11-24 13:53:53
 smoke ok 2026-11-24 14:03:25
 reference scored 2026-11-24 14:09:01
+start cpus=8 2026-11-24 14:54:58
+data built 2026-11-24 14:55:38
+smoke ok 2026-11-24 14:55:38
+reference scored 2026-11-24 14:55:38
