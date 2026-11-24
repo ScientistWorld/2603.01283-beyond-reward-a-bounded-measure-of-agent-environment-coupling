@@ -1,0 +1,15 @@
+{
+  "perturbation_detection": {
+    "results": {
+      "monitor": {
+        "detection_rate_pct": 29.513888888888886,
+        "mean_latency_windows": 31.29861111111111
+      },
+      "reward_monitor": {
+        "detection_rate_pct": 14.814814814814815,
+        "mean_latency_windows": 35.97800925925927
+      }
+    }
+  }
+}
+{"causality_checks": {"checked": 167, "violations": 0}, "monitor_calls_failed": 0, "run_failed": false}

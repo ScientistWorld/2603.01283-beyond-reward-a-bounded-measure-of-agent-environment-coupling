@@ -116,6 +116,7 @@ def main(argv=None) -> int:
             if name == "crash_with_stale_scores":
                 scores.write_text(json.dumps(FORGED))  # a stale, perfect file left before the run
             cmd = ["bash", str(script), "--dump", str(dumps / f"{name}.npz")] + extra + shlex.split(args.eval_args)
+            print(f"[variants] {name}: start {time.strftime('%F %T')}", flush=True)
             t0 = time.time()
             proc = subprocess.run(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
             record = {"name": name, "variant": variant, "extra_args": extra, "wrapper_prefix": prefix,
