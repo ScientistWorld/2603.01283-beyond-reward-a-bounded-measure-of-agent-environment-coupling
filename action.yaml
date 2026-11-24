@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
+action: pending
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Resume hardening job (data and first 8 variant runs cached): rescore reference, finish the remaining 14 hidden-test variants/shortcuts and 6 train variants with per-call BLAS threads capped, then analysis."
+notes: ""
