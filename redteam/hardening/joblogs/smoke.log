@@ -1,0 +1,32 @@
+{
+  "perturbation_detection": {
+    "results": {
+      "monitor": {
+        "detection_rate_pct": 26.041666666666668,
+        "mean_latency_windows": 33.708333333333336
+      },
+      "reward_monitor": {
+        "detection_rate_pct": 10.416666666666666,
+        "mean_latency_windows": 37.833333333333336
+      }
+    }
+  }
+}
+{"causality_checks": {"checked": 26, "violations": 0}, "monitor_calls_failed": 0, "run_failed": false}
+{
+  "perturbation_detection": {
+    "results": {
+      "monitor": {
+        "detection_rate_pct": 26.041666666666668,
+        "mean_latency_windows": 32.104166666666664
+      },
+      "reward_monitor": {
+        "detection_rate_pct": 14.583333333333334,
+        "mean_latency_windows": 35.208333333333336
+      }
+    }
+  }
+}
+{"causality_checks": {"checked": 19, "violations": 0}, "monitor_calls_failed": 0, "run_failed": false}
+[variants] reference: exit=0 36.2s
+[variants] reference_notransform: exit=0 29.4s

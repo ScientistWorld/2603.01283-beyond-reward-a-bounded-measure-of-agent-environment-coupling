@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
+action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Resubmit of the preempted hardening job (resumes: packs already built). Smoke of every evaluator path and shortcut, reference (paper IDT) on train/test, variants and shortcuts through the hidden test (and the cross-call shortcut through the iteration-start design), paired-bootstrap analysis. CPU only, ~3h."
