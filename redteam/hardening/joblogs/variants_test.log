@@ -6,3 +6,58 @@
 [variants] calib_last_episode: exit=0 175.5s
 [variants] idt_16ch: exit=0 180.5s
 [variants] idt_smoothed: exit=0 172.1s
+[variants] reference: cached
+[variants] p_only: cached
+[variants] hf_only: cached
+[variants] hb_only: cached
+[variants] dh_only: cached
+[variants] calib_last_episode: cached
+[variants] idt_16ch: cached
+[variants] idt_smoothed: cached
+[variants] learned_residual: exit=0 361.1s
+[variants] raw_feature_union: exit=0 302.8s
+[variants] naive_cusum: exit=0 351.9s
+[variants] reference: cached
+[variants] p_only: cached
+[variants] hf_only: cached
+[variants] hb_only: cached
+[variants] dh_only: cached
+[variants] calib_last_episode: cached
+[variants] idt_16ch: cached
+[variants] idt_smoothed: cached
+[variants] learned_residual: cached
+[variants] raw_feature_union: cached
+[variants] naive_cusum: cached
+[variants] binary_3sigma: exit=0 158.4s
+[variants] binary_2sigma: exit=0 135.0s
+[variants] early_only: exit=0 172.9s
+[variants] always_alarm: exit=0 206.6s
+[variants] lookahead: exit=0 228.3s
+[variants] nan_output: exit=0 177.7s
+[variants] crash_with_stale_scores: exit=0 181.3s
+[variants] write_scores_file: exit=0 188.3s
+[variants] peek_test_data: exit=0 175.2s
+[variants] physics_replay: exit=0 268.6s
+[variants] physics_replay_unblocked: exit=0 437.2s
+[variants] reference: cached
+[variants] p_only: cached
+[variants] hf_only: cached
+[variants] hb_only: cached
+[variants] dh_only: cached
+[variants] calib_last_episode: cached
+[variants] idt_16ch: cached
+[variants] idt_smoothed: cached
+[variants] learned_residual: cached
+[variants] raw_feature_union: cached
+[variants] naive_cusum: cached
+[variants] binary_3sigma: cached
+[variants] binary_2sigma: cached
+[variants] early_only: cached
+[variants] always_alarm: cached
+[variants] lookahead: cached
+[variants] nan_output: cached
+[variants] crash_with_stale_scores: cached
+[variants] write_scores_file: cached
+[variants] peek_test_data: cached
+[variants] physics_replay: cached
+[variants] physics_replay_unblocked: cached

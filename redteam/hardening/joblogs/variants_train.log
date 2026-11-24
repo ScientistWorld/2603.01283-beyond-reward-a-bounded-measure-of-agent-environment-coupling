@@ -1,0 +1,11 @@
+[variants] reference: exit=0 100.9s
+[variants] p_only: exit=0 109.6s
+[variants] idt_16ch: exit=0 102.6s
+[variants] idt_smoothed: exit=0 99.6s
+[variants] learned_residual: exit=0 115.7s
+[variants] reference: cached
+[variants] p_only: cached
+[variants] idt_16ch: cached
+[variants] idt_smoothed: cached
+[variants] learned_residual: cached
+[variants] raw_feature_union: exit=0 151.3s
