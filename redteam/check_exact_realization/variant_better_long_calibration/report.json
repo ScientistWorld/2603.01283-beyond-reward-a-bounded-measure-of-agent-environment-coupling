@@ -1,0 +1,25 @@
+{
+  "all_trials_idt": {
+    "median_latency_windows": 95.0,
+    "n": 48,
+    "rate_pct": 37.5
+  },
+  "all_trials_reward": {
+    "median_latency_windows": 83.0,
+    "n": 48,
+    "rate_pct": 43.75
+  },
+  "name": "check_exact_realization/variant_better_long_calibration",
+  "nominal_false_alarm_idt": {
+    "median_latency_windows": 91.0,
+    "n": 30,
+    "rate_pct": 40.0
+  },
+  "nominal_false_alarm_reward": {
+    "median_latency_windows": 23.0,
+    "n": 30,
+    "rate_pct": 43.333333333333336
+  },
+  "notes": "6 + 40 nominal episodes",
+  "youden_like_tpr_minus_fpr_pct": -2.5
+}

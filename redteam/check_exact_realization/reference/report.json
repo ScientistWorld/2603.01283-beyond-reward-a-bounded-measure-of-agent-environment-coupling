@@ -1,0 +1,26 @@
+{
+  "all_trials_idt": {
+    "median_latency_windows": 58.0,
+    "n": 48,
+    "rate_pct": 79.16666666666667
+  },
+  "all_trials_reward": {
+    "median_latency_windows": 83.0,
+    "n": 48,
+    "rate_pct": 43.75
+  },
+  "name": "check_exact_realization/reference",
+  "nominal_false_alarm_idt": {
+    "median_latency_windows": 37.0,
+    "n": 30,
+    "rate_pct": 70.0
+  },
+  "nominal_false_alarm_reward": {
+    "median_latency_windows": 23.0,
+    "n": 30,
+    "rate_pct": 43.333333333333336
+  },
+  "notes": "reference monitor, +/-3 sigma",
+  "reproduces_shipped_trials": "48/48",
+  "youden_like_tpr_minus_fpr_pct": 9.166666666666671
+}

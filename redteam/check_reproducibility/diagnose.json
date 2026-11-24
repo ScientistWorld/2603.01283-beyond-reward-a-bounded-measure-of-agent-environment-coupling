@@ -1,0 +1,106 @@
+{
+  "cli_1t": {
+    "baseline_p_mean": 0.30340466866082016,
+    "idt": {
+      "detected": false,
+      "latency_windows": null,
+      "per_channel_latency": {
+        "Hb": null,
+        "Hf": null,
+        "P": null,
+        "delta_h": null
+      }
+    },
+    "matches_shipped": false
+  },
+  "cli_def": {
+    "baseline_p_mean": 0.30340466866082016,
+    "idt": {
+      "detected": false,
+      "latency_windows": null,
+      "per_channel_latency": {
+        "Hb": null,
+        "Hf": null,
+        "P": null,
+        "delta_h": null
+      }
+    },
+    "matches_shipped": false
+  },
+  "cpu": {
+    "avx512f": true,
+    "cpus": 8,
+    "model": "AMD EPYC 9654 96-Core Processor"
+  },
+  "env_OMP_NUM_THREADS": null,
+  "first_job_cached_stream": {
+    "baseline_p_mean": 0.30340466866082016,
+    "idt": {
+      "detected": false,
+      "latency_windows": null,
+      "per_channel_latency": {
+        "Hb": null,
+        "Hf": null,
+        "P": null,
+        "delta_h": null
+      }
+    },
+    "matches_shipped": false,
+    "reward": {
+      "detected": false,
+      "latency_windows": null
+    }
+  },
+  "inproc": {
+    "baseline_p_mean": 0.30340466866082016,
+    "equals_first_job_cached_stream": true,
+    "idt": {
+      "detected": false,
+      "latency_windows": null,
+      "per_channel_latency": {
+        "Hb": null,
+        "Hf": null,
+        "P": null,
+        "delta_h": null
+      }
+    },
+    "matches_shipped": false,
+    "reward": {
+      "detected": false,
+      "latency_windows": null
+    }
+  },
+  "shipped": {
+    "baseline_p_mean": 0.31187698114261786,
+    "idt": {
+      "detected": true,
+      "latency_windows": 28,
+      "per_channel_latency": {
+        "Hb": null,
+        "Hf": 45,
+        "P": 28,
+        "delta_h": null
+      }
+    }
+  },
+  "torch_default_threads": 8,
+  "worker": {
+    "baseline_p_mean": 0.31187698114261786,
+    "equals_first_job_cached_stream": false,
+    "idt": {
+      "detected": true,
+      "latency_windows": 28,
+      "per_channel_latency": {
+        "Hb": null,
+        "Hf": 45,
+        "P": 28,
+        "delta_h": null
+      }
+    },
+    "matches_shipped": true,
+    "reward": {
+      "detected": true,
+      "latency_windows": 27
+    }
+  }
+}

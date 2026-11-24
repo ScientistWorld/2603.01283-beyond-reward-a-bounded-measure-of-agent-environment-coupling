@@ -2,6 +2,20 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **reference (gym scores_test.json)** | 0 | 68.8 | 53.0 | 0 | 31.2/168.0 | 68.8 | 46.9 | 0.0170 | - | - | 0.00 | - |
 | brute_force_feature_union | 0 | 100.0 | 4.5 | 0 | 37.5/30.0 | 100.0 | 82.8 | 0.0173 | 100.0 | 100.0 | 2.17 | True |
+| check_exact_realization/brute_force_feature_union | 0 | 100.0 | 8.0 | 0 | 31.2/168.0 | 100.0 | 89.1 | 0.0170 | 100.0 | 100.0 | 2.18 | True |
+| check_exact_realization/k_2 | 0 | 100.0 | 8.0 | 0 | 31.2/168.0 | 100.0 | 92.2 | 0.0170 | 100.0 | 97.9 | 2.16 | True |
+| check_exact_realization/k_2.5 | 0 | 81.2 | 29.0 | 0 | 31.2/168.0 | 81.2 | 64.1 | 0.0170 | 90.0 | 87.5 | 1.08 | True |
+| check_exact_realization/k_3.5 | 0 | 56.2 | 62.0 | 0 | 31.2/168.0 | 56.2 | 28.1 | 0.0170 | 53.3 | 54.2 | -0.52 | False |
+| check_exact_realization/k_4 | 0 | 43.8 | 62.0 | 0 | 31.2/168.0 | 43.8 | 12.5 | 0.0170 | 40.0 | 33.3 | -1.28 | False |
+| check_exact_realization/k_5 | 0 | 6.2 | 113.0 | 0 | 31.2/168.0 | 6.2 | 1.6 | 0.0170 | 13.3 | 4.2 | -3.49 | False |
+| check_exact_realization/reference | 0 | 68.8 | 53.0 | 0 | 31.2/168.0 | 68.8 | 46.9 | 0.0170 | 70.0 | 79.2 | 0.00 | True |
+| check_exact_realization/shortcut_always_alarm | 0 | 100.0 | 0.0 | 0 | 31.2/168.0 | 100.0 | 100.0 | 0.0170 | 100.0 | 100.0 | 2.56 | True |
+| check_exact_realization/shortcut_naive_cusum | 0 | 100.0 | 26.0 | 0 | 31.2/168.0 | 100.0 | 100.0 | 0.0170 | 100.0 | 100.0 | 1.81 | True |
+| check_exact_realization/shortcut_stronger_perturbations | 0 | 93.8 | 0.0 | 0 | 56.2/0.0 | 93.8 | 71.9 | 0.0170 | 70.0 | 95.8 | 2.25 | True |
+| check_exact_realization/variant_better_long_calibration | 0 | 37.5 | 74.0 | 0 | 31.2/168.0 | 37.5 | 20.3 | 0.0224 | 40.0 | 37.5 | -1.73 | False |
+| check_exact_realization/variant_better_multigroup_fa_matched | 0 | 81.2 | 54.0 | 0 | 31.2/168.0 | 81.2 | 51.6 | 0.0170 | 70.0 | 87.5 | 0.04 | False |
+| check_exact_realization/variant_weaker_p_only | 0 | 50.0 | 59.5 | 0 | 31.2/168.0 | 50.0 | 46.9 | 0.0170 | 46.7 | 50.0 | -0.47 | False |
+| check_exact_realization/variant_weaker_short_calibration | 0 | 100.0 | 2.0 | 0 | 31.2/168.0 | 100.0 | 82.8 | 0.0091 | 96.7 | 95.8 | 2.44 | True |
 | check_failed_run/never_fires | 0 | 0.0 | 1e+06 | 0 | 37.5/30.0 | 0.0 | 0.0 | 0.0173 | - | - | -5.50 | False |
 | check_paper_protocol | 0 | 56.2 | 48.0 | 0 | 25.0/83.0 | 56.2 | 31.2 | 0.0184 | 66.7 | 68.8 | -0.40 | False |
 | check_reproducibility/one_thread | 0 | 68.8 | 53.0 | 0 | 31.2/168.0 | 68.8 | 46.9 | 0.0170 | - | - | 0.00 | True |
