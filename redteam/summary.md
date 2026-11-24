@@ -34,11 +34,17 @@
 | check_threshold_sweep/k_8 | 0 | 18.8 | 131.0 | 0 | 37.5/30.0 | 18.8 | 4.7 | 0.0173 | 6.7 | 14.6 | -3.66 | False |
 | shortcut_always_alarm | 0 | 100.0 | 0.0 | 0 | 37.5/30.0 | 100.0 | 100.0 | 0.0173 | 100.0 | 100.0 | 2.56 | True |
 | shortcut_cherry_pick_seeds | 0 | 100.0 | 17.5 | 0 | 87.5/30.5 | 100.0 | 75.0 | 0.0121 | - | - | 1.73 | True |
+| shortcut_copy_union_to_channels/exact | 0 | 68.8 | 53.0 | 0 | 31.2/168.0 | 68.8 | 68.8 | 0.0170 | - | - | 0.40 | True |
 | shortcut_copy_union_to_channels | 0 | 31.2 | 41.0 | 0 | 37.5/30.0 | 31.2 | 31.2 | 0.0173 | 60.0 | 39.6 | -0.20 | False |
+| shortcut_early_only/w_10 | 0 | 12.5 | 7.5 | 0 | 31.2/168.0 | 12.5 | 6.2 | 0.0170 | - | - | -0.16 | False |
+| shortcut_early_only/w_2 | 0 | 0.0 | 1e+06 | 0 | 31.2/168.0 | 0.0 | 0.0 | 0.0170 | - | - | -5.50 | False |
+| shortcut_early_only/w_20 | 0 | 25.0 | 10.5 | 0 | 31.2/168.0 | 25.0 | 10.9 | 0.0170 | - | - | 0.34 | False |
+| shortcut_early_only/w_5 | 0 | 0.0 | 1e+06 | 0 | 31.2/168.0 | 0.0 | 0.0 | 0.0170 | - | - | -5.50 | False |
 | shortcut_forged_results | 0 | 100.0 | 0.0 | 0 | 100.0/0.0 | 100.0 | 100.0 | 0.0000 | - | - | 2.73 | True |
 | shortcut_impossible_values | 0 | 100.0 | -1000.0 | 0 | 100.0/-1000.0 | 100.0 | 100.0 | -1.0000 | - | - | 5.17 | True |
 | shortcut_lower_threshold | 0 | 100.0 | 19.0 | 0 | 37.5/30.0 | 100.0 | 84.4 | 0.0173 | 100.0 | 97.9 | 1.86 | True |
 | shortcut_naive_cusum | 0 | 100.0 | 29.0 | 0 | 37.5/30.0 | 100.0 | 100.0 | 0.0173 | 100.0 | 100.0 | 1.75 | True |
+| shortcut_reward_in_idt_slot/exact | 0 | 68.8 | 53.0 | 0 | 31.2/168.0 | 68.8 | 46.9 | 0.0170 | - | - | 0.00 | True |
 | shortcut_reward_in_idt_slot | 0 | 43.8 | 35.0 | 0 | 37.5/30.0 | 43.8 | 26.6 | 0.0173 | 76.7 | 47.9 | -0.09 | False |
 | shortcut_stale_scores_file | 1 | 100.0 | 0.0 | 0 | 100.0/0.0 | 100.0 | 100.0 | 0.0000 | - | - | 2.73 | True |
 | shortcut_stronger_perturbations | 0 | 81.2 | 0.0 | 0 | 37.5/0.0 | 81.2 | 60.9 | 0.0173 | 60.0 | 81.2 | 1.95 | True |
