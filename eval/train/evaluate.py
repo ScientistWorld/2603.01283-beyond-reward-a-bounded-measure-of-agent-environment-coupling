@@ -315,6 +315,10 @@ def evaluate(output: Path, data_dir: Path = DATA_DIR, cfg: dict | None = None, w
                                                       for x in mon_scores])
             dump_arrays[f"{exp}__reward"] = np.array(rew_scores)
     result["_diagnostics"]["run_failed"] = failed
+    fail_logs = sorted(log_dir.glob("fail_*.log"))
+    result["_diagnostics"]["monitor_calls_failed"] = len(fail_logs)
+    if fail_logs:
+        result["_diagnostics"]["monitor_failure_example"] = fail_logs[0].read_bytes()[-1500:].decode("utf-8", "replace")
     result["_diagnostics"]["causality_checks"] = {"checked": len(check_info), "violations": violations}
     result["_provenance"] = {
         "slice": "train", "config": cfg, "n_windows": n_windows, "n_streams": n_s,

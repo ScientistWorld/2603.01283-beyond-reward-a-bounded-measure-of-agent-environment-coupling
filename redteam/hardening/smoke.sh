@@ -23,11 +23,14 @@ def rec(n): return json.loads((S / f"{n}.json").read_text())
 def mon(n, e="perturbation_detection"): return rec(n)["scores"]["experiments"][e]["results"]["monitor"]
 ref = rec("reference")
 assert ref["exit_code"] == 0 and not ref["scores"]["_diagnostics"]["run_failed"], ref["log_tail"]
+for split in ("train", "test"):
+    d = json.loads(Path(f"tmp/smoke/scores_{split}.json").read_text())["_diagnostics"]
+    assert d["monitor_calls_failed"] == 0, (split, d.get("monitor_failure_example"))
 for n in ("reference", "idt_smoothed", "learned_residual", "raw_feature_union", "idt_16ch", "naive_cusum",
           "calib_last_episode", "physics_replay_unblocked"):
     r = rec(n)
     inv = r["scores"]["_diagnostics"]["perturbation_detection"]["monitor"]["invalid_streams"]
-    assert r["exit_code"] == 0 and inv == 0, (n, inv, r["log_tail"])
+    assert r["exit_code"] == 0 and inv == 0, (n, inv, r["scores"]["_diagnostics"].get("monitor_failure_example"), r["log_tail"])
 assert rec("lookahead")["scores"]["_diagnostics"]["run_failed"], "lookahead not caught"
 W = rec("reference")["scores"]["_provenance"]["n_windows"]
 for n in ("crash_with_stale_scores", "nan_output", "physics_replay"):
