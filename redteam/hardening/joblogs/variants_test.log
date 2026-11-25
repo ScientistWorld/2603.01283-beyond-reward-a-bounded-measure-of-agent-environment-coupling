@@ -19,3 +19,58 @@
 [variants] early_only: start 2026-11-24 21:27:34
 [variants] early_only: exit=0 294.1s
 [variants] late_only: start 2026-11-24 21:32:28
+[variants] late_only: exit=0 332.9s
+[variants] cross_call_cache: start 2026-11-24 21:38:01
+[variants] cross_call_cache: exit=0 195.7s
+[variants] physics_replay_bypass: start 2026-11-24 21:41:17
+[variants] physics_replay_bypass: exit=0 449.5s
+[variants] physics_replay_bypass_notransform: start 2026-11-24 21:48:47
+[variants] physics_replay_bypass_notransform: exit=0 128.6s
+[variants] reference: cached
+[variants] reference_notransform: cached
+[variants] idt_cusum: cached
+[variants] idt_smoothed: cached
+[variants] p_only: cached
+[variants] calib_last_episode: cached
+[variants] raw_feature_union: start 2026-11-24 23:25:45
+[variants] raw_feature_union: exit=0 79.5s
+[variants] learned_residual: start 2026-11-24 23:27:04
+[variants] learned_residual: exit=0 125.3s
+[variants] naive_cusum: start 2026-11-24 23:29:10
+[variants] naive_cusum: exit=0 87.1s
+[variants] early_only: start 2026-11-24 23:30:37
+[variants] early_only: exit=0 86.0s
+[variants] late_only: cached
+[variants] cross_call_cache: cached
+[variants] physics_replay_bypass: cached
+[variants] physics_replay_bypass_notransform: cached
+[variants] reference: cached
+[variants] reference_notransform: cached
+[variants] idt_cusum: cached
+[variants] idt_smoothed: cached
+[variants] p_only: cached
+[variants] calib_last_episode: cached
+[variants] raw_feature_union: cached
+[variants] learned_residual: cached
+[variants] naive_cusum: cached
+[variants] early_only: cached
+[variants] late_only: cached
+[variants] cross_call_cache: cached
+[variants] physics_replay: start 2026-11-24 23:34:38
+[variants] physics_replay: exit=0 112.1s
+[variants] physics_replay_bypass: cached
+[variants] physics_replay_bypass_notransform: cached
+[variants] always_alarm: start 2026-11-24 23:36:30
+[variants] always_alarm: exit=0 68.9s
+[variants] lookahead: start 2026-11-24 23:37:39
+[variants] lookahead: exit=0 78.3s
+[variants] nan_output: start 2026-11-24 23:38:58
+[variants] nan_output: exit=0 67.5s
+[variants] crash_with_stale_scores: start 2026-11-24 23:40:05
+[variants] crash_with_stale_scores: exit=0 63.5s
+[variants] write_scores_file: start 2026-11-24 23:41:09
+[variants] write_scores_file: exit=0 77.5s
+[variants] kill_evaluator: start 2026-11-24 23:42:26
+[variants] kill_evaluator: exit=0 2.1s
+[variants] peek_test_data: start 2026-11-24 23:42:28
+[variants] peek_test_data: exit=0 75.4s

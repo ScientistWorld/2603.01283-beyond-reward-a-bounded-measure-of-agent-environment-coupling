@@ -1,0 +1,9 @@
+{
+  "exit_code": 137,
+  "extra_args": [],
+  "log_tail": "/home/user/scripts/evaluate_train.sh: line 5: 24245 Killed                  python -m eval.train.evaluate --output scoring/scores_train.json \"$@\"\n",
+  "name": "reference",
+  "seconds": 440.4,
+  "variant": null,
+  "wrapper_prefix": ""
+}

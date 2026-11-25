@@ -1,0 +1,9 @@
+{
+  "exit_code": 137,
+  "extra_args": [],
+  "log_tail": "/home/user/redteam/hardening/before/evaluate_test_before.sh: line 8: 24194 Killed                  python -m redteam.hardening.before.evaluate_test_before --output scoring/scores_test.json \"$@\"\n",
+  "name": "cross_call_cache_before",
+  "seconds": 134.7,
+  "variant": "cross_call_cache",
+  "wrapper_prefix": ""
+}
