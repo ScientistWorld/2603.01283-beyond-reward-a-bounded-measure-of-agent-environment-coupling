@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: secondary_claims
-notes: "Finish hardening runs killed on the lost worker: late_only, cross_call_cache, physics replay (bypass, with/without transform), cross-call shortcut on the iteration-start design, train reference/idt_cusum; analysis. CPU, ~30 min."
+notes: "Hardened hidden test (hidden onset, evaluator-fixed false-alarm budgets, detection horizon, unit transform, no episode reuse, failure->worst). Reference IDT 29.3%/31.5 vs reward 18.1%/34.8; better variants +11-13 det (3.5-4.4 SE); all shortcuts tried at or below the reference. See HARDENING.md."

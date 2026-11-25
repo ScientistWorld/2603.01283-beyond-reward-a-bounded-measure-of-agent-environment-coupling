@@ -35,9 +35,3 @@
 
 ## Stop Justification
 - Completed at milestone `secondary_claims`.
-
-### [2026-11-25] - secondary_claims (hardening, final iteration)
-- Rebuilt the hidden test: eval-owned frozen-agent deployment streams, hidden perturbation onset, evaluator-fixed false-alarm budgets (5/10/20%), 40-window detection horizon, per-deployment unit transform, no episode reuse, causality checks, and worst-value scoring for any failure.
-- Reference (paper's IDT): 29.3% detection / 31.5 windows on the hidden test, against the reward baseline's 18.1% / 34.8 (IDT ahead by 2.9 / 2.7 SE). Train: 24.7 / 33.5.
-- Better variants beat the reference by 3.5–4.4 SE; weaker variants, the brute force and every shortcut tried score below it or tie it (`HARDENING.md`).
-- Nominal bi-predictability: 0.29–0.30 ± 0.01, below the 0.5 bound (paper: 0.33 ± 0.02).
