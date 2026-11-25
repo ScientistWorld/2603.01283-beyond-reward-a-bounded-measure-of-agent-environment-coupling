@@ -1,0 +1,12 @@
+[variants] reference: start 2026-11-24 20:30:31
+[variants] reference: exit=0 51.9s
+[variants] idt_cusum: start 2026-11-24 20:31:23
+[variants] idt_cusum: exit=0 55.0s
+[variants] idt_smoothed: start 2026-11-24 20:32:18
+[variants] idt_smoothed: exit=0 58.2s
+[variants] p_only: start 2026-11-24 20:33:16
+[variants] p_only: exit=0 58.2s
+[variants] calib_last_episode: start 2026-11-24 20:34:14
+[variants] calib_last_episode: exit=0 39.7s
+[variants] raw_feature_union: start 2026-11-24 20:34:54
+[variants] raw_feature_union: exit=0 38.4s

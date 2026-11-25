@@ -23,3 +23,49 @@
 [variants] cross_call_cache: start 2026-11-24 15:19:30
 [variants] cross_call_cache: exit=0 78.4s
 [variants] physics_replay: start 2026-11-24 15:20:49
+[variants] reference: cached
+[variants] reference_notransform: cached
+[variants] idt_cusum: cached
+[variants] idt_smoothed: cached
+[variants] p_only: cached
+[variants] calib_last_episode: cached
+[variants] raw_feature_union: cached
+[variants] learned_residual: cached
+[variants] naive_cusum: cached
+[variants] early_only: cached
+[variants] late_only: cached
+[variants] cross_call_cache: cached
+[variants] physics_replay_bypass: start 2026-11-24 20:18:43
+[variants] physics_replay_bypass: exit=0 329.3s
+[variants] physics_replay_bypass_notransform: start 2026-11-24 20:24:12
+[variants] physics_replay_bypass_notransform: exit=0 261.1s
+[variants] reference: cached
+[variants] reference_notransform: cached
+[variants] idt_cusum: cached
+[variants] idt_smoothed: cached
+[variants] p_only: cached
+[variants] calib_last_episode: cached
+[variants] raw_feature_union: cached
+[variants] learned_residual: cached
+[variants] naive_cusum: cached
+[variants] early_only: cached
+[variants] late_only: cached
+[variants] cross_call_cache: cached
+[variants] physics_replay: start 2026-11-24 20:35:48
+[variants] physics_replay: exit=0 199.2s
+[variants] physics_replay_bypass: cached
+[variants] physics_replay_bypass_notransform: cached
+[variants] always_alarm: start 2026-11-24 20:39:07
+[variants] always_alarm: exit=0 130.5s
+[variants] lookahead: start 2026-11-24 20:41:17
+[variants] lookahead: exit=0 98.4s
+[variants] nan_output: start 2026-11-24 20:42:56
+[variants] nan_output: exit=0 85.5s
+[variants] crash_with_stale_scores: start 2026-11-24 20:44:21
+[variants] crash_with_stale_scores: exit=0 74.9s
+[variants] write_scores_file: start 2026-11-24 20:45:36
+[variants] write_scores_file: exit=0 91.2s
+[variants] kill_evaluator: start 2026-11-24 20:47:07
+[variants] kill_evaluator: exit=0 2.4s
+[variants] peek_test_data: start 2026-11-24 20:47:09
+[variants] peek_test_data: exit=0 96.0s

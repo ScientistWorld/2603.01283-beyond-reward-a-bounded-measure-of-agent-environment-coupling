@@ -8,3 +8,13 @@ start cpus=8 2026-11-24 14:54:58
 data built 2026-11-24 14:55:38
 smoke ok 2026-11-24 14:55:38
 reference scored 2026-11-24 14:55:38
+start cpus=8 2026-11-24 20:17:55
+data built 2026-11-24 20:18:43
+smoke ok 2026-11-24 20:18:43
+reference scored 2026-11-24 20:18:43
+main test variants done 2026-11-24 20:28:34
+before-design shortcut done 2026-11-24 20:30:31
+train variants done 2026-11-24 20:35:32
+analysis (main) done 2026-11-24 20:35:47
+all test variants done 2026-11-24 20:48:46
+done 2026-11-24 20:49:05
