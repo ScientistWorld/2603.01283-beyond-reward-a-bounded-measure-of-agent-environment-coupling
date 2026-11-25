@@ -124,6 +124,11 @@ def main(argv=None) -> int:
                       "seconds": round(time.time() - t0, 1), "log_tail": proc.stdout[-3000:]}
             if scores.exists():
                 record["scores"] = json.loads(scores.read_text())
+            killed = proc.returncode == 137 or " Killed " in proc.stdout
+            if killed and name != "kill_evaluator":
+                # The evaluator was killed from outside (node failure, out of memory): not a result. Rerun later.
+                print(f"[variants] {name}: evaluator killed externally, not recorded", flush=True)
+                continue
             out.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
             print(f"[variants] {name}: exit={proc.returncode} {record['seconds']}s", flush=True)
     finally:

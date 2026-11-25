@@ -1,9 +1,0 @@
-{
-  "exit_code": 137,
-  "extra_args": [],
-  "log_tail": "/home/user/scripts/evaluate_train.sh: line 5: 24281 Killed                  python -m eval.train.evaluate --output scoring/scores_train.json \"$@\"\n",
-  "name": "idt_cusum",
-  "seconds": 342.5,
-  "variant": "idt_cusum",
-  "wrapper_prefix": ""
-}
