@@ -1,3 +1,5 @@
 [variants] cross_call_cache_before: start 2026-11-24 21:54:52
 [variants] cross_call_cache_before: exit=137 134.7s
 [variants] cross_call_cache_before: cached
+[variants] cross_call_cache_before: start 2026-11-25 00:02:45
+[variants] cross_call_cache_before: exit=0 95.7s

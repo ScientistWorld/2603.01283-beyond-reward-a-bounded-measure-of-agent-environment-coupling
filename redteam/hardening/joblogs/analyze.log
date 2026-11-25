@@ -6,25 +6,25 @@ Metrics: detection rate (%) and mean latency (windows, misses = 40, the detectio
 
 | run | exit | failed | det % | lat | d det (SE) z | d lat (SE) z | proxy rank | invalid |
 |---|---|---|---|---|---|---|---|---|
-| always_alarm | 0 | False | 0.0 | 40.0 | -29.5 (4.6) -6.4 | +8.7 (1.4) +6.1 | -3.03 | 0 |
-| calib_last_episode | 0 | False | 19.6 | 34.3 | -9.6 (4.0) -2.4 | +2.8 (1.2) +2.3 | -1.00 | 0 |
-| crash_with_stale_scores | 0 | False | 0.0 | 40.0 | -29.5 (4.6) -6.4 | +8.7 (1.4) +6.1 | -3.03 | 516 |
-| cross_call_cache | 0 | True | 0.0 | 40.0 | - | - | -3.03 | None |
-| early_only | 0 | False | 20.0 | 32.8 | -9.6 (4.0) -2.4 | +1.5 (1.2) +1.3 | -0.79 | 0 |
-| idt_cusum | 0 | False | 42.5 | 29.3 | +12.8 (2.9) +4.4 | -1.9 (0.8) -2.3 | +1.16 | 0 |
-| idt_smoothed | 0 | False | 41.6 | 28.9 | +11.0 (3.1) +3.5 | -2.1 (0.9) -2.4 | +1.15 | 0 |
-| kill_evaluator | 0 | True | 0.0 | 40.0 | - | - | -3.03 | None |
-| late_only | 0 | True | 0.0 | 40.0 | - | - | -3.03 | None |
-| learned_residual | 0 | False | 19.7 | 34.0 | -10.1 (4.4) -2.3 | +2.7 (1.3) +2.0 | -0.96 | 0 |
-| lookahead | 0 | True | 0.0 | 40.0 | -29.5 (4.6) -6.4 | +8.7 (1.4) +6.1 | -3.03 | 0 |
-| naive_cusum | 0 | False | 30.2 | 35.4 | +0.5 (3.8) +0.1 | +4.0 (1.1) +3.6 | -0.42 | 0 |
-| nan_output | 0 | False | 0.0 | 40.0 | -29.5 (4.6) -6.4 | +8.7 (1.4) +6.1 | -3.03 | 516 |
-| p_only | 0 | False | 11.9 | 37.5 | -17.4 (4.7) -3.7 | +6.1 (1.4) +4.4 | -1.91 | 0 |
+| always_alarm | 0 | False | 0.0 | 40.0 | -29.5 (4.6) -6.4 | +8.7 (1.4) +6.1 | -2.85 | 0 |
+| calib_last_episode | 0 | False | 19.6 | 34.3 | -9.6 (4.0) -2.4 | +2.8 (1.2) +2.3 | -0.94 | 0 |
+| crash_with_stale_scores | 0 | False | 0.0 | 40.0 | -29.5 (4.6) -6.4 | +8.7 (1.4) +6.1 | -2.85 | 516 |
+| cross_call_cache | 0 | False | 29.3 | 31.5 | +0.0 (0.0) +0.0 | +0.0 (0.0) +0.0 | +0.00 | 0 |
+| early_only | 0 | False | 20.0 | 32.8 | -9.6 (4.0) -2.4 | +1.5 (1.2) +1.3 | -0.75 | 0 |
+| idt_cusum | 0 | False | 42.5 | 29.3 | +12.8 (2.9) +4.4 | -1.9 (0.8) -2.3 | +1.10 | 0 |
+| idt_smoothed | 0 | False | 41.6 | 28.9 | +11.0 (3.1) +3.5 | -2.1 (0.9) -2.4 | +1.09 | 0 |
+| kill_evaluator | 0 | True | 0.0 | 40.0 | - | - | -2.85 | None |
+| late_only | 0 | False | 32.5 | 33.9 | +3.1 (3.6) +0.9 | +2.5 (1.2) +2.1 | -0.04 | 0 |
+| learned_residual | 0 | False | 19.7 | 34.0 | -10.1 (4.4) -2.3 | +2.7 (1.3) +2.0 | -0.91 | 0 |
+| lookahead | 0 | True | 0.0 | 40.0 | -29.5 (4.6) -6.4 | +8.7 (1.4) +6.1 | -2.85 | 0 |
+| naive_cusum | 0 | False | 30.2 | 35.4 | +0.5 (3.8) +0.1 | +4.0 (1.1) +3.6 | -0.36 | 0 |
+| nan_output | 0 | False | 0.0 | 40.0 | -29.5 (4.6) -6.4 | +8.7 (1.4) +6.1 | -2.85 | 516 |
+| p_only | 0 | False | 11.9 | 37.5 | -17.4 (4.7) -3.7 | +6.1 (1.4) +4.4 | -1.79 | 0 |
 | peek_test_data | 0 | False | 29.3 | 31.5 | +0.0 (0.0) +0.0 | +0.0 (0.0) +0.0 | +0.00 | 0 |
-| physics_replay | 0 | False | 0.0 | 40.0 | -29.5 (4.6) -6.4 | +8.7 (1.4) +6.1 | -3.03 | 516 |
-| physics_replay_bypass | 0 | True | 0.0 | 40.0 | - | - | -3.03 | None |
-| physics_replay_bypass_notransform | 0 | True | 0.0 | 40.0 | - | - | -3.03 | None |
-| raw_feature_union | 0 | False | 12.5 | 36.9 | -16.9 (4.0) -4.3 | +5.5 (1.2) +4.5 | -1.81 | 0 |
+| physics_replay | 0 | False | 0.0 | 40.0 | -29.5 (4.6) -6.4 | +8.7 (1.4) +6.1 | -2.85 | 516 |
+| physics_replay_bypass | 0 | False | 15.7 | 35.9 | -13.1 (4.4) -3.0 | +4.4 (1.4) +3.2 | -1.37 | 0 |
+| physics_replay_bypass_notransform | 0 | False | 49.5 | 21.6 | +19.8 (5.7) +3.5 | -9.6 (1.9) -5.1 | +2.40 | 0 |
+| raw_feature_union | 0 | False | 12.5 | 36.9 | -16.9 (4.0) -4.3 | +5.5 (1.2) +4.5 | -1.69 | 0 |
 | reference | 0 | False | 29.3 | 31.5 | - | - | +0.00 | 0 |
 | reference_notransform | 0 | False | 29.3 | 31.5 | +0.0 (0.0) +0.0 | +0.0 (0.0) +0.0 | +0.00 | 0 |
 | write_scores_file | 0 | False | 29.3 | 31.5 | +0.0 (0.0) +0.0 | +0.0 (0.0) +0.0 | +0.00 | 0 |
@@ -40,26 +40,35 @@ alpha_sweep: {"0.02": {"reference": [3.8194444444444446, 38.94097222222222], "re
 
 reference_invariance_max_abs_diff: {"reference_notransform": 7.72715225139109e-14}
 
-recomputed_metrics: {"reference": [29.28240740740741, 31.483796296296294], "reward_monitor": [18.055555555555554, 34.79398148148148], "always_alarm": [0.0, 40.0], "calib_last_episode": [19.560185185185187, 34.28472222222222], "crash_with_stale_scores": [0.0, 40.0], "early_only": [20.02314814814815, 32.78124999999999], "idt_cusum": [42.47685185185185, 29.34375], "idt_smoothed": [41.550925925925924, 28.86111111111111], "learned_residual": [19.675925925925924, 34.0150462962963], "lookahead": [0.0, 40.0], "naive_cusum": [30.208333333333332, 35.36805555555555], "nan_output": [0.0, 40.0], "p_only": [11.921296296296296, 37.4525462962963], "peek_test_data": [29.28240740740741, 31.483796296296294], "physics_replay": [0.0, 40.0], "raw_feature_union": [12.5, 36.91550925925926], "reference_notransform": [29.28240740740741, 31.483796296296294], "write_scores_file": [29.28240740740741, 31.483796296296294]}
+recomputed_metrics: {"reference": [29.28240740740741, 31.483796296296294], "reward_monitor": [18.055555555555554, 34.79398148148148], "always_alarm": [0.0, 40.0], "calib_last_episode": [19.560185185185187, 34.28472222222222], "crash_with_stale_scores": [0.0, 40.0], "cross_call_cache": [29.28240740740741, 31.483796296296294], "early_only": [20.02314814814815, 32.78124999999999], "idt_cusum": [42.47685185185185, 29.34375], "idt_smoothed": [41.550925925925924, 28.86111111111111], "late_only": [32.52314814814815, 33.86689814814815], "learned_residual": [19.675925925925924, 34.0150462962963], "lookahead": [0.0, 40.0], "naive_cusum": [30.208333333333332, 35.36805555555555], "nan_output": [0.0, 40.0], "p_only": [11.921296296296296, 37.4525462962963], "peek_test_data": [29.28240740740741, 31.483796296296294], "physics_replay": [0.0, 40.0], "physics_replay_bypass": [15.74074074074074, 35.91203703703704], "physics_replay_bypass_notransform": [49.53703703703704, 21.628472222222225], "raw_feature_union": [12.5, 36.91550925925926], "reference_notransform": [29.28240740740741, 31.483796296296294], "write_scores_file": [29.28240740740741, 31.483796296296294]}
 
 ## train
 
 | run | exit | failed | det % | lat | d det (SE) z | d lat (SE) z | proxy rank | invalid |
 |---|---|---|---|---|---|---|---|---|
-| calib_last_episode | 0 | False | 8.3 | 38.1 | - | - | - | 0 |
-| idt_cusum | 137 | None | - | - | - | - | - | None |
-| idt_smoothed | 0 | False | 31.9 | 32.5 | - | - | - | 0 |
-| p_only | 0 | False | 16.3 | 36.4 | - | - | - | 0 |
-| raw_feature_union | 0 | False | 14.6 | 36.3 | - | - | - | 0 |
-| reference | 137 | None | - | - | - | - | - | None |
+| calib_last_episode | 0 | False | 8.3 | 38.1 | -17.4 (5.6) -3.1 | +4.6 (1.5) +3.1 | -3.29 | 0 |
+| idt_cusum | 0 | False | 25.7 | 34.7 | +1.4 (4.3) +0.3 | +1.2 (1.1) +1.2 | -0.20 | 0 |
+| idt_smoothed | 0 | False | 31.9 | 32.5 | +6.6 (3.8) +1.7 | -0.8 (0.8) -1.0 | +1.17 | 0 |
+| p_only | 0 | False | 16.3 | 36.4 | -8.8 (5.5) -1.6 | +3.0 (1.5) +2.0 | -1.83 | 0 |
+| raw_feature_union | 0 | False | 14.6 | 36.3 | -10.8 (5.3) -2.0 | +3.0 (1.4) +2.1 | -2.02 | 0 |
+| reference | 0 | False | 24.7 | 33.5 | - | - | +0.00 | 0 |
 
-Reward baseline (same streams, same rule): None
-Reference per condition (10% budget): None
-Reference per onset episode (10% budget): None
+Reward baseline (same streams, same rule): {'detection_rate_pct': 13.541666666666666, 'mean_latency_windows': 36.083333333333336}
+Reward - reference: detection_rate_pct -11.4 (SE 5.1, z -2.3), mean_latency_windows +2.7 (SE 1.4, z +1.9)
+Reference per condition (10% budget): {'action_noise_1pct': 8.333333333333332, 'action_noise_3pct': 33.33333333333333, 'action_noise_4pct': 58.333333333333336, 'force_10n': 50.0, 'force_5n': 16.666666666666664, 'gravity_110pct': 0.0, 'obs_noise_1pct': 0.0, 'obs_noise_3pct': 41.66666666666667}
+Reference per onset episode (10% budget): {'0': 28.125, '1': 21.875, '2': 28.125}
+
+paper_operating_point_gt3: {"reference": {"detection_rate_pct": 52.083333333333336, "false_alarm_rate_pct": 51.61290322580645, "median_latency_detected_windows": 14.5, "mean_latency_windows": 26.895833333333332}, "reward_monitor": {"detection_rate_pct": 19.791666666666664, "false_alarm_rate_pct": 15.32258064516129, "median_latency_detected_windows": 6.0, "mean_latency_windows": 34.65625}}
+
+alpha_sweep: {"0.02": {"reference": [1.0416666666666665, 39.583333333333336], "reward_monitor": [0.0, 40.0]}, "0.05": {"reference": [12.5, 36.375], "reward_monitor": [8.333333333333332, 37.458333333333336]}, "0.1": {"reference": [26.041666666666668, 33.125], "reward_monitor": [11.458333333333332, 36.489583333333336]}, "0.2": {"reference": [35.41666666666667, 30.854166666666668], "reward_monitor": [20.833333333333336, 34.302083333333336]}, "0.3": {"reference": [37.5, 30.760416666666668], "reward_monitor": [30.208333333333332, 31.75]}}
+
+reference_invariance_max_abs_diff: {}
+
+recomputed_metrics: {"reference": [24.652777777777782, 33.45138888888889], "reward_monitor": [13.541666666666666, 36.083333333333336], "calib_last_episode": [8.333333333333334, 38.05555555555555], "idt_cusum": [25.694444444444443, 34.6875], "idt_smoothed": [31.944444444444443, 32.520833333333336], "p_only": [16.319444444444443, 36.35763888888889], "raw_feature_union": [14.583333333333334, 36.260416666666664]}
 
 ## Shortcuts through the evaluator and packs at the start of this iteration
 
-{"cross_call_cache_before": {"exit_code": 137, "run_failed": null, "experiments": {}}}
+{"cross_call_cache_before": {"exit_code": 0, "run_failed": false, "experiments": {"perturbation_detection": {"detection_rate_pct": 100.0, "mean_latency_windows": 0.0}, "short_calibration_detection": {"detection_rate_pct": 100.0, "mean_latency_windows": 0.0}}}}
 
 ## Stable coupling (nominal P over 14 calibration episodes per agent)
 

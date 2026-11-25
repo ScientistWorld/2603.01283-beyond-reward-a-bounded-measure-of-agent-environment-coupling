@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Resume hardening job after worker-node death: remaining test variants/shortcuts, cross-call shortcut on the iteration-start design, train subset, analysis. CPU, ~1.2h."
+notes: "Finish hardening runs killed on the lost worker: late_only, cross_call_cache, physics replay (bypass, with/without transform), cross-call shortcut on the iteration-start design, train reference/idt_cusum; analysis. CPU, ~30 min."

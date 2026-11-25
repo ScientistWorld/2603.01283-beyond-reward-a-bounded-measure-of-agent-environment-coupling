@@ -13,3 +13,11 @@
 [variants] calib_last_episode: exit=0 37.5s
 [variants] raw_feature_union: start 2026-11-24 23:33:58
 [variants] raw_feature_union: exit=0 30.6s
+[variants] reference: start 2026-11-25 00:04:21
+[variants] reference: exit=0 39.4s
+[variants] idt_cusum: start 2026-11-25 00:05:00
+[variants] idt_cusum: exit=0 40.4s
+[variants] idt_smoothed: cached
+[variants] p_only: cached
+[variants] calib_last_episode: cached
+[variants] raw_feature_union: cached

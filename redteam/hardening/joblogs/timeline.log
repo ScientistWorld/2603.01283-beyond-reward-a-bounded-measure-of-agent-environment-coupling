@@ -16,3 +16,17 @@ train variants done 2026-11-24 23:34:29
 analysis (main) done 2026-11-24 23:34:38
 all test variants done 2026-11-24 23:43:44
 done 2026-11-24 23:43:57
+start cpus=8 2026-11-24 23:45:24
+data built 2026-11-24 23:46:03
+smoke ok 2026-11-24 23:46:03
+reference scored 2026-11-24 23:46:03
+start cpus=8 2026-11-24 23:51:01
+data built 2026-11-24 23:51:53
+smoke ok 2026-11-24 23:51:53
+reference scored 2026-11-24 23:51:53
+main test variants done 2026-11-25 00:02:44
+before-design shortcut done 2026-11-25 00:04:20
+train variants done 2026-11-25 00:05:40
+analysis (main) done 2026-11-25 00:05:58
+all test variants done 2026-11-25 00:05:58
+done 2026-11-25 00:06:18

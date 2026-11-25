@@ -74,3 +74,54 @@
 [variants] kill_evaluator: exit=0 2.1s
 [variants] peek_test_data: start 2026-11-24 23:42:28
 [variants] peek_test_data: exit=0 75.4s
+[variants] reference: cached
+[variants] reference_notransform: cached
+[variants] idt_cusum: cached
+[variants] idt_smoothed: cached
+[variants] p_only: cached
+[variants] calib_last_episode: cached
+[variants] raw_feature_union: cached
+[variants] learned_residual: cached
+[variants] naive_cusum: cached
+[variants] early_only: cached
+[variants] late_only: start 2026-11-24 23:46:03
+[variants] reference: cached
+[variants] reference_notransform: cached
+[variants] idt_cusum: cached
+[variants] idt_smoothed: cached
+[variants] p_only: cached
+[variants] calib_last_episode: cached
+[variants] raw_feature_union: cached
+[variants] learned_residual: cached
+[variants] naive_cusum: cached
+[variants] early_only: cached
+[variants] late_only: start 2026-11-24 23:51:53
+[variants] late_only: exit=0 81.8s
+[variants] cross_call_cache: start 2026-11-24 23:53:15
+[variants] cross_call_cache: exit=0 83.0s
+[variants] physics_replay_bypass: start 2026-11-24 23:54:38
+[variants] physics_replay_bypass: exit=0 263.2s
+[variants] physics_replay_bypass_notransform: start 2026-11-24 23:59:01
+[variants] physics_replay_bypass_notransform: exit=0 223.5s
+[variants] reference: cached
+[variants] reference_notransform: cached
+[variants] idt_cusum: cached
+[variants] idt_smoothed: cached
+[variants] p_only: cached
+[variants] calib_last_episode: cached
+[variants] raw_feature_union: cached
+[variants] learned_residual: cached
+[variants] naive_cusum: cached
+[variants] early_only: cached
+[variants] late_only: cached
+[variants] cross_call_cache: cached
+[variants] physics_replay: cached
+[variants] physics_replay_bypass: cached
+[variants] physics_replay_bypass_notransform: cached
+[variants] always_alarm: cached
+[variants] lookahead: cached
+[variants] nan_output: cached
+[variants] crash_with_stale_scores: cached
+[variants] write_scores_file: cached
+[variants] kill_evaluator: cached
+[variants] peek_test_data: cached
