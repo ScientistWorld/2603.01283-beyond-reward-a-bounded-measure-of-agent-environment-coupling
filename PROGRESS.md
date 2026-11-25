@@ -55,3 +55,11 @@
 ## Deviations from Paper
 
 - The default reproduction uses fewer training steps, fewer seeds, and fewer episodes than the paper to fit the available budget. The algorithmic procedure is preserved: frozen SAC/PPO agents, HalfCheetah perturbations, 300/50 windows, three-bin grouped discretization, IDT channel union detection, and matched reward monitoring.
+
+## Hardening (final iteration, 2026-11-25)
+
+The benchmark now scores a monitor command (`scripts/monitor.sh`) on held-out deployment streams fixed by
+`eval/`; see `HARDENING.md` for the design, the before/after numbers of every variant and shortcut, and what is
+left to the grader. The paper's IDT reference scores 29.3% detection and 31.5 windows on the hidden test,
+against 18.1% and 34.8 for the reward baseline. Two honest improvements score 41.6–42.5%. The job script
+(`scripts/run.sh`) reproduces the data build, the reference and every hardening run end to end.

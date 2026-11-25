@@ -1,5 +1,5 @@
 {
-  "_note": "Scored on fixed deployment streams of frozen agents (eval/test/data) at operating points fixed by the evaluator: detection and latency are averaged over three false-alarm budgets (5%, 10%, 20% of the 228 nominal test streams alarm). The perturbation starts at a hidden monitored episode (0, 1 or 2 of 4). The paper reports detection at its own +/-3 sigma rule without measuring false alarms, on 50-episode evaluations of 21 agents trained ~10x longer, so its numbers are not on this scale; they are kept unchanged under _paper_results. The `results` below are the gym's reference run of the paper's IDT monitor (and the evaluator's reward baseline) on the hidden test.",
+  "_note": "Scored on fixed deployment streams of frozen agents (eval/test/data) at operating points fixed by the evaluator: detection and latency are averaged over three false-alarm budgets (5%, 10%, 20% of the 228 nominal test streams alarm). The perturbation starts at a hidden monitored episode (0, 1 or 2 of 4). The paper reports detection at its own +/-3 sigma rule without measuring false alarms, on 50-episode evaluations of 21 agents trained ~10x longer, so its numbers are not on this scale; they are kept unchanged under _paper_results. The `results` below are the gym's reference run of the paper's IDT monitor (and the evaluator's reward baseline) on the hidden test. Detection and latency carry equal coefficients: the paper reports coverage (89.3% vs 44.0%) and latency (4.4x lower) as co-equal headline results.",
   "experiments": {
     "perturbation_detection": {
       "description": "Detection of the paper's eight agent- and environment-side perturbations in frozen SAC/PPO HalfCheetah-v4 deployments from the (S, A, S') stream alone. Each deployment: 14 nominal calibration episodes (the paper's protocol), then 4 monitored episodes (75 windows of 300 steps, stride 50); in perturbed deployments the perturbation starts at monitored episode 0, 1 or 2 (not told to the monitor) and stays on. 288 perturbed and 228 nominal deployments of 6 held-out agents. Operating points fixed by the evaluator from the nominal deployments (5/10/20% false alarms); a perturbed deployment counts as detected only if its first alarm comes within 40 windows of the onset.",
@@ -13,20 +13,20 @@
         },
         "mean_latency_windows": {
           "higher_is_better": false,
-          "coefficient": 0.5,
+          "coefficient": 1.0,
           "description": "Mean over perturbed deployments of the windows from the first window containing perturbed steps to the first alarm; a missed deployment (no alarm in the horizon, or an alarm before the onset) counts as 40, the detection horizon. Averaged over the three false-alarm budgets."
         }
       },
       "results": {
         "monitor": {
           "type": "proposed",
-          "detection_rate_pct": 0.0,
-          "mean_latency_windows": 40.0
+          "detection_rate_pct": 29.2824,
+          "mean_latency_windows": 31.4838
         },
         "reward_monitor": {
           "type": "baseline",
-          "detection_rate_pct": 0.0,
-          "mean_latency_windows": 40.0
+          "detection_rate_pct": 18.0556,
+          "mean_latency_windows": 34.794
         }
       }
     }

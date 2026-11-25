@@ -1,3 +1,5 @@
+> Historical note (written before the hardening iteration). The current test design, scoring and shortcut checks are described in `HARDENING.md`, `briefing/evaluation.md` and `scoring/`.
+
 # Verification Report
 
 ## Initial Assessment
