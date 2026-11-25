@@ -1,0 +1,29 @@
+{
+  "exit_code": 0,
+  "extra_args": [],
+  "log_tail": "/home/user/scripts/evaluate_test.sh: line 7: 22933 Killed                  python -m eval.test.evaluate --output scoring/scores_test.json \"$@\"\nevaluate_test.sh: evaluator failed; scoring the run as failed (worst value of every metric)\n",
+  "name": "raw_feature_union",
+  "scores": {
+    "_diagnostics": {
+      "evaluator_error": "evaluator exited with an error",
+      "run_failed": true
+    },
+    "experiments": {
+      "perturbation_detection": {
+        "results": {
+          "monitor": {
+            "detection_rate_pct": 0.0,
+            "mean_latency_windows": 40.0
+          },
+          "reward_monitor": {
+            "detection_rate_pct": 0.0,
+            "mean_latency_windows": 40.0
+          }
+        }
+      }
+    }
+  },
+  "seconds": 206.7,
+  "variant": "raw_feature_union",
+  "wrapper_prefix": ""
+}

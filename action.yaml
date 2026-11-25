@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Resubmit after a third SLURM preemption; resumes: physics-replay shortcut before/after, cross-call shortcut on the iteration-start design, train subset, analysis, then the remaining trivial shortcuts. CPU only, ~1h."
+notes: "Hardening job with per-deployment calibration draws from a 40-episode pool: repack (no new rollouts), smoke, reference on train/test, variants and shortcuts through the hidden test, cross-call shortcut on the iteration-start design (fixed signature), train subset, analysis. CPU, ~1.7h."

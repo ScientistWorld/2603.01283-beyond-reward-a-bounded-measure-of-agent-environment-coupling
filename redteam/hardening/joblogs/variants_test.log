@@ -1,0 +1,21 @@
+[variants] reference: start 2026-11-24 21:07:41
+[variants] reference: exit=0 67.2s
+[variants] reference_notransform: start 2026-11-24 21:08:48
+[variants] reference_notransform: exit=0 67.8s
+[variants] idt_cusum: start 2026-11-24 21:09:56
+[variants] idt_cusum: exit=0 72.9s
+[variants] idt_smoothed: start 2026-11-24 21:11:08
+[variants] idt_smoothed: exit=0 100.0s
+[variants] p_only: start 2026-11-24 21:12:48
+[variants] p_only: exit=0 168.0s
+[variants] calib_last_episode: start 2026-11-24 21:15:37
+[variants] calib_last_episode: exit=0 195.4s
+[variants] raw_feature_union: start 2026-11-24 21:18:52
+[variants] raw_feature_union: exit=0 206.7s
+[variants] learned_residual: start 2026-11-24 21:22:19
+[variants] learned_residual: exit=0 44.9s
+[variants] naive_cusum: start 2026-11-24 21:23:04
+[variants] naive_cusum: exit=0 269.7s
+[variants] early_only: start 2026-11-24 21:27:34
+[variants] early_only: exit=0 294.1s
+[variants] late_only: start 2026-11-24 21:32:28

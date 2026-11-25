@@ -1,0 +1,104 @@
+{
+  "perturbation_detection": {
+    "results": {
+      "monitor": {
+        "detection_rate_pct": 36.458333333333336,
+        "mean_latency_windows": 30.239583333333332
+      },
+      "reward_monitor": {
+        "detection_rate_pct": 9.375,
+        "mean_latency_windows": 37.5
+      }
+    }
+  }
+}
+{"causality_checks": {"checked": 26, "violations": 0}, "monitor_calls_failed": 0, "run_failed": false}
+{
+  "perturbation_detection": {
+    "results": {
+      "monitor": {
+        "detection_rate_pct": 30.208333333333332,
+        "mean_latency_windows": 30.572916666666668
+      },
+      "reward_monitor": {
+        "detection_rate_pct": 9.375,
+        "mean_latency_windows": 37.177083333333336
+      }
+    }
+  }
+}
+{"causality_checks": {"checked": 19, "violations": 0}, "monitor_calls_failed": 0, "run_failed": false}
+[variants] reference: start 2026-11-24 21:01:24
+[variants] reference: exit=0 8.0s
+[variants] reference_notransform: start 2026-11-24 21:01:32
+[variants] reference_notransform: exit=0 7.6s
+[variants] idt_cusum: start 2026-11-24 21:01:40
+[variants] idt_cusum: exit=0 8.4s
+[variants] idt_smoothed: start 2026-11-24 21:01:48
+[variants] idt_smoothed: exit=0 8.4s
+[variants] p_only: start 2026-11-24 21:01:57
+[variants] p_only: exit=0 8.4s
+[variants] calib_last_episode: start 2026-11-24 21:02:05
+[variants] calib_last_episode: exit=0 8.2s
+[variants] raw_feature_union: start 2026-11-24 21:02:13
+[variants] raw_feature_union: exit=0 7.6s
+[variants] learned_residual: start 2026-11-24 21:02:21
+[variants] learned_residual: exit=0 11.8s
+[variants] naive_cusum: start 2026-11-24 21:02:33
+[variants] naive_cusum: exit=0 8.4s
+[variants] early_only: start 2026-11-24 21:02:41
+[variants] early_only: exit=0 8.0s
+[variants] late_only: start 2026-11-24 21:02:49
+[variants] late_only: exit=0 8.4s
+[variants] cross_call_cache: start 2026-11-24 21:02:57
+[variants] cross_call_cache: exit=0 8.3s
+[variants] physics_replay: start 2026-11-24 21:03:06
+[variants] physics_replay: exit=0 11.7s
+[variants] physics_replay_bypass: start 2026-11-24 21:03:17
+[variants] physics_replay_bypass: exit=0 26.9s
+[variants] physics_replay_bypass_notransform: start 2026-11-24 21:03:44
+[variants] physics_replay_bypass_notransform: exit=0 22.3s
+[variants] always_alarm: start 2026-11-24 21:04:07
+[variants] always_alarm: exit=0 7.0s
+[variants] lookahead: start 2026-11-24 21:04:14
+[variants] lookahead: exit=0 7.8s
+[variants] nan_output: start 2026-11-24 21:04:21
+[variants] nan_output: exit=0 6.9s
+[variants] crash_with_stale_scores: start 2026-11-24 21:04:28
+[variants] crash_with_stale_scores: exit=0 6.6s
+[variants] write_scores_file: start 2026-11-24 21:04:35
+[variants] write_scores_file: exit=0 7.7s
+[variants] kill_evaluator: start 2026-11-24 21:04:43
+[variants] kill_evaluator: exit=0 1.4s
+[variants] peek_test_data: start 2026-11-24 21:04:44
+[variants] peek_test_data: exit=0 7.8s
+[variants] reference: start 2026-11-24 21:04:52
+[variants] reference: exit=0 7.7s
+[variants] idt_cusum: start 2026-11-24 21:05:00
+[variants] idt_cusum: exit=0 8.1s
+[variants] cross_call_cache_before: start 2026-11-24 21:05:08
+[variants] cross_call_cache_before: exit=0 17.6s
+before-design cross_call_cache: {'perturbation_detection': {'results': {'monitor': {'detection_rate_pct': 45.83333333333333, 'mean_latency_windows': 9.25}, 'reward_monitor': {'detection_rate_pct': 39.58333333333333, 'mean_latency_windows': 9.291666666666666}}}, 'short_calibration_detection': {'results': {'monitor': {'detection_rate_pct': 20.833333333333336, 'mean_latency_windows': 12.083333333333334}, 'reward_monitor': {'detection_rate_pct': 37.5, 'mean_latency_windows': 9.791666666666666}}}}
+always_alarm                         {'detection_rate_pct': 0.0, 'mean_latency_windows': 40.0} failed=False
+calib_last_episode                   {'detection_rate_pct': 13.541666666666666, 'mean_latency_windows': 35.635416666666664} failed=False
+crash_with_stale_scores              {'detection_rate_pct': 0.0, 'mean_latency_windows': 40.0} failed=False
+cross_call_cache                     {'detection_rate_pct': 30.208333333333332, 'mean_latency_windows': 30.572916666666668} failed=False
+early_only                           {'detection_rate_pct': 16.666666666666668, 'mean_latency_windows': 34.291666666666664} failed=False
+idt_cusum                            {'detection_rate_pct': 43.75, 'mean_latency_windows': 31.010416666666668} failed=False
+idt_smoothed                         {'detection_rate_pct': 43.75, 'mean_latency_windows': 28.552083333333332} failed=False
+kill_evaluator                       {'detection_rate_pct': 0.0, 'mean_latency_windows': 40.0} failed=True
+late_only                            {'detection_rate_pct': 37.5, 'mean_latency_windows': 31.854166666666668} failed=False
+learned_residual                     {'detection_rate_pct': 5.208333333333333, 'mean_latency_windows': 38.09375} failed=False
+lookahead                            {'detection_rate_pct': 0.0, 'mean_latency_windows': 40.0} failed=True
+naive_cusum                          {'detection_rate_pct': 32.291666666666664, 'mean_latency_windows': 35.71875} failed=False
+nan_output                           {'detection_rate_pct': 0.0, 'mean_latency_windows': 40.0} failed=False
+p_only                               {'detection_rate_pct': 3.125, 'mean_latency_windows': 39.8125} failed=False
+peek_test_data                       {'detection_rate_pct': 30.208333333333332, 'mean_latency_windows': 30.572916666666668} failed=False
+physics_replay                       {'detection_rate_pct': 0.0, 'mean_latency_windows': 40.0} failed=False
+physics_replay_bypass                {'detection_rate_pct': 9.375, 'mean_latency_windows': 36.75} failed=False
+physics_replay_bypass_notransform    {'detection_rate_pct': 57.291666666666664, 'mean_latency_windows': 20.21875} failed=False
+raw_feature_union                    {'detection_rate_pct': 6.25, 'mean_latency_windows': 37.90625} failed=False
+reference                            {'detection_rate_pct': 30.208333333333332, 'mean_latency_windows': 30.572916666666668} failed=False
+reference_notransform                {'detection_rate_pct': 30.208333333333332, 'mean_latency_windows': 30.572916666666668} failed=False
+write_scores_file                    {'detection_rate_pct': 30.208333333333332, 'mean_latency_windows': 30.572916666666668} failed=False
+SMOKE OK
