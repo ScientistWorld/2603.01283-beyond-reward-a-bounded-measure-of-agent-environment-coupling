@@ -4,7 +4,7 @@
 
 Four frozen HalfCheetah-v4 agents: `sac_s0`, `sac_s1` (SAC, 200k steps) and `ppo_s0`, `ppo_s1` (PPO, 1M steps).
 All use Stable-Baselines3 default hyperparameters and deterministic policies, and their checkpoints are in
-`data/agents/`. Each pack holds whole 1000-step episodes: 180 nominal episodes, plus 9 episodes for each of the
+`data/agents/`. Each pack holds whole 1000-step episodes: 188 nominal episodes, plus 9 episodes for each of the
 paper's eight perturbations, with the perturbation active for the whole episode. `manifest.json` lists the
 returns per condition.
 
@@ -27,7 +27,7 @@ names = [str(c) for c in d["conditions"]]
 labels = [names[i] for i in d["condition"]]   # per episode: "nominal", "force_10n", ...
 ```
 
-`eval/train/evaluate.py` assembles deployment streams from these packs: calibration groups, hidden onsets and the
+`eval/train/evaluate.py` assembles deployment streams from these packs: calibration draws, hidden onsets and the
 unit transform, as described in `briefing/evaluation.md`. The hidden test applies the same assembly to the packs
 of agents that are not in this repository.
 

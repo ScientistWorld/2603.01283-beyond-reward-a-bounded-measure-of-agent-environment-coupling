@@ -55,7 +55,8 @@ or 2 and stays on until the end. Earlier monitored episodes are nominal, and the
 | external force | constant 5 N or 10 N on the torso, x axis |
 | gravity | 110% |
 
-No episode is shared between deployments. Calibration episodes come from a separate pool and are never monitored.
+No monitored episode is shared between deployments. Each deployment's 14 calibration episodes are a random draw
+from a pool of 40 nominal episodes of the same agent, and those are never monitored.
 
 ## Metrics (`scoring/reference.json`)
 
@@ -81,10 +82,10 @@ algorithm. They also give the AUROC of post-onset maxima, invalid outputs and ca
 
 ## Splits
 
-- **Train (visible):** `data/train/` has 4 agents (SAC and PPO, seeds 0 and 1), with 96 perturbed and 128 nominal
+- **Train (visible):** `data/train/` has 4 agents (SAC and PPO, seeds 0 and 1), with 96 perturbed and 124 nominal
   deployments. Run `bash scripts/evaluate.sh` (writes `scoring/scores.json`) or `bash scripts/evaluate_train.sh`
   (writes `scoring/scores_train.json`).
-- **Hidden test:** held-out agents trained with the same recipe (3 SAC, 3 PPO), with 288 perturbed and 240 nominal
+- **Hidden test:** held-out agents trained with the same recipe (3 SAC, 3 PPO), with 288 perturbed and 228 nominal
   deployments. Same interface and rules. `bash scripts/evaluate_test.sh` writes `scoring/scores_test.json`.
 
 The episode pack format and how to roll out more training episodes are described in `data/README.md`.

@@ -35,6 +35,9 @@ if [ ! -f redteam/hardening/results/reference_official_scores_test.json ]; then
   bash scripts/evaluate_train.sh > "$L/reference_train.log" 2>&1
   bash scripts/evaluate.sh > "$L/reference_scores.log" 2>&1
   bash scripts/evaluate_test.sh > "$L/reference_test.log" 2>&1
+  if grep -q '"run_failed": true' scoring/scores_test.json scoring/scores_train.json; then
+    stamp "REFERENCE RUN FAILED"; tail -40 "$L/reference_test.log"; exit 1
+  fi
   cp scoring/scores_train.json redteam/hardening/results/reference_official_scores_train.json
   cp scoring/scores_test.json redteam/hardening/results/reference_official_scores_test.json
 fi

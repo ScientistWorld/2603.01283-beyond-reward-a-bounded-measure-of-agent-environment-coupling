@@ -1,8 +1,8 @@
 """Build the visible training set: data/train/<agent>.npz episode packs and data/agents/<agent>.zip.
 
 Four frozen agents (SAC seeds 0, 1 at 200k steps; PPO seeds 0, 1 at 1M steps, Stable-Baselines3
-defaults). Per agent the pack keeps 180 nominal episodes (100 base rollouts + 90 extra nominal rollouts
-with new initial states, first 180 kept) and 9 episodes of each of the paper's eight perturbations:
+defaults). Per agent the pack keeps 188 nominal episodes (100 base rollouts + 90 extra nominal rollouts
+with new initial states, first 188 kept) and 9 episodes of each of the paper's eight perturbations:
 what eval/train/evaluate.py assembles. Raw float32 episodes (more than the pack keeps) are cached in
 outputs/raw_episodes/train/. More episodes of the same agents can be rolled out with data/halfcheetah.py.
 
@@ -26,7 +26,7 @@ TRAIN_SPEC = {
     "n_raw_nominal": 100,
     "n_raw_perturbed": 20,
     "n_extra_nominal": 90,
-    "n_pack_nominal": 180,
+    "n_pack_nominal": 188,
     "n_pack_perturbed": 9,
     "agents_dir": ROOT / "data" / "agents",
     "partial_dir": ROOT / "outputs" / "agent_partials" / "train",

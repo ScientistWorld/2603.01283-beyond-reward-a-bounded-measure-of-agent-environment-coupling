@@ -7,9 +7,10 @@ else (3 SAC, 3 PPO). Deployment streams are assembled here with fixed seeds. A s
 calibration episodes followed by 4 monitored episodes (75 windows of 300 steps, stride 50). In a
 perturbed stream one of the paper's eight perturbations starts at monitored episode 0, 1 or 2 (hidden
 from the monitor) and stays on; the monitored episodes before the onset are nominal. Per agent: 6
-perturbed streams per perturbation (onsets 0, 0, 1, 1, 2, 2) and 40 nominal streams, 528 streams in all.
-Episodes are never reused across roles: each agent's calibration episodes come from two fixed groups of
-14 that are never monitored, and every monitored episode belongs to exactly one stream.
+perturbed streams per perturbation (onsets 0, 0, 1, 1, 2, 2) and 38 nominal streams, 516 streams in all.
+Episodes are never reused across roles: each stream's 14 calibration episodes are a random draw from a
+pool of 40 nominal episodes of its agent that are never monitored, and every monitored episode belongs to
+exactly one stream.
 
 The monitor is run once per stream as `bash scripts/monitor.sh IN_DIR OUT_DIR`, in call order shuffled
 with a fixed seed, with a fresh temporary directory holding only that stream (observations, actions, next
@@ -24,7 +25,7 @@ use only data up to its end), otherwise the whole run is failed.
 
 Scoring (everything on the other side of the comparison is fixed here): for each false-alarm budget
 alpha in (5%, 10%, 20%), the alarm threshold is the value exceeded by the stream maxima of at most
-alpha of the 240 nominal streams (all 75 monitored windows). A perturbed stream is detected when its
+alpha of the 228 nominal streams (all 75 monitored windows). A perturbed stream is detected when its
 first alarm falls within the 40 windows (the detection horizon) starting at the first window that
 contains perturbed steps; an earlier alarm is a false alarm and the stream counts as missed, and so does
 a later one. Latency is the number of windows from the first window containing perturbed steps to the
@@ -64,10 +65,10 @@ CONFIG = {
     "stride": 50,
     "episode_steps": 1000,
     "cal_episodes": 14,
-    "cal_groups": 2,
+    "cal_pool": 40,
     "mon_episodes": 4,
     "onset_episodes": [0, 0, 1, 1, 2, 2],
-    "nominal_streams": 40,
+    "nominal_streams": 38,
     "false_alarm_rates": [0.05, 0.10, 0.20],
     "detection_horizon_windows": 40,
     "assembly_seed": 604_271,
@@ -157,7 +158,7 @@ def _onset_window(k: int, cfg: dict) -> int:
 def _assemble(packs: list[dict], cfg: dict) -> list[dict]:
     """Fixed list of streams. No episode is used in two roles or two monitored segments."""
     streams = []
-    C, G, M = cfg["cal_episodes"], cfg["cal_groups"], cfg["mon_episodes"]
+    C, PC, M = cfg["cal_episodes"], cfg["cal_pool"], cfg["mon_episodes"]
     onsets = [int(k) for k in cfg["onset_episodes"]]
     if any(k < 0 or k >= M for k in onsets):
         raise ValueError("onset episodes must lie inside the monitored segment")
@@ -165,13 +166,14 @@ def _assemble(packs: list[dict], cfg: dict) -> list[dict]:
         rng = np.random.Generator(np.random.PCG64([cfg["assembly_seed"], ai]))
         nominal = rng.permutation(np.flatnonzero(pk["condition"] == 0))
         n_pert = len(pk["conditions"]) - 1
-        need = G * C + n_pert * sum(onsets) + cfg["nominal_streams"] * M
+        need = PC + n_pert * sum(onsets) + cfg["nominal_streams"] * M
         if nominal.size < need:
             raise ValueError(f"{pk['name']}: {nominal.size} nominal episodes, the assembly needs {need}")
-        cal_groups = [nominal[g * C:(g + 1) * C].tolist() for g in range(G)]
-        pool = nominal[G * C:].tolist()
+        if PC < C:
+            raise ValueError("the calibration pool is smaller than a calibration period")
+        cal_pool = nominal[:PC]
+        pool = nominal[PC:].tolist()
         ptr = 0
-        j = 0
         for ci, cname in enumerate(pk["conditions"]):
             if ci == 0:
                 continue
@@ -184,13 +186,12 @@ def _assemble(packs: list[dict], cfg: dict) -> list[dict]:
                 per, q = eps[q:q + M - k], q + M - k
                 streams.append({"agent": ai, "algo": pk["algo"], "condition": cname, "perturbed": True,
                                 "onset_episode": k, "onset_window": _onset_window(k, cfg),
-                                "cal": cal_groups[j % G], "mon": pre + per})
-                j += 1
+                                "cal": rng.choice(cal_pool, size=C, replace=False).tolist(), "mon": pre + per})
         for _n in range(cfg["nominal_streams"]):
             mon, ptr = pool[ptr:ptr + M], ptr + M
             streams.append({"agent": ai, "algo": pk["algo"], "condition": "nominal", "perturbed": False,
-                            "onset_episode": None, "onset_window": None, "cal": cal_groups[j % G], "mon": mon})
-            j += 1
+                            "onset_episode": None, "onset_window": None,
+                            "cal": rng.choice(cal_pool, size=C, replace=False).tolist(), "mon": mon})
     for i, st in enumerate(streams):
         st["index"] = i
     return streams
@@ -492,7 +493,7 @@ def evaluate(output: Path, data_dir: Path = DATA_DIR, cfg: dict | None = None, w
     return result
 
 
-OVERRIDES = {"cal_episodes": int, "cal_groups": int, "mon_episodes": int, "nominal_streams": int,
+OVERRIDES = {"cal_episodes": int, "cal_pool": int, "mon_episodes": int, "nominal_streams": int,
              "max_agents": int, "check_fraction": float}
 
 

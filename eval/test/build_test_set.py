@@ -1,10 +1,11 @@
 """Build the hidden test set: eval/test/data/<agent>.npz episode packs.
 
 Six frozen agents that appear nowhere else (SAC and PPO, three seeds each, the same training recipe as
-the visible training agents). Per agent the pack keeps 236 nominal episodes (100 base rollouts + 140
+the visible training agents). Per agent the pack keeps 240 nominal episodes (100 base rollouts + 140
 extra nominal rollouts with new initial states) and 18 episodes of each of the paper's eight
-perturbations: exactly what eval/test/evaluate.py assembles (2 x 14 calibration episodes, 48 pre-onset
-nominal episodes, 40 nominal streams x 4 monitored episodes; 6 perturbed streams per perturbation).
+perturbations: exactly what eval/test/evaluate.py assembles (a calibration pool of 40 episodes, 48
+pre-onset nominal episodes, 38 nominal streams x 4 monitored episodes; 6 perturbed streams per
+perturbation).
 The packs are generated once and committed: MuJoCo rollouts are not bit-reproducible across CPU types,
 so the stored packs, not this script, define the test. Agent checkpoints (eval/test/agents/) and raw
 episodes (eval/test/raw/) stay local and are not committed.
@@ -31,7 +32,7 @@ TEST_SPEC = {
     "n_raw_nominal": 100,
     "n_raw_perturbed": 20,
     "n_extra_nominal": 140,
-    "n_pack_nominal": 236,
+    "n_pack_nominal": 240,
     "n_pack_perturbed": 18,
     "agents_dir": HERE / "agents",
     "partial_dir": HERE / "agents" / "partial",

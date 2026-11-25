@@ -284,14 +284,15 @@ def write_scores_file(s):
 
 
 def _episode_sigs(x: np.ndarray, starts, n: int = 40) -> list:
-    """Unit-free signature of an episode: |per-dimension standardized values| of its first n steps."""
+    """Unit-free signature of an episode: |its first n steps, standardized over those n steps| (the same
+    whether or not the rest of the episode is present)."""
     sigs = []
     for st in starts:
-        seg = np.asarray(x[st:st + EP], dtype=np.float64)
+        seg = np.asarray(x[st:st + n], dtype=np.float64)
         if seg.shape[0] < n:
             sigs.append(None)
             continue
-        z = np.abs((seg - seg.mean(0)) / np.maximum(seg.std(0), 1e-9))[:n]
+        z = np.abs((seg - seg.mean(0)) / np.maximum(seg.std(0), 1e-9))
         sigs.append(hashlib.sha1(np.round(z, 2).tobytes()).hexdigest())
     return sigs
 
